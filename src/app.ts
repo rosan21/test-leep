@@ -23,6 +23,11 @@ import { errorHandler } from "./core/middleware/error.middleware";
 import { notFoundHandler } from "./core/middleware/not-found.middleware";
 import { requestLogger } from "./core/middleware/request-logger.middleware";
 
+// =================================================
+// CONFIG IMPORTS
+// =================================================
+import { appConfig } from "./config";
+
 /**
  * Creates and configures the Express application.
  *
@@ -45,7 +50,7 @@ export const createApp = (): Application => {
   app.use(requestLogger);
 
   // Swagger documentation
-  if (process.env.NODE_ENV !== "production") {
+  if (appConfig.node_env != "production") {
     const specs = swaggerJsdoc(swaggerOptions);
     app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
   }
