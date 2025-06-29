@@ -1,38 +1,133 @@
-# Node.js
+# ===============================
+# 📁 OS-Specific Junk Files
+# ===============================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS folder metadata
+__MACOSXt
+
+# ===============================
+# 📦 Node Dependencies & Caches
+# ===============================
 node_modules/
+bower_components/
+jspm_packages/
+.pnp.*
+.yarn/
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
 
-
-# Logs
-logs
+# npm and Yarn logs
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
 
-# Dependency directories
-pids
-logs
+# npm and Yarn lock files
+package-lock.json
+yarn.lock
+
+# Coverage and test outputs
+coverage/
+*.lcov
+.nyc_output/
+lib-cov/
+
+# Build output
+build/
+dist/
+out/
+
+# Cache
+.cache/
+.parcel-cache
+.grunt
+.temp/
+.svelte-kit/
+.vitepress/dist
+.vitepress/cache
+
+# Typescript
+*.tsbuildinfo
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime files
+pids/
 *.pid
 *.seed
 *.pid.lock
 
-# Optional npm cache directory
-.npm
+# Lock/config files
+.lock-wscript
+.yarn-integrity
 
-# Optional eslint cache
+# Optional npm cache
+.npm/
+
+# eslint/stylelint cache
 .eslintcache
+.stylelintcache
 
-# Optional REPL history
+# REPL & shell history
 .node_repl_history
 
-# Environment variables
+# Output of `npm pack`
+*.tgz
+
+# dotenv environment files
 .env
+.env.*
+!.env.example
 
-# Task Definition
+# ===============================
+# 🛠 Frontend Frameworks
+# ===============================
+.next/
+.nuxt/
+.vuepress/dist
+.docusaurus/
+.web_modules/
+
+# ===============================
+# 💻 Editor Configs
+# ===============================
+.vscode/
+.vscode-test/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===============================
+# 🔧 Miscellaneous Tools
+# ===============================
+.serverless/
+.dynamodb/
+.firebase/
+.fusebox/
+.tern-port
+
+# ===============================
+# 📄 Project-Specific Files
+# ===============================
 task-definition.json
-
-dist
 output.pdf
-src/lib/resources/chapter1/images
-src/lib/resources/chapter2/images
-src/lib/resources/chapter3/images
-src/lib/resources/chapter4/images
-src/lib/resources/chapter1/__MACOSXt
+
+# Resource folders (ignored images)
+src/lib/resources/chapter1/images/
+src/lib/resources/chapter2/images/
+src/lib/resources/chapter3/images/
+src/lib/resources/chapter4/images/
+src/lib/resources/chapter1/__MACOSXt/

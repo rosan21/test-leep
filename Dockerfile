@@ -26,4 +26,4 @@ RUN npm run build
 EXPOSE 9001
 
 # Step 11: Run the application
-CMD ["node", "dist/index.js"]
+CMD ["node", "dist/server.js"]
