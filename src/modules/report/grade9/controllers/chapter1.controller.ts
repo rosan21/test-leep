@@ -10,14 +10,19 @@ import { IReportGenerationSuccess } from "../../types";
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { week1All, week1Filter, totalStudents, totalStudentsSurvey } from "../queries/week1";
-import week2 from "../queries/week2";
-import week4 from "../queries/week4";
+import {
+  week1All,
+  week1Filter,
+  totalStudents,
+  totalStudentsSurvey,
+  week2,
+  week4,
+} from "../queries";
 
 // ============================================================================
 // GENERATOR IMPORTS
 // ============================================================================
-import { chapterOneDocumentGenerator } from "../generators/chapter1-report-generator";
+import { chapterOneDocumentGenerator } from "../generators";
 import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.service";
 
 // ============================================================================
@@ -74,7 +79,7 @@ export class Chapter1ReportController {
    * 6. Returns a success response with the file URL and metadata
    */
   @Swagger({
-    path: "/api/report/grade9/chapter-1",
+    path: "/api/report/grade-9/chapter-1",
     method: "get",
     summary: "Generate Grade 9 Chapter 1 Report",
     description: "Generates a comprehensive report for Grade 9 Chapter 1 survey data",

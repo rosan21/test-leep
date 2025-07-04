@@ -1,7 +1,15 @@
+// ============================================================================
+// TYPE IMPORTS
+// ============================================================================
 import { IFinalResponseChapter1 } from "../types";
 
-// Helper function to generate student lists in a more maintainable way
-const generateStudentLists = (students: string[], columns: number = 4) => {
+/**
+ * Generates HTML for student lists divided into columns.
+ * @param students Array of student names.
+ * @param columns Number of columns to divide the list into (default is 4).
+ * @returns HTML string representing the student lists.
+ */
+const generateStudentLists = (students: string[], columns: number = 4): string => {
   const columnSize = Math.ceil(students.length / columns);
   let html = '<div style="display: flex; justify-content: space-between;">';
 
@@ -21,7 +29,12 @@ const generateStudentLists = (students: string[], columns: number = 4) => {
   return html;
 };
 
-// Improved category students section
+/**
+ * Generates HTML for a page that lists students in a specific nine-box category.
+ * @param categoryName Name of the nine-box category.
+ * @param students Array of student names in that category.
+ * @returns HTML string for the page.
+ */
 const includeNineBoxCategoryStudents = (categoryName: string, students: string[]) => {
   return `
     <div class="pageWrapper">
@@ -37,7 +50,11 @@ const includeNineBoxCategoryStudents = (categoryName: string, students: string[]
   `;
 };
 
-// Main document generator
+/**
+ * Generates the HTML document for Chapter 1 of the report.
+ * @param params Object containing all the necessary data for the report.
+ * @returns HTML string representing the complete report.
+ */
 export const chapterOneDocumentGenerator = ({
   year,
   schoolName,

@@ -11,27 +11,23 @@ import {
 } from "../types";
 
 // ============================================================================
-// HELPER IMPORTS
+// PROCESSOR IMPORTS
 // ============================================================================
 import {
   week1Question1Responses,
   calculateAverageConfidence,
   week1Question5Responses,
   calculateParticipationPercentage,
-} from "../response-processors/chapter1/week1.processor";
-import {
   week2Question1Responses,
   week2Question2Responses,
   week2Question6Responses,
   week2Question7Responses,
-} from "../response-processors/chapter1/week2.processor";
-import {
   week4Question1Responses,
   week4Question2Responses,
   week4Question5Responses,
   week4Question3Responses,
   week4Question4Responses,
-} from "../response-processors/chapter1/week4.processor";
+} from "../response-processors/chapter1";
 
 // ============================================================================
 // CONSTANTS FOR RESPONSE PROCESSING
