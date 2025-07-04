@@ -19,9 +19,7 @@ import { swaggerOptions } from "./core/swagger/config";
 // =================================================
 // MIDDLEWARE IMPORTS
 // =================================================
-import { errorHandler } from "./core/middleware/error.middleware";
-import { notFoundHandler } from "./core/middleware/not-found.middleware";
-import { requestLogger } from "./core/middleware/request-logger.middleware";
+import { errorHandler, notFoundHandler, requestLogger } from "./core/middleware";
 
 // =================================================
 // CONFIG IMPORTS
