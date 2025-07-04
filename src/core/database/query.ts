@@ -1,6 +1,17 @@
 import { pool } from "./pool";
 import { DatabaseErrorHandler } from "../../shared/errors/database.error";
 
+/**
+ * Executes a SQL query with the provided parameters and context.
+ *
+ * @param {string} query - The SQL query to execute.
+ * @param {any[]} params - The parameters for the SQL query.
+ * @param {Object} [context] - Optional context for the query execution.
+ * @param {string} [context.requestId] - The request ID for tracing.
+ * @param {string} [context.userId] - The user ID for tracing.
+ * @param {string} [context.operation] - The operation name for logging.
+ * @returns {Promise<any>} - A promise that resolves with the query results or rejects with an error.
+ */
 export const runQuery = (
   query: string,
   params: any[],
