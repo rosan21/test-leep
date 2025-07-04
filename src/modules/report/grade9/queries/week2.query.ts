@@ -71,5 +71,3 @@ export const week2 = `
     GROUP BY
         i.id, i.user_id, i.name;
 `;
-
-export default week2;

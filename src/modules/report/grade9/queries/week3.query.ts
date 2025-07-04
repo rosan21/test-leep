@@ -20,7 +20,7 @@ const week3Config = {
   gradeValue: '"grade-9"',
 };
 
-const week3 = `
+export const week3 = `
     SELECT
         i.id AS "ID",
         i.user_id AS "User ID",
@@ -65,5 +65,3 @@ const week3 = `
     GROUP BY
         i.id, i.user_id, i.name;
 `;
-
-export default week3;
