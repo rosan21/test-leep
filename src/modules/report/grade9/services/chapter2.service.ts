@@ -18,28 +18,22 @@ import {
 } from "../types";
 
 // ============================================================================
-// HELPER IMPORTS
+// PROCESSOR IMPORTS
 // ============================================================================
 import {
   week5Question1Responses,
   week5Question2Responses,
-} from "../response-processors/chapter2/week5.processor";
-import {
   week6Question1Responses,
   week6Question2Responses,
   week6Question3Responses,
-} from "../response-processors/chapter2/week6.processor";
-import {
   week8Question1Responses,
   week8Question2Responses,
   week8Question6Responses,
-} from "../response-processors/chapter2/week8.processor";
-import {
   week9Question1Responses,
   week9Question2Responses,
   week9Question3Responses,
   week9Question7Responses,
-} from "../response-processors/chapter2/week9.processor";
+} from "../response-processors/chapter2";
 
 // ============================================================================
 // WEEK 5 ANALYSIS FUNCTIONS

@@ -1,5 +1,13 @@
+// ============================================================================
+// TYPE IMPORTS
+// ============================================================================
 import { IFinalResponseChapter2 } from "../types";
 
+/**
+ * Generates the HTML document for Chapter 2 of the report.
+ * @param params Object containing all the necessary data for the report.
+ * @returns HTML string representing the complete report.
+ */
 export const chapterTwoDocumentGenerator = ({
   year,
   schoolName,
