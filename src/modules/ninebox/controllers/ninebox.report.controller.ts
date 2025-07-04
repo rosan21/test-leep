@@ -10,7 +10,7 @@ import { IReportGenerationSuccess } from "../../report/types";
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import nineBox from "../query/ninebox.query";
+import nineBox from "../queries/ninebox.query";
 
 // ============================================================================
 // GENERATOR IMPORTS
@@ -19,9 +19,9 @@ import { chapterOneNineBoxGenerator } from "../generators/chapter1-ninebox-gener
 import { PdfGeneratorService } from "../../../shared/services/pdf-generator.service";
 
 // ============================================================================
-// HELPER IMPORTS
+// SERVICE IMPORTS
 // ============================================================================
-import processCoordinates from "../helpers/coordinates-processor";
+import { NineBoxService } from "../services/ninebox.service";
 
 // ============================================================================
 // UTILS IMPORTS
@@ -66,7 +66,7 @@ export class NineBoxReportController {
       const schoolName = "Sunrise High School";
       const [nineBoxQuery] = await Promise.all([runQuery(nineBox, [schoolName])]);
 
-      const result = processCoordinates(nineBoxQuery);
+      const result = await NineBoxService.processCoordinates(nineBoxQuery);
 
       const { buffer: pdfBuffer } = await PdfGeneratorService.generatePdf({
         htmlContent: chapterOneNineBoxGenerator({ result }),
