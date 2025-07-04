@@ -49,4 +49,17 @@ export {
 // ============================================================================
 // Chapter 4 Types export
 // ============================================================================
-export { IFinalResponseChapter4 } from "./chapter4.types";
+export {
+  IWeek15Q1Response,
+  IWeek15Q5Response,
+  IWeek16Q1Response,
+  IWeek16Q2Response,
+  IWeek16Q6Response,
+  IWeek17Q1AnalysisResult,
+  IWeek17Q2AnalysisResult,
+  IWeek17Q3AnalysisResult,
+  IWeek17Q5AnalysisResult,
+  IWeek17Q6Response,
+  IConsolidatedAnalysisResultsChapter4,
+  IFinalResponseChapter4,
+} from "./chapter4.types";
