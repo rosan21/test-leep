@@ -1,0 +1,11 @@
+import dotenv from "dotenv";
+dotenv.config();
+
+// ==========================================
+// Importing configuration objects
+// ===========================================
+
+export { appConfig } from "./app.config";
+export { dbConfig } from "./database.config";
+export { awsConfig, AwsS3Config } from "./aws.config";
+export { loggerConfig, LoggerConfig } from "./logger.config";
