@@ -1,0 +1,22 @@
+import { Request, Response } from "express";
+
+// ============================================================================
+// UTILS IMPORTS
+// ============================================================================
+import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
+
+/**
+ * Middleware to handle 404 Not Found errors.
+ *
+ * @param req - The Express request object.
+ * @param res - The Express response object.
+ */
+export const notFoundHandler = (req: Request, res: Response) => {
+  const errorResponse = ApiResponseBuilder.error("Not Found", {
+    code: "NOT_FOUND",
+    details: "The requested resource could not be found.",
+    requestId: req.headers["x-request-id"] as string | undefined,
+  });
+
+  res.status(404).json(errorResponse);
+};
