@@ -10,8 +10,9 @@ import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
  *
  * @param req - The Express request object.
  * @param res - The Express response object.
+ * @returns {void} - Sends a 404 Not Found response with an error message.
  */
-export const notFoundHandler = (req: Request, res: Response) => {
+export const notFoundHandler = (req: Request, res: Response): void => {
   const errorResponse = ApiResponseBuilder.error("Not Found", {
     code: "NOT_FOUND",
     details: "The requested resource could not be found.",
