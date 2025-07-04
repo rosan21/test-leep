@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 // ==========================================
-// Importing configuration objects
+// Import/Export configuration objects
 // ===========================================
 
 export { appConfig } from "./app.config";
