@@ -1,0 +1,205 @@
+import { NextFunction, Request, Response } from "express";
+import { StatusCodes } from "http-status-codes";
+
+// ============================================================================
+// TYPE IMPORTS
+// ============================================================================
+import { IFinalResponseChapter1 } from "../types";
+import { IReportGenerationSuccess } from "../../types";
+
+// ============================================================================
+// QUERY IMPORTS
+// ============================================================================
+import { week1All, week1Filter, totalStudents, totalStudentsSurvey } from "../queries/week1";
+import week2 from "../queries/week2";
+import week4 from "../queries/week4";
+
+// ============================================================================
+// GENERATOR IMPORTS
+// ============================================================================
+import { chapterOneDocumentGenerator } from "../generators/chapter1-report-generator";
+import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.service";
+
+// ============================================================================
+// UTILS IMPORTS
+// ============================================================================
+import { runQuery } from "../../../../core/database/query";
+import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
+
+// ============================================================================
+// SERVICE IMPORTS
+// ============================================================================
+import { s3UploadV3 } from "../../../../shared/services/aws-s3.service";
+import {
+  buildFinalResponseObject,
+  getTopTwoOptionsWeek2Q1,
+  getTopTwoOptionsWeek2Q2,
+  processWeek1Analysis,
+  processWeek2Question6Responses,
+  processWeek2Question7Responses,
+  processWeek4Question1Analysis,
+  processWeek4Question2Analysis,
+  processWeek4Question3Analysis,
+  processWeek4Question4Analysis,
+  processWeek4Question5Analysis,
+} from "../services/chapter1.service";
+
+// ============================================================================
+// SWAGGER IMPORTS
+// ============================================================================
+import { Swagger } from "../../../../core/swagger/decorators";
+import { SwaggerHelpers } from "../../../../core/swagger/helpers";
+
+/**
+ * Controller for generating comprehensive Chapter 1 survey reports
+ *
+ * This controller handles the entire process of generating a detailed report
+ * for Grade 9 Chapter 1 surveys, including data retrieval, analysis, and PDF generation.
+ */
+export class Chapter1ReportController {
+  /**
+   * Main controller for generating comprehensive Chapter 1 survey reports
+   *
+   * @param req - Express request object
+   * @param res - Express response object
+   * @param next - Express next function for error handling
+   * @returns Standardized JSON response with generated PDF URL or error details
+   * @description
+   * This controller orchestrates the complete report generation pipeline:
+   * 1. Executes all required database queries in parallel for optimal performance
+   * 2. Processes survey data through specialized analysis functions for each week
+   * 3. Consolidates results into a comprehensive data structure
+   * 4. Generates PDF report using processed data
+   * 5. Uploads the generated PDF to S3 storage
+   * 6. Returns a success response with the file URL and metadata
+   */
+  @Swagger({
+    path: "/api/report/grade9/chapter-1",
+    method: "get",
+    summary: "Generate Grade 9 Chapter 1 Report",
+    description: "Generates a comprehensive report for Grade 9 Chapter 1 survey data",
+    tags: ["Report", "Grade 9", "Chapter 1"],
+  })
+  static async generateChapter1ReportController(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    const startTime = Date.now();
+
+    try {
+      // TODO: Extract school_id from request parameters, Currently hardcoded - should be dynamic
+      const school_id = 1;
+
+      // Execute all database queries concurrently for optimal performance
+      // This parallel execution reduces total response time significantly
+      const [
+        week1QueryAll,
+        week1FilterQuery,
+        totalStudentsQuery,
+        totalStudentsSurveyQuery,
+        week2Query,
+        week4Query,
+      ] = await Promise.all([
+        runQuery(week1All, []),
+        runQuery(week1Filter, [school_id]),
+        runQuery(totalStudents, [school_id]),
+        runQuery(totalStudentsSurvey, [school_id]),
+        runQuery(week2, [school_id]),
+        runQuery(week4, [school_id]),
+      ]);
+
+      const schoolName = week2Query.length > 0 ? week2Query[0]["School Name"] : "Unknown";
+
+      // Process Week 1 comprehensive analysis
+      const week1Analysis = processWeek1Analysis({
+        week1QueryAll,
+        week1FilterQuery,
+        totalStudentsQuery,
+        totalStudentsSurveyQuery,
+      });
+
+      // Process Week 2 analyses - top options and response distributions
+      const week2TopCheers = getTopTwoOptionsWeek2Q1(week2Query);
+      const week2TopFears = getTopTwoOptionsWeek2Q2(week2Query);
+      const week2Q6Responses = processWeek2Question6Responses(week2Query);
+      const week2Q7Responses = processWeek2Question7Responses(week2Query);
+
+      // Process Week 4 comprehensive analyses - satisfaction and recommendations
+      const week4Q1Analysis = processWeek4Question1Analysis(week4Query);
+      const week4Q2Analysis = processWeek4Question2Analysis(week4Query);
+      const week4Q3Analysis = processWeek4Question3Analysis(week4Query);
+      const week4Q4Analysis = processWeek4Question4Analysis(week4Query);
+      const week4Q5Analysis = processWeek4Question5Analysis(week4Query);
+
+      // Consolidate all analysis results into structured format
+      const consolidatedAnalysis = {
+        week1: week1Analysis,
+        week2: {
+          ...week2TopCheers,
+          ...week2TopFears,
+          ...week2Q6Responses,
+          ...week2Q7Responses,
+        },
+        week4: {
+          ...week4Q1Analysis,
+          ...week4Q2Analysis,
+          ...week4Q3Analysis,
+          ...week4Q4Analysis,
+          ...week4Q5Analysis,
+        },
+      };
+
+      // Build final response object for PDF generation
+      const finalResponseData: IFinalResponseChapter1 = buildFinalResponseObject(
+        consolidatedAnalysis,
+        schoolName,
+      );
+
+      // Generate PDF report from processed data
+
+      // Old method
+      // const pdfBuffer = await pdfGenerate({
+      //   htmlContent: chapterOneDocumentGenerator(finalResponseData),
+      //   fileName: `chapter_1_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`,
+      // });
+
+      // New method using PdfGeneratorService
+      const { buffer: pdfBuffer } = await PdfGeneratorService.generatePdf({
+        htmlContent: chapterOneDocumentGenerator(finalResponseData),
+        fileName: `chapter_1_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`,
+        saveToFile: false,
+      });
+
+      // Upload generated PDF to S3 storage
+      const fileName = `reports/chapter_1_${school_id}_${Date.now()}.pdf`;
+      const uploadResponse = await s3UploadV3(fileName, "report_pdf", pdfBuffer);
+
+      // Calculate processing time for performance monitoring
+      const processingTime = Date.now() - startTime;
+
+      // Prepare success response data
+      const successData: IReportGenerationSuccess = {
+        fileUrl: uploadResponse.fileUrl,
+        schoolName,
+        schoolId: school_id,
+        grade: "9",
+        generatedAt: new Date().toISOString(),
+        reportType: "chapter_1",
+        fileSize: pdfBuffer.length,
+      };
+
+      const response = ApiResponseBuilder.success(
+        "Grade 9 Chapter 1 report generated successfully",
+        successData,
+        { processingTime },
+      );
+
+      res.status(StatusCodes.OK).json(response);
+    } catch (error) {
+      next(error);
+    }
+  }
+}
+
+export const chapter1ReportController = Chapter1ReportController.generateChapter1ReportController;
