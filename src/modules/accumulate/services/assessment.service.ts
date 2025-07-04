@@ -6,7 +6,7 @@ import { IAssessmentFilterParams, IAssessment, IAssessmentServiceResponse } from
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { assessment } from "../queries/assessment.query";
+import { assessment } from "../queries";
 
 // ============================================================================
 // UTILS IMPORTS

@@ -6,7 +6,7 @@ import { IPostFilterParams, IPost, IPostServiceResponse } from "../types";
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { post } from "../queries/post.query";
+import { post } from "../queries";
 
 // ============================================================================
 // UTILS IMPORTS

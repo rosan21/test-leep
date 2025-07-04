@@ -6,7 +6,7 @@ import { IDashboardFilterParams, IDashboardStats, IDashboardStatResult } from ".
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { dashboardStats } from "../queries/dashboardStats.query";
+import { dashboardStats } from "../queries";
 
 // ============================================================================
 // UTILS IMPORTS
