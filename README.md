@@ -77,22 +77,6 @@ docker-compose up --build
 
 The application will be available at `http://localhost:3000/api`
 
-## 📁 Project Structure
-
-```md
-src/
-├── controllers/ # HTTP request handlers
-├── services/ # Business logic layer
-├── types/ # TypeScript type definitions
-├── queries/ # Database queries
-├── routes/ # API route definitions
-├── middleware/ # Custom middleware
-├── core/
-│ └── database/ # Database connection and utilities
-├── utils/ # Helper functions
-└── app.ts # Application entry point
-```
-
 ## 🔧 Available Scripts
 
 | Command            | Description                              |
