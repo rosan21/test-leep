@@ -1,22 +1,21 @@
 import { NextFunction, Request, Response } from "express";
+import { StatusCodes } from "http-status-codes";
 
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { IFinalResponseChapter3 } from "../types/chapter3.types";
+import { IFinalResponseChapter3 } from "../types";
 import { IReportGenerationSuccess } from "../../types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import week10and11 from "../queries/week10and11";
-import week12 from "../queries/week12";
-import week13and14 from "../queries/week13and14";
+import { week10and11, week12, week13and14 } from "../queries";
 
 // ============================================================================
 // GENERATOR IMPORTS
 // ============================================================================
-import { chapterThreeDocumentGenerator } from "../generators/chapter3-report-generator";
+import { chapterThreeDocumentGenerator } from "../generators";
 import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.service";
 
 // ============================================================================
@@ -71,7 +70,7 @@ export class Chapter3ReportController {
    * 4. Generates PDF report using processed data
    */
   @Swagger({
-    path: "/api/report/grade9/chapter-3",
+    path: "/api/report/grade-9/chapter-3",
     method: "get",
     summary: "Generate Grade 9 Chapter 3 Report",
     description: "Generates a comprehensive report for Grade 9 Chapter 3 survey data",
@@ -272,7 +271,7 @@ export class Chapter3ReportController {
         { processingTime },
       );
 
-      res.status(200).json(response);
+      res.status(StatusCodes.OK).json(response);
     } catch (error) {
       next(error);
     }

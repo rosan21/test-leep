@@ -16,23 +16,19 @@ import {
 } from "../types";
 
 // ============================================================================
-// HELPER IMPORTS
+// PROCESSOR IMPORTS
 // ============================================================================
 import {
   week10and11Question1Responses,
   week10and11Question2Responses,
   week10and11Question6Responses,
-} from "../response-processors/chapter3/week10and11.processor";
-import {
   week12Question1Responses,
   week12Question5Responses,
-} from "../response-processors/chapter3/week12.processor";
-import {
   week13and14Question1Responses,
   week13and14Question2Responses,
   week13and14Question3Responses,
   week13and14Question8Responses,
-} from "../response-processors/chapter3/week13and14.processor";
+} from "../response-processors/chapter3";
 
 // ============================================================================
 // WEEK 10&11 ANALYSIS FUNCTIONS
