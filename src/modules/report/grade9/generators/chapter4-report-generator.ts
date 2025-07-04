@@ -1,6 +1,18 @@
-import { awsConfig } from "../../../../config";
+// ============================================================================
+// TYPE IMPORTS
+// ============================================================================
 import { IFinalResponseChapter4 } from "../types";
 
+// ============================================================================
+// CONFIG IMPORTS
+// ============================================================================
+import { awsConfig } from "../../../../config";
+
+/**
+ * Generates the HTML document for Chapter 4 of the report.
+ * @param params Object containing all the necessary data for the report.
+ * @returns HTML string representing the complete report.
+ */
 export const chapterFourDocumentGenerator = ({
   year,
   schoolName,

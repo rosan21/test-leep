@@ -1,354 +1,250 @@
-import { Request, Response, NextFunction } from "express";
+import { NextFunction, Request, Response } from "express";
+import { StatusCodes } from "http-status-codes";
+
+// ============================================================================
+// TYPE IMPORTS
+// ============================================================================
+import { IReportGenerationSuccess } from "../../types";
+import { IFinalResponseChapter4, IConsolidatedAnalysisResultsChapter4 } from "../types";
+
+// ============================================================================
+// QUERY IMPORTS
+// ============================================================================
+import { week15, week16, week17 } from "../queries";
+
+// ============================================================================
+// GENERATOR IMPORTS
+// ============================================================================
+import { chapterFourDocumentGenerator } from "../generators";
+import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.service";
+
+// ============================================================================
+// UTILS IMPORTS
+// ============================================================================
 import { runQuery } from "../../../../core/database/query";
-import { pdfGenerate } from "../../../../shared/services/pdf-generator.service";
-import { chapterFourDocumentGenerator } from "../generators/chapter4-report-generator";
-import {
-  week15Question1Responses,
-  week15Question5Responses,
-} from "../response-processors/chapter4/week15.processor";
-import {
-  week16Question1Responses,
-  week16Question2Responses,
-  week16Question6Responses,
-} from "../response-processors/chapter4/week16.processor";
-import {
-  week17Question1Responses,
-  week17Question2Responses,
-  week17Question3Responses,
-  week17Question5Responses,
-  week17Question6Responses,
-} from "../response-processors/chapter4/week17.processor";
-import week15 from "../queries/week15";
-import week16 from "../queries/week16";
-import week17 from "../queries/week17";
-import { IFinalResponseChapter4 } from "../types/chapter4.types";
+import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
+
+// ============================================================================
+// SERVICE IMPORTS
+// ============================================================================
 import { s3UploadV3 } from "../../../../shared/services/aws-s3.service";
+import {
+  totalResponseForWeek15Q1,
+  totalResponseForWeek15Q5,
+  totalResponseForWeek16Q1,
+  totalResponseForWeek16Q2,
+  totalResponseForWeek16Q6,
+  week17Q1Analysis,
+  week17Q2Analysis,
+  week17Q3Analysis,
+  week17Q5Analysis,
+  totalResponseForWeek17Q6,
+  buildFinalResponseObjectChapter4,
+} from "../services/chapter4.service";
 
-export const totalResponseForWeek15Q1 = (week15Query: any) => {
-  const week15Q1Response = week15Question1Responses(week15Query);
+// ============================================================================
+// SWAGGER IMPORTS
+// ============================================================================
+import { Swagger } from "../../../../core/swagger/decorators";
+import { SwaggerHelpers } from "../../../../core/swagger/helpers";
 
-  // Destructuring the array
-  const [, weekFifteenQ1OptionOne] = week15Q1Response[0];
-  const [, weekFifteenQ1OptionTwo] = week15Q1Response[1];
-  const [, weekFifteenQ1OptionThree] = week15Q1Response[2];
-  const [, weekFifteenQ1OptionFour] = week15Q1Response[3];
-  const [, weekFifteenQ1OptionFive] = week15Q1Response[4];
-  return {
-    weekFifteenQ1OptionOne,
-    weekFifteenQ1OptionTwo,
-    weekFifteenQ1OptionThree,
-    weekFifteenQ1OptionFour,
-    weekFifteenQ1OptionFive,
-  };
-};
+export class Chapter4ReportController {
+  @Swagger({
+    path: "/api/report/grade-9/chapter-4",
+    method: "get",
+    summary: "Generate Grade 9 Chapter 4 Report",
+    description: "Generates a comprehensive report for Grade 9 Chapter 4 survey data",
+    tags: ["Report", "Grade 9", "Chapter 4"],
+  })
+  static async generateChapter4ReportController(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    const startTime = Date.now();
 
-export const totalResponseForWeek15Q5 = (week15Query: any) => {
-  const week15Q5Response = week15Question5Responses(week15Query);
+    try {
+      // TODO: Make dynamic from request
+      const school_id = 1;
 
-  // Destructuring the array
-  const [, weekFifteenQ5OptionOne] = week15Q5Response[0];
-  const [, weekFifteenQ5OptionTwo] = week15Q5Response[1];
-  const [, weekFifteenQ5OptionThree] = week15Q5Response[2];
-  const [, weekFifteenQ5OptionFour] = week15Q5Response[3];
-  const [, weekFifteenQ5OptionFive] = week15Q5Response[4];
-  return {
-    weekFifteenQ5OptionOne,
-    weekFifteenQ5OptionTwo,
-    weekFifteenQ5OptionThree,
-    weekFifteenQ5OptionFour,
-    weekFifteenQ5OptionFive,
-  };
-};
+      // Execute all queries in parallel
+      const [week15Query, week16Query, week17Query] = await Promise.all([
+        runQuery(week15, [school_id]),
+        runQuery(week16, [school_id]),
+        runQuery(week17, [school_id]),
+      ]);
 
-export const totalResponseForWeek16Q1 = (week16Query: any) => {
-  const week16Q1Response = week16Question1Responses(week16Query);
+      const schoolName = week15Query.length > 0 ? week15Query[0]["School Name"] : "Unknown";
 
-  // Destructuring the array
-  const [, weekSixteenQ1OptionOne] = week16Q1Response[0];
-  const [, weekSixteenQ1OptionTwo] = week16Q1Response[1];
-  const [, weekSixteenQ1OptionThree] = week16Q1Response[2];
-  const [, weekSixteenQ1OptionFour] = week16Q1Response[3];
-  const [, weekSixteenQ1OptionFive] = week16Q1Response[4];
-  return {
-    weekSixteenQ1OptionOne,
-    weekSixteenQ1OptionTwo,
-    weekSixteenQ1OptionThree,
-    weekSixteenQ1OptionFour,
-    weekSixteenQ1OptionFive,
-  };
-};
+      // Process Week 15 Analysis
+      const {
+        weekFifteenQ1OptionOne,
+        weekFifteenQ1OptionTwo,
+        weekFifteenQ1OptionThree,
+        weekFifteenQ1OptionFour,
+        weekFifteenQ1OptionFive,
+      } = totalResponseForWeek15Q1(week15Query);
 
-export const totalResponseForWeek16Q2 = (week16Query: any) => {
-  const week16Q2Response = week16Question2Responses(week16Query);
+      const {
+        weekFifteenQ5OptionOne,
+        weekFifteenQ5OptionTwo,
+        weekFifteenQ5OptionThree,
+        weekFifteenQ5OptionFour,
+        weekFifteenQ5OptionFive,
+      } = totalResponseForWeek15Q5(week15Query);
 
-  // Destructuring the array
-  const [, weekSixteenQ2OptionOne] = week16Q2Response[0];
-  const [, weekSixteenQ2OptionTwo] = week16Q2Response[1];
-  const [, weekSixteenQ2OptionThree] = week16Q2Response[2];
-  const [, weekSixteenQ2OptionFour] = week16Q2Response[3];
-  const [, weekSixteenQ2OptionFive] = week16Q2Response[4];
-  return {
-    weekSixteenQ2OptionOne,
-    weekSixteenQ2OptionTwo,
-    weekSixteenQ2OptionThree,
-    weekSixteenQ2OptionFour,
-    weekSixteenQ2OptionFive,
-  };
-};
+      // Process Week 16 Analysis
+      const {
+        weekSixteenQ1OptionOne,
+        weekSixteenQ1OptionTwo,
+        weekSixteenQ1OptionThree,
+        weekSixteenQ1OptionFour,
+        weekSixteenQ1OptionFive,
+      } = totalResponseForWeek16Q1(week16Query);
 
-export const totalResponseForWeek16Q6 = (week16Query: any) => {
-  const week16Q6Response = week16Question6Responses(week16Query);
+      const {
+        weekSixteenQ2OptionOne,
+        weekSixteenQ2OptionTwo,
+        weekSixteenQ2OptionThree,
+        weekSixteenQ2OptionFour,
+        weekSixteenQ2OptionFive,
+      } = totalResponseForWeek16Q2(week16Query);
 
-  // Destructuring the array
-  const [, weekSixteenQ6OptionOne] = week16Q6Response[0];
-  const [, weekSixteenQ6OptionTwo] = week16Q6Response[1];
-  const [, weekSixteenQ6OptionThree] = week16Q6Response[2];
-  const [, weekSixteenQ6OptionFour] = week16Q6Response[3];
-  const [, weekSixteenQ6OptionFive] = week16Q6Response[4];
-  return {
-    weekSixteenQ6OptionOne,
-    weekSixteenQ6OptionTwo,
-    weekSixteenQ6OptionThree,
-    weekSixteenQ6OptionFour,
-    weekSixteenQ6OptionFive,
-  };
-};
+      const {
+        weekSixteenQ6OptionOne,
+        weekSixteenQ6OptionTwo,
+        weekSixteenQ6OptionThree,
+        weekSixteenQ6OptionFour,
+        weekSixteenQ6OptionFive,
+      } = totalResponseForWeek16Q6(week16Query);
 
-export const week17Q1Analysis = (week17Query: any) => {
-  const week17Q1Response = week17Question1Responses(week17Query);
+      // Process Week 17 Analysis
+      const {
+        weekSeventeenQ1OptionOne,
+        weekSeventeenQ1OptionTwo,
+        weekSeventeenQ1OptionThree,
+        weekSeventeenQ1OptionFour,
+        weekSeventeenQ1OptionFive,
+        recommendationOne,
+      } = week17Q1Analysis(week17Query);
 
-  // Destructuring each option into variables
-  const [
-    [, , weekSeventeenQ1OptionOne],
-    [, , weekSeventeenQ1OptionTwo],
-    [, , weekSeventeenQ1OptionThree],
-    [, , weekSeventeenQ1OptionFour],
-    [, , weekSeventeenQ1OptionFive],
-  ] = week17Q1Response;
+      const { recommendationTwo } = week17Q2Analysis(week17Query);
 
-  const week17Q1ResponseSorted = week17Q1Response.slice().sort((a, b) => b[2] - a[2]);
+      const {
+        weekSeventeenQ3OptionOne,
+        weekSeventeenQ3OptionTwo,
+        weekSeventeenQ3OptionThree,
+        weekSeventeenQ3OptionFour,
+        weekSeventeenQ3OptionFive,
+        recommendationThree,
+      } = week17Q3Analysis(week17Query);
 
-  const [[, recommendationOne], [, ,], [, ,], [, ,], [, ,]] = week17Q1ResponseSorted;
+      const { recommendationFour } = week17Q5Analysis(week17Query);
 
-  return {
-    weekSeventeenQ1OptionOne,
-    weekSeventeenQ1OptionTwo,
-    weekSeventeenQ1OptionThree,
-    weekSeventeenQ1OptionFour,
-    weekSeventeenQ1OptionFive,
-    recommendationOne,
-  };
-};
+      const {
+        weekSeventeenQ6OptionOne,
+        weekSeventeenQ6OptionTwo,
+        weekSeventeenQ6OptionThree,
+        weekSeventeenQ6OptionFour,
+        weekSeventeenQ6OptionFive,
+      } = totalResponseForWeek17Q6(week17Query);
 
-export const week17Q2Analysis = (week17Query: any) => {
-  const week17Q2Response = week17Question2Responses(week17Query);
+      // Consolidate all analysis into a single object
+      const consolidatedAnalysis: IConsolidatedAnalysisResultsChapter4 = {
+        week15: {
+          weekFifteenQ1OptionOne,
+          weekFifteenQ1OptionTwo,
+          weekFifteenQ1OptionThree,
+          weekFifteenQ1OptionFour,
+          weekFifteenQ1OptionFive,
+          weekFifteenQ5OptionOne,
+          weekFifteenQ5OptionTwo,
+          weekFifteenQ5OptionThree,
+          weekFifteenQ5OptionFour,
+          weekFifteenQ5OptionFive,
+        },
+        week16: {
+          weekSixteenQ1OptionOne,
+          weekSixteenQ1OptionTwo,
+          weekSixteenQ1OptionThree,
+          weekSixteenQ1OptionFour,
+          weekSixteenQ1OptionFive,
+          weekSixteenQ2OptionOne,
+          weekSixteenQ2OptionTwo,
+          weekSixteenQ2OptionThree,
+          weekSixteenQ2OptionFour,
+          weekSixteenQ2OptionFive,
+          weekSixteenQ6OptionOne,
+          weekSixteenQ6OptionTwo,
+          weekSixteenQ6OptionThree,
+          weekSixteenQ6OptionFour,
+          weekSixteenQ6OptionFive,
+        },
+        week17: {
+          weekSeventeenQ1OptionOne,
+          weekSeventeenQ1OptionTwo,
+          weekSeventeenQ1OptionThree,
+          weekSeventeenQ1OptionFour,
+          weekSeventeenQ1OptionFive,
+          weekSeventeenQ3OptionOne,
+          weekSeventeenQ3OptionTwo,
+          weekSeventeenQ3OptionThree,
+          weekSeventeenQ3OptionFour,
+          weekSeventeenQ3OptionFive,
+          weekSeventeenQ6OptionOne,
+          weekSeventeenQ6OptionTwo,
+          weekSeventeenQ6OptionThree,
+          weekSeventeenQ6OptionFour,
+          weekSeventeenQ6OptionFive,
+          recommendationOne,
+          recommendationTwo,
+          recommendationThree,
+          recommendationFour,
+        },
+      };
 
-  const week17Q2ResponseSorted = week17Q2Response.slice().sort((a, b) => b[2] - a[2]);
+      // Build final response
+      const finalResponseData: IFinalResponseChapter4 = buildFinalResponseObjectChapter4(
+        consolidatedAnalysis,
+        schoolName,
+      );
 
-  const [[, recommendationTwo], [, ,], [, ,], [, ,], [, ,]] = week17Q2ResponseSorted;
+      // Generate PDF report from processed data
+      const { buffer: pdfBuffer } = await PdfGeneratorService.generatePdf({
+        htmlContent: chapterFourDocumentGenerator(finalResponseData),
+        fileName: `chapter_4_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`,
+        saveToFile: false,
+      });
 
-  return {
-    recommendationTwo,
-  };
-};
+      // Upload to S3
+      const fileName = `reports/chapter_4_${school_id}_${Date.now()}.pdf`;
+      const uploadResponse = await s3UploadV3(fileName, "report_pdf", pdfBuffer);
 
-export const week17Q3Analysis = (week17Query: any) => {
-  const week17Q3Response = week17Question3Responses(week17Query);
+      // Calculate processing time
+      const processingTime = Date.now() - startTime;
 
-  // Destructuring each option into variables
-  const [
-    [, , weekSeventeenQ3OptionOne],
-    [, , weekSeventeenQ3OptionTwo],
-    [, , weekSeventeenQ3OptionThree],
-    [, , weekSeventeenQ3OptionFour],
-    [, , weekSeventeenQ3OptionFive],
-  ] = week17Q3Response;
+      // Prepare success response
+      const successData: IReportGenerationSuccess = {
+        fileUrl: uploadResponse.fileUrl,
+        schoolName,
+        schoolId: school_id,
+        grade: "9",
+        generatedAt: new Date().toISOString(),
+        reportType: "chapter_4",
+        fileSize: pdfBuffer.length,
+      };
 
-  const week17Q3ResponseSorted = week17Q3Response.slice().sort((a, b) => b[2] - a[2]);
+      const response = ApiResponseBuilder.success(
+        "Grade 9 Chapter 4 report generated successfully",
+        successData,
+        { processingTime },
+      );
 
-  const [[, recommendationThree], [, ,], [, ,], [, ,], [, ,]] = week17Q3ResponseSorted;
-
-  return {
-    weekSeventeenQ3OptionOne,
-    weekSeventeenQ3OptionTwo,
-    weekSeventeenQ3OptionThree,
-    weekSeventeenQ3OptionFour,
-    weekSeventeenQ3OptionFive,
-    recommendationThree,
-  };
-};
-
-export const week17Q5Analysis = (week17Query: any) => {
-  const week17Q5Response = week17Question5Responses(week17Query);
-
-  const week17Q5ResponseSorted = week17Q5Response.slice().sort((a, b) => b[2] - a[2]);
-
-  const [[, recommendationFour], [, ,], [, ,], [, ,], [, ,]] = week17Q5ResponseSorted;
-
-  return {
-    recommendationFour,
-  };
-};
-
-export const totalResponseForWeek17Q6 = (week17Query: any) => {
-  const week17Q6Response = week17Question6Responses(week17Query);
-
-  // Destructuring the array
-  const [, weekSeventeenQ6OptionOne] = week17Q6Response[0];
-  const [, weekSeventeenQ6OptionTwo] = week17Q6Response[1];
-  const [, weekSeventeenQ6OptionThree] = week17Q6Response[2];
-  const [, weekSeventeenQ6OptionFour] = week17Q6Response[3];
-  const [, weekSeventeenQ6OptionFive] = week17Q6Response[4];
-  return {
-    weekSeventeenQ6OptionOne,
-    weekSeventeenQ6OptionTwo,
-    weekSeventeenQ6OptionThree,
-    weekSeventeenQ6OptionFour,
-    weekSeventeenQ6OptionFive,
-  };
-};
-
-const generateReportController = async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const school_id = 1;
-
-    const [week15Query, week16Query, week17Query] = await Promise.all([
-      runQuery(week15, [school_id]),
-      runQuery(week16, [school_id]),
-      runQuery(week17, [school_id]),
-    ]);
-
-    const schoolName = week15Query.length > 0 ? week15Query[0]["School Name"] : "Unknown";
-    const year = new Date().getFullYear();
-
-    const {
-      weekFifteenQ1OptionOne,
-      weekFifteenQ1OptionTwo,
-      weekFifteenQ1OptionThree,
-      weekFifteenQ1OptionFour,
-      weekFifteenQ1OptionFive,
-    } = totalResponseForWeek15Q1(week15Query);
-
-    const {
-      weekFifteenQ5OptionOne,
-      weekFifteenQ5OptionTwo,
-      weekFifteenQ5OptionThree,
-      weekFifteenQ5OptionFour,
-      weekFifteenQ5OptionFive,
-    } = totalResponseForWeek15Q5(week15Query);
-
-    const {
-      weekSixteenQ1OptionOne,
-      weekSixteenQ1OptionTwo,
-      weekSixteenQ1OptionThree,
-      weekSixteenQ1OptionFour,
-      weekSixteenQ1OptionFive,
-    } = totalResponseForWeek16Q1(week16Query);
-
-    const {
-      weekSixteenQ2OptionOne,
-      weekSixteenQ2OptionTwo,
-      weekSixteenQ2OptionThree,
-      weekSixteenQ2OptionFour,
-      weekSixteenQ2OptionFive,
-    } = totalResponseForWeek16Q2(week16Query);
-
-    const {
-      weekSixteenQ6OptionOne,
-      weekSixteenQ6OptionTwo,
-      weekSixteenQ6OptionThree,
-      weekSixteenQ6OptionFour,
-      weekSixteenQ6OptionFive,
-    } = totalResponseForWeek16Q6(week16Query);
-
-    const {
-      weekSeventeenQ1OptionOne,
-      weekSeventeenQ1OptionTwo,
-      weekSeventeenQ1OptionThree,
-      weekSeventeenQ1OptionFour,
-      weekSeventeenQ1OptionFive,
-      recommendationOne,
-    } = week17Q1Analysis(week17Query);
-
-    const { recommendationTwo } = week17Q2Analysis(week17Query);
-
-    const {
-      weekSeventeenQ3OptionOne,
-      weekSeventeenQ3OptionTwo,
-      weekSeventeenQ3OptionThree,
-      weekSeventeenQ3OptionFour,
-      weekSeventeenQ3OptionFive,
-      recommendationThree,
-    } = week17Q3Analysis(week17Query);
-
-    const { recommendationFour } = week17Q5Analysis(week17Query);
-
-    // week 4 , q 5
-    const {
-      weekSeventeenQ6OptionOne,
-      weekSeventeenQ6OptionTwo,
-      weekSeventeenQ6OptionThree,
-      weekSeventeenQ6OptionFour,
-      weekSeventeenQ6OptionFive,
-    } = totalResponseForWeek17Q6(week17Query);
-
-    const finalValueObject: IFinalResponseChapter4 = {
-      year: year,
-      schoolName: schoolName,
-      weekFifteenQ1OptionOne: weekFifteenQ1OptionOne,
-      weekFifteenQ1OptionTwo: weekFifteenQ1OptionTwo,
-      weekFifteenQ1OptionThree: weekFifteenQ1OptionThree,
-      weekFifteenQ1OptionFour: weekFifteenQ1OptionFour,
-      weekFifteenQ1OptionFive: weekFifteenQ1OptionFive,
-      weekFifteenQ5OptionOne: weekFifteenQ5OptionOne,
-      weekFifteenQ5OptionTwo: weekFifteenQ5OptionTwo,
-      weekFifteenQ5OptionThree: weekFifteenQ5OptionThree,
-      weekFifteenQ5OptionFour: weekFifteenQ5OptionFour,
-      weekFifteenQ5OptionFive: weekFifteenQ5OptionFive,
-      weekSixteenQ1OptionOne: weekSixteenQ1OptionOne,
-      weekSixteenQ1OptionTwo: weekSixteenQ1OptionTwo,
-      weekSixteenQ1OptionThree: weekSixteenQ1OptionThree,
-      weekSixteenQ1OptionFour: weekSixteenQ1OptionFour,
-      weekSixteenQ1OptionFive: weekSixteenQ1OptionFive,
-      weekSixteenQ2OptionOne: weekSixteenQ2OptionOne,
-      weekSixteenQ2OptionTwo: weekSixteenQ2OptionTwo,
-      weekSixteenQ2OptionThree: weekSixteenQ2OptionThree,
-      weekSixteenQ2OptionFour: weekSixteenQ2OptionFour,
-      weekSixteenQ2OptionFive: weekSixteenQ2OptionFive,
-      weekSixteenQ6OptionOne: weekSixteenQ6OptionOne,
-      weekSixteenQ6OptionTwo: weekSixteenQ6OptionTwo,
-      weekSixteenQ6OptionThree: weekSixteenQ6OptionThree,
-      weekSixteenQ6OptionFour: weekSixteenQ6OptionFour,
-      weekSixteenQ6OptionFive: weekSixteenQ6OptionFive,
-      weekSeventeenQ1OptionOne: weekSeventeenQ1OptionOne,
-      weekSeventeenQ1OptionTwo: weekSeventeenQ1OptionTwo,
-      weekSeventeenQ1OptionThree: weekSeventeenQ1OptionThree,
-      weekSeventeenQ1OptionFour: weekSeventeenQ1OptionFour,
-      weekSeventeenQ1OptionFive: weekSeventeenQ1OptionFive,
-      weekSeventeenQ3OptionOne: weekSeventeenQ3OptionOne,
-      weekSeventeenQ3OptionTwo: weekSeventeenQ3OptionTwo,
-      weekSeventeenQ3OptionThree: weekSeventeenQ3OptionThree,
-      weekSeventeenQ3OptionFour: weekSeventeenQ3OptionFour,
-      weekSeventeenQ3OptionFive: weekSeventeenQ3OptionFive,
-      weekSeventeenQ6OptionOne: weekSeventeenQ6OptionOne,
-      weekSeventeenQ6OptionTwo: weekSeventeenQ6OptionTwo,
-      weekSeventeenQ6OptionThree: weekSeventeenQ6OptionThree,
-      weekSeventeenQ6OptionFour: weekSeventeenQ6OptionFour,
-      weekSeventeenQ6OptionFive: weekSeventeenQ6OptionFive,
-      recommendationOne: recommendationOne,
-      recommendationTwo: recommendationTwo,
-      recommendationThree: recommendationThree,
-      recommendationFour: recommendationFour,
-    };
-    const pdfBuffer = await pdfGenerate({
-      htmlContent: chapterFourDocumentGenerator(finalValueObject),
-      fileName: "chapter_4",
-    });
-    const response = await s3UploadV3("output.pdf", "report_pdf", pdfBuffer);
-    return res.status(200).send({ fileUrl: response.fileUrl });
-  } catch (e) {
-    console.log(e);
-    return res.status(500).send(e);
+      res.status(StatusCodes.OK).json(response);
+    } catch (error) {
+      next(error);
+    }
   }
-};
-export default generateReportController;
+}
+
+export const chapter4ReportController = Chapter4ReportController.generateChapter4ReportController;
