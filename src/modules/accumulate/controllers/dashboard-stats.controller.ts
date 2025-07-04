@@ -72,7 +72,7 @@ export class DashboardController {
     ],
   })
   static async getDashboardStats(
-    req: Request<{}, {}, {}, IDashboardQueryParams>,
+    req: Request<unknown, unknown, unknown, IDashboardQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {

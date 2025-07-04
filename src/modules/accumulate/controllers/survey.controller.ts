@@ -101,7 +101,7 @@ export class SurveyController {
     ],
   })
   static async getSurveyData(
-    req: Request<{}, {}, {}, ISurveyQueryParams>,
+    req: Request<unknown, unknown, unknown, ISurveyQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {
@@ -151,7 +151,7 @@ export class SurveyController {
    * @returns {Promise<void>} - Returns a JSON response with survey data, transformation, and metadata
    */
   static async getSurveyDataWithMetadata(
-    req: Request<{}, {}, {}, ISurveyQueryParams>,
+    req: Request<unknown, unknown, unknown, ISurveyQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {

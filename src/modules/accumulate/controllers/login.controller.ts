@@ -87,7 +87,7 @@ export class LoginController {
     ],
   })
   static async getLogins(
-    req: Request<{}, {}, {}, ILoginQueryParams>,
+    req: Request<unknown, unknown, unknown, ILoginQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {

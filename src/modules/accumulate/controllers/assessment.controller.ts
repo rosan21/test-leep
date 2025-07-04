@@ -76,7 +76,7 @@ export class AssessmentController {
     ],
   })
   static async getAssessments(
-    req: Request<{}, {}, {}, IAssessmentQueryParams>,
+    req: Request<unknown, unknown, unknown, IAssessmentQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {
@@ -120,7 +120,7 @@ export class AssessmentController {
    * @returns {Promise<void>} - Returns a JSON response with the assessment data and metadata
    */
   static async getAssessmentsWithMetadata(
-    req: Request<{}, {}, {}, IAssessmentQueryParams>,
+    req: Request<unknown, unknown, unknown, IAssessmentQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {

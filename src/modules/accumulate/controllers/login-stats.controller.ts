@@ -61,7 +61,7 @@ export class LoginStatsController {
     ],
   })
   static async getLoginStats(
-    req: Request<{}, {}, {}, ILoginStatsQueryParams>,
+    req: Request<unknown, unknown, unknown, ILoginStatsQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {

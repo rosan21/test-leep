@@ -76,7 +76,7 @@ export class PostController {
     ],
   })
   static async getPosts(
-    req: Request<{}, {}, {}, IPostQueryParams>,
+    req: Request<unknown, unknown, unknown, IPostQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {
@@ -120,7 +120,7 @@ export class PostController {
    * @returns {Promise<void>} - Returns a JSON response with the post data and metadata
    */
   static async getPostsWithMetadata(
-    req: Request<{}, {}, {}, IPostQueryParams>,
+    req: Request<unknown, unknown, unknown, IPostQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {

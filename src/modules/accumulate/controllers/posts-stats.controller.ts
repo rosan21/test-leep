@@ -98,7 +98,7 @@ export class PostStatsController {
     ],
   })
   static async getPostStats(
-    req: Request<{}, {}, {}, IPostStatsQueryParams>,
+    req: Request<unknown, unknown, unknown, IPostStatsQueryParams>,
     res: Response,
     next: NextFunction,
   ): Promise<void> {
