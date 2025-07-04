@@ -14,7 +14,7 @@ import router from "./routes";
 // =================================================
 import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
-import { swaggerOptions } from "./swagger";
+import { swaggerOptions } from "./core/swagger/config";
 
 // =================================================
 // MIDDLEWARE IMPORTS
