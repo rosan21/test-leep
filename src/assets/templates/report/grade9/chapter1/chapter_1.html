@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEEP Grade 9 Chapter 1 Report</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Arial", sans-serif;
+      background: white;
+    }
+
+    .page {
+      width: 297mm;
+      height: 180mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      page-break-after: always;
+      padding: 2rem;
+      box-sizing: border-box;
+      position: relative;
+      background: white;
+    }
+
+    /* First Page CSS*/
+    .page_div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+      gap: 3rem;
+    }
+
+    /* Image container - left side */
+    .image_container {
+      width: 55%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image_container img {
+      width: 100%;
+      height: auto;
+      max-height: 90%;
+      object-fit: contain;
+      border: 6px solid #90ee90;
+      border-radius: 12px;
+    }
+
+    /* Data container - right side */
+    .data_div {
+      width: 45%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem 0;
+      position: relative;
+    }
+
+    /* School year at top right */
+    .school_year_top {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: #ffd700;
+      color: black;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 6px;
+    }
+
+    /* Main title section */
+    .data_div_center {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      margin-top: 4rem;
+    }
+
+    .data_div_center h1 {
+      font-size: 5rem;
+      font-weight: 300;
+      margin: 0.2rem 0;
+      color: #00bfff;
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+
+    .grade_highlight {
+      background-color: #ffd700;
+      color: #00bfff;
+      padding: 0.3rem 1rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0 0.5rem;
+      font-weight: bold;
+    }
+
+    .chapter_highlight {
+      background-color: #ffd700;
+      color: #00bfff;
+      padding: 0.3rem 1rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0 0.5rem;
+      font-weight: bold;
+    }
+
+    /* School name at bottom */
+    .data_div_bottom {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .data_div_bottom .school_name {
+      background-color: #ffd700;
+      color: black;
+      padding: 0.8rem 2rem;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    /* Logo in bottom right of content area */
+    .logo_container {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo_container img {
+      height: 40px;
+      width: auto;
+    }
+
+    .logo_container .powered_by {
+      font-size: 0.75rem;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+
+    /* Second Page CSS*/
+    .secondPageFlex {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 530px;
+      gap: 0;
+    }
+
+    .image_section {
+      width: 50%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image_section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .secondPageData {
+      width: 50%;
+      height: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+    }
+
+    .page_title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .page_title h2 {
+      font-size: 1.8rem;
+      color: #00bfff;
+      font-weight: 300;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    .grade_section {
+      margin-bottom: 0.8rem;
+    }
+
+    .grade_header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.3rem;
+      gap: 1.5rem;
+    }
+
+    .grade_number {
+      font-size: 1.5=3rem;
+      font-weight: bold;
+      min-width: 70px;
+    }
+
+    .grade_number.orange {
+      color: #ff8c00;
+    }
+
+    .grade_number.green {
+      color: #32cd32;
+    }
+
+    .grade_number.blue {
+      color: #00bfff;
+    }
+
+    .phase_title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .phase_title.orange {
+      color: #ff8c00;
+    }
+
+    .phase_title.green {
+      color: #32cd32;
+    }
+
+    .phase_title.blue {
+      color: #00bfff;
+    }
+
+    .grade_description {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.3;
+      margin-left: 85px;
+      text-align: justify;
+    }
+
+    /* Third Page CSS*/
+    .page3 {
+      width: 297mm;
+      height: 180mm;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem;
+      box-sizing: border-box;
+      position: relative;
+      background: white;
+      page-break-after: always;
+    }
+
+    /* Header section for page 3 */
+    .header-page3 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header-page3 h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #333;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .header-page3 p {
+      font-size: 1rem;
+      color: #888;
+      margin: 0.5rem 0 0 0;
+      font-weight: normal;
+    }
+
+    /* Main content area for page 3 */
+    .content-page3 {
+      display: flex;
+      flex: 1;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    /* Left side illustration for page 3 */
+    .illustration-page3 {
+      width: 35%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .illustration-page3 svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+
+    .illustration-page3 img {
+      width: 100%;
+      height: auto;
+      max-width: 400px;
+    }
+
+    /* Right side workshops for page 3 */
+    .workshops-container-page3 {
+      width: 65%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .workshops-row-page3 {
+      display: flex;
+      gap: 3rem;
+      justify-content: space-between;
+    }
+
+    .workshop-column-page3 {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .workshop-item-page3 {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .workshop-header-page3 {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .workshop-icon-page3 {
+      width: 12px;
+      height: 12px;
+      transform: rotate(45deg);
+    }
+
+    .workshop-01-page3 .workshop-icon-page3 {
+      background-color: #2e86ab;
+    }
+
+    .workshop-02-page3 .workshop-icon-page3 {
+      background-color: #f24236;
+    }
+
+    .workshop-03-page3 .workshop-icon-page3 {
+      background-color: #0f7b0f;
+    }
+
+    .workshop-04-page3 .workshop-icon-page3 {
+      background-color: #2e86ab;
+    }
+
+    .workshop-number-page3 {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .workshop-title-page3 {
+      background-color: #ffd700;
+      color: black;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      border-radius: 3px;
+      margin-bottom: 0.3rem;
+      display: inline-block;
+    }
+
+    .workshop-description-page3 {
+      background-color: #ffd700;
+      color: black;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.6rem;
+      font-weight: bold;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Footer for page 3 */
+    .footer-page3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+    }
+
+    .school-name-page3 {
+      background-color: #ffd700;
+      color: black;
+      padding: 0.4rem 1.5rem;
+      /* Reduced vertical padding for better alignment */
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 4px;
+      margin-top: 2rem;
+    }
+
+    /* Fourth Page CSS*/
+    .fourthPageFlex {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+      width: 100%;
+    }
+
+    .fourthPageHeader {
+      text-align: center;
+      margin-bottom: 3rem;
+      width: 100%;
+    }
+
+    .fourthPageHeader h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 0 0 1rem 0;
+      letter-spacing: 1px;
+    }
+
+    .fourthPageHeader .subtitle {
+      font-size: 0.8rem;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    .subtitle .scale-text {
+      color: #3498db;
+      font-weight: 500;
+    }
+
+    .centralFlex {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+
+    .centralItem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 32%;
+      height: 100%;
+    }
+
+    .centralItem img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+    }
+
+    .centralItem .title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .centralItem .year {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+
+    .centralItem .year.highlight {
+      background: #f1c40f;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .centralItem .description {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      max-width: 280px;
+    }
+
+    .centralItem .score {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      background: #f1c40f;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .percentage-text {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.4;
+      max-width: 280px;
+    }
+
+    .percentage-highlight {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #2c3e50;
+    }
+
+    .mainFooter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    .name {
+      background: #f1c40f;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      font-size: 1rem;
+      color: #2c3e50;
+      text-transform: uppercase;
+    }
+
+    .photoText {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .photoText img {
+      width: 40px;
+      height: auto;
+    }
+
+    .photoText .powered-by {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.2;
+    }
+
+    /* Placeholder background colors for images */
+    .img-placeholder-1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .img-placeholder-2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .img-placeholder-3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Fifth Page CSS */
+    .fifthPageFlex {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center !important;
+      justify-content: center !important;
+      row-gap: 2rem;
+      height: 100%;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+      font-size: 1rem;
+      color: #666;
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.4;
+      margin-bottom: 2rem;
+    }
+
+    .gauge-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 200px;
+      margin-bottom: 2rem;
+    }
+
+    .meter-image {
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .studentReview {
+      display: flex;
+      flex-direction: row;
+      column-gap: 4rem;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .eachReview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .eachReview> :first-child {
+      font-size: 0.9rem;
+      font-weight: bold;
+      height: auto;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .eachReview> :nth-child(2) {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #f1c40f;
+      background: #f1c40f;
+      color: #333;
+      padding: 0.2rem 0.8rem;
+      border-radius: 4px;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .school-info {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: #f1c40f;
+      color: #333;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+
+
+    /* Sixth Page CSS */
+    .image-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .title-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 3rem;
+      z-index: 5;
+    }
+
+    .title-overlay h1 {
+      font-size: 4rem;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      letter-spacing: 0.1em;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .cheers-fears-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Seventh Page CSS */
+    .seventh-page {
+      width: 297mm;
+      height: 180mm;
+      display: flex;
+      flex-direction: row;
+      padding: 0;
+      box-sizing: border-box;
+      position: relative;
+      background: white;
+    }
+
+    /* Left side with the existing image */
+    .seventh-page-left {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seventh-page-left img {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    /* Right section with content */
+    .seventh-page-right {
+      width: 50%;
+      height: 100%;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+
+    .seventh-page-intro {
+      font-size: 1.4rem;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+      color: #2c3e50;
+      font-weight: 500;
+    }
+
+    .seventh-page-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .seventh-page-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .seventh-page-header {
+      padding: 1rem;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .seventh-cheer-header {
+      background: linear-gradient(45deg, #00bcd4, #0097a7);
+    }
+
+    .seventh-fear-header {
+      background: linear-gradient(45deg, #8bc34a, #689f38);
+    }
+
+    .seventh-page-content {
+      flex: 1;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f9fa;
+      font-size: 1rem;
+      color: #555;
+      text-align: center;
+      min-height: 80px;
+    }
+
+    /* eight Page CSS */
+    .eighth-page {
+      page-break-after: always;
+    }
+
+    .eighth-page-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1;
+      justify-content: center;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .eighth-page-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #333;
+      line-height: 1.4;
+      max-width: 900px;
+    }
+
+    .eighth-page-influences-grid {
+      display: flex;
+      flex-direction: row;
+      gap: 8rem;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .eighth-page-influence-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .eighth-page-circular-image {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eighth-page-circular-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .eighth-page-influence-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      max-width: 250px;
+      line-height: 1.3;
+    }
+
+    .eighth-page-percentage {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #000;
+      background: #ffd700;
+      padding: 0.3rem 1rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .eighth-page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 2rem;
+    }
+
+    .eighth-page-school-info {
+      background: #ffd700;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      color: #000;
+      font-size: 0.9rem;
+    }
+
+    .eighth-page-powered-by {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .eighth-page-powered-by img {
+      height: 40px;
+    }
+
+    .eighth-page-powered-by-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.2;
+    }
+
+    .eighth-page-powered-by-text .eighth-page-main-text {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* ninth Page CSS */
+    .ninth-page {
+      page-break-after: always;
+    }
+
+    .ninth-page-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1;
+      justify-content: center;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .ninth-page-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #333;
+      line-height: 1.4;
+      max-width: 900px;
+    }
+
+    .ninth-page-influences-grid {
+      display: flex;
+      flex-direction: row;
+      gap: 4rem;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .ninth-page-influence-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .ninth-page-circular-image {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ninth-page-circular-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ninth-page-influence-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      max-width: 280px;
+      line-height: 1.3;
+    }
+
+    .ninth-page-percentage {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #000;
+      background: #ffd700;
+      padding: 0.3rem 1rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .ninth-page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 2rem;
+    }
+
+    .ninth-page-school-info {
+      background: #ffd700;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      color: #000;
+      font-size: 0.9rem;
+    }
+
+    .ninth-page-powered-by {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .ninth-page-powered-by img {
+      height: 40px;
+    }
+
+    .ninth-page-powered-by-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.2;
+    }
+
+    .ninth-page-powered-by-text .ninth-page-main-text {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .tenth-page {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    .tenth-page-background-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .tenth-page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .tenth-page-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .tenth-page-main-title {
+      font-size: 4rem;
+      font-weight: bold;
+      color: white;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 2px;
+    }
+
+    .tenth-page-subtitle {
+      font-size: 1.8rem;
+      color: white;
+      font-weight: 400;
+      line-height: 1.4;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      max-width: 800px;
+    }
+
+    .tenth-page-highlight {
+      font-size: 1rem;
+      color: white;
+      position: relative;
+      top: 0.2rem;
+      font-weight: normal;
+    }
+
+    .page11 {
+      width: 297mm;
+      height: 180mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      page-break-after: always;
+      padding: 2rem;
+      box-sizing: border-box;
+      position: relative;
+      background: white;
+    }
+
+    .page11Flex {
+      display: flex;
+      flex-direction: column;
+      row-gap: 4rem;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page11TopText {
+      font-size: 2.2rem;
+      font-weight: normal;
+      text-align: center;
+      color: #333;
+      line-height: 1.2;
+    }
+
+    .page11MiddleItems {
+      display: flex;
+      flex-direction: row;
+      column-gap: 2rem;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .page11Texts {
+      display: flex;
+      flex-direction: column;
+      row-gap: 3rem;
+      width: 33.33%;
+    }
+
+    .page11Text {
+      display: flex;
+      flex-direction: column;
+      row-gap: 0.5rem;
+      width: 100%;
+      text-align: left;
+    }
+
+    .page11BoldText {
+      font-weight: bold;
+      font-size: 1rem;
+      color: #333;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .page11Text div:last-child {
+      font-size: .8rem;
+      line-height: 1.4;
+      color: #666;
+      text-align: justify;
+    }
+
+    #page11Image {
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .page11Footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: -5rem;
+    }
+
+    .page11Name {
+      background: #FFD700;
+      color: #333;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .page11PhotoText {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .page11LogoImg {
+      width: 30%;
+      max-width: 100px;
+    }
+
+    .page11LogoText {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.2;
+    }
+
+    .page12Wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      justify-content: space-between;
+    }
+
+    .page12Content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 2rem;
+    }
+
+    .page12Title {
+      font-size: 1.8rem;
+      font-weight: normal;
+      text-align: center;
+      color: #000;
+      margin-bottom: 3rem;
+      max-width: 80%;
+    }
+
+    .page12Categories {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .page12Category {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      max-width: 200px;
+    }
+
+    .page12Category img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .page12CategoryName {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #00B4D8;
+      margin-bottom: 1rem;
+    }
+
+    .page12CategoryDesc {
+      font-size: 0.9rem;
+      color: #000;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+      min-height: 4rem;
+    }
+
+    .page12Percentage {
+      background: #FFD700;
+      color: #000;
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: normal;
+    }
+
+    .page12Footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: white;
+    }
+
+    .page12SchoolInfo {
+      background: #FFD700;
+      color: #000;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: normal;
+    }
+
+    .page12Branding {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .page12Logo {
+      width: 60px;
+      height: 40px;
+      background: #00B4D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    .page12PoweredText {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.7rem;
+      color: #000;
+    }
+
+    .page12PoweredText div:last-child {
+      font-weight: bold;
+    }
+
+    /* Slide 14 Exact Layout */
+    .slide14-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .slide14-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .slide14-main-title {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #2c3e50;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .slide14-subtitle {
+      background: #f1c40f;
+      color: #000;
+      padding: 0.4rem 2rem;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .slide14-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex: 1;
+      gap: 4rem;
+      margin-bottom: 2rem;
+    }
+
+    .slide14-recommendations {
+      display: flex;
+      flex-direction: column;
+      gap: 6rem;
+      width: 50%;
+    }
+
+    .slide14-left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 6rem;
+      width: 48%;
+    }
+
+    .slide14-right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 6rem;
+      width: 48%;
+    }
+
+    .slide14-recommendation {
+      text-align: left;
+    }
+
+    .slide14-rec-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 0.8rem;
+    }
+
+    .slide14-rec-content {
+      background: #f1c40f;
+      padding: 1rem;
+      border-radius: 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #000;
+      font-weight: normal;
+    }
+
+    .slide14-image-container {
+      width: 40%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide14-circle-image {
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .slide14-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    .slide14-school-name {
+      background: #f1c40f;
+      color: #000;
+      padding: 0.4rem 1.5rem;
+      border-radius: 0;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .slide14-powered-by {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .slide14-powered-by img {
+      width: 60px;
+      height: auto;
+    }
+
+    .slide14-powered-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .slide14-powered-text div:first-child {
+      font-size: 0.7rem;
+      color: #666;
+    }
+
+    .slide14-powered-text div:last-child {
+      font-weight: bold;
+      color: #000;
+    }
+
+    .slide14-recommendations-grid {
+      display: flex;
+      justify-content: space-between;
+      width: 55%;
+    }
+  </style>
+</head>
+<!--Page 1-->
+<div class="page">
+  <div class="page_div">
+    <!-- Left side - Image -->
+    <div class="image_container">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/Copy of 1.png" alt="School community image" />
+    </div>
+
+    <!-- Right side - Content -->
+    <div class="data_div">
+      <!-- School year at top right -->
+      <div class="school_year_top">SCHOOL YEAR 20XX | 20YY</div>
+
+      <!-- Main title section -->
+      <div class="data_div_center">
+        <h1>
+          LEEP <span class="grade_highlight">9<sup>TH</sup></span> GRADE
+        </h1>
+        <h1>CHAPTER <span class="chapter_highlight">1</span> REPORT</h1>
+      </div>
+
+      <!-- School name at bottom -->
+      <div class="data_div_bottom">
+        <div class="school_name">School Name</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="logo_container">
+    <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <div class="powered_by">
+      <div>POWERED BY</div>
+      <div style="font-weight: bold">OPEN MY NETWORK</div>
+    </div>
+  </div>
+</div>
+
+<!--Page 2-->
+<div class="page">
+  <div class="secondPageFlex">
+    <div class="image_section">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/Copy of 2.png" alt="Students with LEEP torch" />
+    </div>
+    <div class="secondPageData">
+      <div class="page_title">
+        <h2>STUDENT LEEP EXPERIENCE BY GRADE</h2>
+      </div>
+
+      <div class="grade_section">
+        <div class="grade_header">
+          <div class="grade_number green">9TH</div>
+          <h3 class="phase_title green">ASSIMILATION PHASE & THEME</h3>
+        </div>
+        <div class="grade_description">
+          Designed to helps students create a plan to make their transition
+          from middle school to high school smooth and successful, giving
+          them the support and skills they need to start their journey
+          confidence!
+        </div>
+      </div>
+
+      <div class="grade_section">
+        <div class="grade_header">
+          <div class="grade_number orange">10TH</div>
+          <h3 class="phase_title orange">EXPLORATION PHASE & THEME</h3>
+        </div>
+        <div class="grade_description">
+          Designed to introduce, teach, and explore different types of
+          post-secondary options for students, helping them discover the
+          best paths for their future after high school.
+        </div>
+      </div>
+
+      <div class="grade_section">
+        <div class="grade_header">
+          <div class="grade_number green">11TH</div>
+          <h3 class="phase_title green">INTERACTION PHASE & THEME</h3>
+        </div>
+        <div class="grade_description">
+          Designed to boost students' preparation, engagement, and
+          confidence when interacting with colleges and employers, ensuring
+          they feel ready and self-assured as they explore future
+          opportunities.
+        </div>
+      </div>
+
+      <div class="grade_section">
+        <div class="grade_header">
+          <div class="grade_number blue">12TH</div>
+          <h3 class="phase_title blue">PREPARATION PHASE & THEME</h3>
+        </div>
+        <div class="grade_description">
+          Designed to help students create a clear plan of action for a
+          smooth transition from high school to their chosen post-secondary
+          options, ensuring they are well-prepared for the next chapter of
+          their journey.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="logo_container">
+    <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <div class="powered_by">
+      <div>POWERED BY</div>
+      <div style="font-weight: bold">OPEN MY NETWORK</div>
+    </div>
+  </div>
+</div>
+
+<!--Page 3-->
+<div class="page3">
+  <!-- Header -->
+  <div class="header-page3">
+    <h1>9<sup>TH</sup> GRADE DATA REPORT</h1>
+    <p>Chapter 1 - INTRODUCTION TOWARDS GREATNESS</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-page3">
+    <!-- Left side illustration -->
+    <div class="illustration-page3">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/Copy of 3.png" alt="Educational illustration with various learning icons" />
+    </div>
+
+    <!-- Right side workshops -->
+    <div class="workshops-container-page3">
+      <div class="workshops-row-page3">
+        <!-- Left column -->
+        <div class="workshop-column-page3">
+          <div class="workshop-item-page3 workshop-01-page3">
+            <div class="workshop-header-page3">
+              <div class="workshop-icon-page3"></div>
+              <span class="workshop-number-page3">WORKSHOP 01</span>
+            </div>
+            <div class="workshop-title-page3">
+              Week 1 - Workshop - Introduction (Questions)
+            </div>
+            <div class="workshop-description-page3">DESCRIPTION:</div>
+          </div>
+
+          <div class="workshop-item-page3 workshop-02-page3">
+            <div class="workshop-header-page3">
+              <div class="workshop-icon-page3"></div>
+              <span class="workshop-number-page3">WORKSHOP 02</span>
+            </div>
+            <div class="workshop-title-page3">
+              Week 2 Workshop - Cheers & Fears (Questions)
+            </div>
+            <div class="workshop-description-page3">DESCRIPTION:</div>
+          </div>
+
+          <div class="workshop-item-page3 workshop-03-page3">
+            <div class="workshop-header-page3">
+              <div class="workshop-icon-page3"></div>
+              <span class="workshop-number-page3">WORKSHOP 03</span>
+            </div>
+            <div class="workshop-title-page3">
+              Week 3 -Workshop - Freshman Journey PT 1
+            </div>
+            <div class="workshop-description-page3">DESCRIPTION:</div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="workshop-column-page3">
+          <div class="workshop-item-page3 workshop-04-page3">
+            <div class="workshop-header-page3">
+              <div class="workshop-icon-page3"></div>
+              <span class="workshop-number-page3">WORKSHOP 04</span>
+            </div>
+            <div class="workshop-title-page3">
+              Week 4 - Workshop - Freshman Journey PT 2
+            </div>
+            <div class="workshop-description-page3">DESCRIPTION:</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="eighth-page-footer">
+    <div class="eighth-page-school-info">
+      SCHOOL NAME | TEACHER NAME
+    </div>
+    <div class="eighth-page-powered-by">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" />
+      <div class="eighth-page-powered-by-text">
+        <div class="eighth-page-main-text">POWERED BY</div>
+        <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Page 4-->
+<div class="page">
+  <div class="fourthPageFlex">
+    <div class="fourthPageHeader">
+      <h1>9<sup>TH</sup> GRADE LEVEL OF SUPPORT FOR TRANSITION</h1>
+      <div class="subtitle">
+        We asked students to rate how confident and supported they feel
+        about starting high school —
+        <span class="scale-text">on a scale from 1 (not supported at all) to 10 (fully confident
+          and supported)</span>.
+      </div>
+    </div>
+
+    <div class="centralFlex">
+      <div class="centralItem">
+        <div class="img-placeholder-1" style="width: 200px; height: 180px; border-radius: 50%">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/1.png" />
+        </div>
+        <div class="title">LEEP SCHOOLS THIS YEAR</div>
+        <div class="year highlight">(20XX)</div>
+        <div class="description">
+          On average, students across LEEP schools rated their confidence
+          and support level when transitioning to high school as...
+        </div>
+        <div class="score">X</div>
+      </div>
+
+      <div class="centralItem">
+        <div class="img-placeholder-2" style="width: 200px; height: 180px; border-radius: 50%">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/2.png" />
+        </div>
+        <div class="title">FEELING FROM YOUR STUDENTS</div>
+        <div class="description">
+          On average, your students rated their confidence and support level
+          as they get ready for high school as...
+        </div>
+        <div class="score">X</div>
+      </div>
+
+      <div class="centralItem">
+        <div class="img-placeholder-3" style="width: 200px; height: 180px; border-radius: 50%">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/3.png" />
+        </div>
+        <div class="title">PERCENTAGE OF STUDENTS</div>
+        <div class="percentage-text">
+          At your school, <span class="percentage-highlight">X%</span> of
+          students took part in the survey, giving us great insight into how
+          they're feeling about the move to high school.
+        </div>
+      </div>
+    </div>
+
+    <div class="eighth-page-footer">
+      <div class="eighth-page-school-info">
+        SCHOOL NAME | TEACHER NAME
+      </div>
+      <div class="eighth-page-powered-by">
+        <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" />
+        <div class="eighth-page-powered-by-text">
+          <div class="eighth-page-main-text">POWERED BY</div>
+          <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Page 5-->
+<div class="page">
+  <div class="fifthPageFlex">
+    <div class="page-title">
+      How your students rated their early high school experience.
+    </div>
+    <div class="page-subtitle">
+      The focus was on students' orientation and first week of high school —
+      giving them a chance to reflect on their initial experiences and first
+      impressions.
+    </div>
+
+    <div class="gauge-container">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/2 (1).png" alt="Student Rating Meter" class="meter-image" />
+    </div>
+
+    <div class="studentReview">
+      <div class="eachReview">
+        <div>NOT HAPPY<br />WITH IT</div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>SOMEWHAT<br />DISAPPOINTED</div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>NEUTRAL</div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>MET MY<br />EXPECTATION</div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>EXCEEDED MY<br />EXPECTATION</div>
+        <div>X%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="school-info">SCHOOL NAME | TEACHER NAME</div>
+
+  <div class="logo_container">
+    <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <div class="powered_by">
+      <div>POWERED BY</div>
+      <div style="font-weight: bold">OPEN MY NETWORK</div>
+    </div>
+  </div>
+</div>
+
+<!--Page 6-->
+<div class="page">
+  <div class="image-container">
+    <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/41.png" alt="LEEP Cheers & Fears" class="cheers-fears-image">
+    <div class="title-overlay">
+      <h1>LEEP CHEERS & FEARS</h1>
+    </div>
+  </div>
+</div>
+
+<!--Page 7-->
+<div class="page">
+  <div class="seventh-page">
+    <!-- Left Section with Your Image -->
+    <div class="seventh-page-left">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/4.png" alt="Cheers and Fears Characters">
+    </div>
+
+    <!-- Right Section with Content -->
+    <div class="seventh-page-right">
+      <div class="seventh-page-intro">
+        Here are the two biggest things your students are <em>cheering about</em> — and the two biggest <em>fears</em>
+        on their minds — as they get ready to leave middle school and step into high school!
+      </div>
+
+      <div class="seventh-page-grid">
+        <div class="seventh-page-card">
+          <div class="seventh-page-header seventh-cheer-header">CHEER #1</div>
+          <div class="seventh-page-content">${cheerOne}</div>
+        </div>
+
+        <div class="seventh-page-card">
+          <div class="seventh-page-header seventh-cheer-header">CHEER #2</div>
+          <div class="seventh-page-content">${cheerTwo}</div>
+        </div>
+
+        <div class="seventh-page-card">
+          <div class="seventh-page-header seventh-fear-header">FEAR #1</div>
+          <div class="seventh-page-content">${fearOne}</div>
+        </div>
+
+        <div class="seventh-page-card">
+          <div class="seventh-page-header seventh-fear-header">FEAR #2</div>
+          <div class="seventh-page-content">${fearTwo}</div>
+        </div>
+      </div>
+
+      <div class="school-info">SCHOOL NAME | TEACHER NAME</div>
+    </div>
+  </div>
+</div>
+
+<!--Page 8-->
+<div class="eighth-page">
+  <div class="eighth-page-content">
+    <div class="eighth-page-title">
+      Here's who or what had the biggest influence on your students' choice to attend your school — or to attend high
+      school at all — based on the percentage of students who responded:
+    </div>
+
+    <div class="eighth-page-influences-grid">
+      <div class="eighth-page-influence-card">
+        <div class="eighth-page-circular-image">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/5.png" alt="Family Members" />
+        </div>
+        <div class="eighth-page-influence-label">Family Members or Guardians</div>
+        <div class="eighth-page-percentage">X%</div>
+      </div>
+
+      <div class="eighth-page-influence-card">
+        <div class="eighth-page-circular-image">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/6.png" alt="Friends and Peers" />
+        </div>
+        <div class="eighth-page-influence-label">Friends or Peers Attending the Same School</div>
+        <div class="eighth-page-percentage">X%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eighth-page-footer">
+    <div class="eighth-page-school-info">
+      SCHOOL NAME | TEACHER NAME
+    </div>
+    <div class="eighth-page-powered-by">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" />
+      <div class="eighth-page-powered-by-text">
+        <div class="eighth-page-main-text">POWERED BY</div>
+        <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Page 9-->
+<div class="ninth-page">
+  <div class="ninth-page-content">
+    <div class="ninth-page-title">
+      Here's who or what had the biggest influence on your students' choice to attend your school — or to attend high
+      school at all — based on the percentage of students who responded:
+    </div>
+
+    <div class="ninth-page-influences-grid">
+      <div class="ninth-page-influence-card">
+        <div class="ninth-page-circular-image">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/8.png" alt="Personal Goals and Aspirations" />
+        </div>
+        <div class="ninth-page-influence-label">Personal Goals<br>and Aspirations</div>
+        <div class="ninth-page-percentage">X%</div>
+      </div>
+
+      <div class="ninth-page-influence-card">
+        <div class="ninth-page-circular-image">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/9.png" alt="Personal Experiences or Challenges" />
+        </div>
+        <div class="ninth-page-influence-label">Personal Experiences<br>or Challenges</div>
+        <div class="ninth-page-percentage">X%</div>
+      </div>
+
+      <div class="ninth-page-influence-card">
+        <div class="ninth-page-circular-image">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/7.png" alt="Inspirational Teachers, Mentors, School Staff" />
+        </div>
+        <div class="ninth-page-influence-label">Inspirational Teachers,<br>Mentors, School Staff</div>
+        <div class="ninth-page-percentage">X%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ninth-page-footer">
+    <div class="ninth-page-school-info">
+      SCHOOL NAME | TEACHER NAME
+    </div>
+    <div class="ninth-page-powered-by">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" />
+      <div class="ninth-page-powered-by-text">
+        <div class="ninth-page-main-text">POWERED BY</div>
+        <div class="ninth-page-main-text">OPEN MY NETWORK</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Page 10-->
+<div class="tenth-page">
+  <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/16.png" alt="Students studying" class="tenth-page-background-image">
+  <div class="tenth-page-content">
+    <h1 class="tenth-page-main-title">
+      HOW YOUR 9<span class="tenth-page-highlight">TH</span><br>
+      GRADERS PLAN TO<br>
+      SPEND THEIR TIME
+    </h1>
+    <p class="tenth-page-subtitle">
+      Student shared how they plan to spend most their time to be<br>
+      successful in high school
+    </p>
+  </div>
+</div>
+
+<!--Page 11-->
+<div class="pageWrapper">
+  <div class="page11">
+    <div class="page11Flex">
+      <div class="page11TopText">
+        How your 9th graders see themselves using their time this year.
+      </div>
+
+      <div class="page11MiddleItems">
+        <div class="page11Texts">
+          <div class="page11Text">
+            <div class="page11BoldText">
+              <span style="background-color: yellow;">%</span> of Students
+            </div>
+            <div>
+              say they want to get to know their teachers and counselors better this year — to set themselves up for
+              success.
+            </div>
+          </div>
+
+          <div class="page11Text">
+            <div class="page11BoldText">
+              <span style="background-color: yellow;">%</span> of students
+            </div>
+            <div>
+              actively looking into extracurriculars they feel will support their high school success.
+            </div>
+          </div>
+
+          <div class="page11Text">
+            <div class="page11BoldText">
+              <span style="background-color: yellow;">%</span> of students
+            </div>
+            <div>
+              Exploring extracurricular activities outside the classroom they are interested in, and think will help
+              them succeed in high school?
+            </div>
+          </div>
+        </div>
+
+        <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/10.png" id="page11Image" alt="Students studying">
+
+        <div class="page11Texts">
+          <div class="page11Text">
+            <div class="page11BoldText">
+              <span style="background-color: yellow;">%</span> of Students
+            </div>
+            <div>
+              say they're planning to stay organized and focused — with a study plan to help them succeed in high
+              school.
+            </div>
+          </div>
+
+          <div class="page11Text">
+            <div class="page11BoldText">
+              <span style="background-color: yellow;">%</span> of Students
+            </div>
+            <div>
+              still figuring out their plan for high school success.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ninth-page-footer">
+        <div class="ninth-page-school-info">
+          SCHOOL NAME | TEACHER NAME
+        </div>
+        <div class="ninth-page-powered-by">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" />
+          <div class="ninth-page-powered-by-text">
+            <div class="ninth-page-main-text">POWERED BY</div>
+            <div class="ninth-page-main-text">OPEN MY NETWORK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Page 12-->
+<div class="page12Wrapper">
+  <div class="page12Content">
+    <div class="page12Title">
+      Here's where your students feel they'll need the most support to succeed in high school:
+    </div>
+
+    <div class="page12Categories">
+      <div class="page12Category">
+        <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/11.png" alt="Relationships">
+        <div class="page12CategoryName">RELATIONSHIPS</div>
+        <div class="page12CategoryDesc">Building relationships with the school community (teachers, counselors,
+          classmates etc.)</div>
+        <div class="page12Percentage">X% of Students</div>
+      </div>
+
+      <div class="page12Category">
+        <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/12.png" alt="Planning">
+        <div class="page12CategoryName">PLANNING</div>
+        <div class="page12CategoryDesc">Developing effective study and time management plans</div>
+        <div class="page12Percentage">X% of Students</div>
+      </div>
+
+      <div class="page12Category">
+        <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/13.png" alt="Change">
+        <div class="page12CategoryName">CHANGE</div>
+        <div class="page12CategoryDesc">Breaking old habits and managing all this new change</div>
+        <div class="page12Percentage">X% of Students</div>
+      </div>
+
+      <div class="page12Category">
+        <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/14.png" alt="Focus">
+        <div class="page12CategoryName">FOCUS</div>
+        <div class="page12CategoryDesc">Becoming or staying organized and focus on success in each grade</div>
+        <div class="page12Percentage">X% of Students</div>
+      </div>
+
+      <div class="page12Category">
+        <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/15.png" alt="Awareness">
+        <div class="page12CategoryName">AWARENESS</div>
+        <div class="page12CategoryDesc">Identifying and participating in extracurricular activities outside of the
+          classroom</div>
+        <div class="page12Percentage">X% of Students</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ninth-page-footer">
+    <div class="ninth-page-school-info">
+      SCHOOL NAME | TEACHER NAME
+    </div>
+    <div class="ninth-page-powered-by">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" />
+      <div class="ninth-page-powered-by-text">
+        <div class="ninth-page-main-text">POWERED BY</div>
+        <div class="ninth-page-main-text">OPEN MY NETWORK</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Page 13-->
+<div class="page">
+  <div class="fifthPageFlex">
+    <div class="page-title">
+      Here’s how your students rate their overall experience within their first 30 days in high school:
+    </div>
+    <div class="gauge-container">
+      <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/2 (1).png" alt="Student Rating Meter" class="meter-image" />
+    </div>
+
+    <div class="studentReview">
+      <div class="eachReview">
+        <div>POOR</div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>BELOW AVERAGE </div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>AVERAGE </div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>ABOVE AVERAGE </div>
+        <div>X%</div>
+      </div>
+      <div class="eachReview">
+        <div>EXCELLENT </div>
+        <div>X%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="school-info">SCHOOL NAME | TEACHER NAME</div>
+
+  <div class="logo_container">
+    <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <div class="powered_by">
+      <div>POWERED BY</div>
+      <div style="font-weight: bold">OPEN MY NETWORK</div>
+    </div>
+  </div>
+</div>
+
+<!--Page 14-->
+<div class="page">
+  <div class="slide14-container">
+    <div class="slide14-header">
+      <h1 class="slide14-main-title">LEEP CHAPTER RECOMMENDATIONS</h1>
+      <div class="slide14-subtitle">9TH GRADE CHAPTER #1</div>
+    </div>
+
+    <div class="slide14-content">
+      <div class="slide14-recommendations-grid">
+        <div class="slide14-left-column">
+          <div class="slide14-recommendation">
+            <div class="slide14-rec-title">RECOMMENDATION 1</div>
+            <div class="slide14-rec-content">
+              Green marketing is a practice whereby companies seek to go above.
+            </div>
+          </div>
+
+          <div class="slide14-recommendation">
+            <div class="slide14-rec-title">RECOMMENDATION 3</div>
+            <div class="slide14-rec-content">
+              Green marketing is a practice whereby companies seek to go above.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide14-right-column">
+          <div class="slide14-recommendation">
+            <div class="slide14-rec-title">RECOMMENDATION 2</div>
+            <div class="slide14-rec-content">
+              Green marketing is a practice whereby companies seek to go above.
+            </div>
+          </div>
+
+          <div class="slide14-recommendation">
+            <div class="slide14-rec-title">RECOMMENDATION 4</div>
+            <div class="slide14-rec-content">
+              Green marketing is a practice whereby companies seek to go above.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide14-image-container">
+        <img
+          src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/Copy of 10.png"
+          alt="Team meeting" class="slide14-circle-image">
+      </div>
+    </div>
+
+    <div class="ninth-page-footer">
+        <div class="ninth-page-school-info">
+          SCHOOL NAME | TEACHER NAME
+        </div>
+        <div class="ninth-page-powered-by">
+          <img src="https://omns3bucket.s3.us-east-1.amazonaws.com/data_report/chapter-1/footerImg.png" alt="LEEP Logo" />
+          <div class="ninth-page-powered-by-text">
+            <div class="ninth-page-main-text">POWERED BY</div>
+            <div class="ninth-page-main-text">OPEN MY NETWORK</div>
+          </div>
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+</body>
+
+</html>

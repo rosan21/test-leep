@@ -1,29 +1,45 @@
-# Step 1: Use an official Node.js runtime as a parent image
-FROM node:18-alpine
+# =====================
+# Build Stage
+# =====================
+ARG NODE_VERSION=18
+FROM node:${NODE_VERSION}-alpine AS builder
 
-# Step 2: Set the working directory inside the container
 WORKDIR /app
 
-# Step 3: Copy package.json and package-lock.json
-COPY package*.json ./
-COPY tsconfig.json ./
-
-# Install Chrome for Puppeteer and build tools for TypeScript
+# Install build dependencies
 RUN apk add --no-cache chromium build-base python3
 
-ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+# Copy only what's needed to install and build
+COPY package*.json tsconfig.json ./
+RUN npm ci
 
-# Step 6: Install dependencies (including dev dependencies)
-RUN npm install
-
-# Step 7: Copy the rest of the application code
+# Copy the rest of the code and build
 COPY . .
-
-# Step 8: Build TypeScript code
 RUN npm run build
 
-# Step 10: Expose the port your app will run on
-EXPOSE 9001
+# =====================
+# Production Stage
+# =====================
+FROM node:${NODE_VERSION}-alpine AS production
 
-# Step 11: Run the application
-CMD ["node", "dist/index.js"]
+# Only copy the built app and required files
+WORKDIR /app
+
+# Install Chromium for Puppeteer
+RUN apk add --no-cache chromium
+
+ENV NODE_ENV=production
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+
+# Copy only the required output and minimal package.json
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/package*.json ./
+
+# Install only production dependencies
+RUN npm ci --only=production
+
+# Use non-root user
+USER node
+
+EXPOSE 9001
+CMD ["node", "dist/server.js"]

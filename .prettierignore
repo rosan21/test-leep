@@ -1,0 +1,8 @@
+dist/
+node_modules/
+
+# Ignore static files only
+# src/assets/**/*.{png,jpg,jpeg,svg,ttf,woff,woff2}
+
+docs/
+**/*.md
