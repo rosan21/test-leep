@@ -3,515 +3,1554 @@
 // ============================================================================
 
 export const chapterTwoStyles = `
-    /* 
-    @page {
-    size: A4 landscape;
-    margin: 20mm;
-    }
-    */
-    body {
-        height: 80vh !important;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        /* No width or height set on body */
-    }
-
-    .page {
-        width: 297mm;
-        height: 170mm;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        page-break-after: always;
-        /* Ensure each "slide" starts on a new page in PDF */
-        padding: 1rem;
-    }
-
-    .page:last-child {
-        page-break-after: auto;
-        /* No break after the last page */
-    }
-
-    /* First Page CSS*/
-
-    .pageWrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        page-break-after: always;
-        /* Ensure each "slide" starts on a new page in PDF */
-    }
-
-    .footer {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-    }
-
-    .page_div {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 530px;
-
-    }
-
-    .data_div {
-        width: 50%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-    .data_div_top {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .data_div_bottom {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-
-    /* First Page CSS ends here*/
-
-    /* Second Page CSS*/
-    .secondPageFlex {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-    }
-
-    .secondPageData {
-        padding-left: 1rem;
-    }
-
-    .dataItems {
-        display: flex;
-        align-items: center;
-        flex-direction: row;
-        justify-content: space-around;
-    }
-
-    #textSection {
-        padding-left: 10rem;
-    }
-
-    .footer {
-        padding-top: 1rem;
-        display: flex;
-        flex-direction: row;
-        /* background-color: red; */
-        align-items: center;
-        width: 100%;
-        justify-content: flex-end !important;
-    }
-
-    .footerText {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        align-items: flex-end;
-    }
-
-    #footerImage {
-        padding-left: 17rem !important;
-    }
-
-    /* Second Page CSS Ends Here*/
-
-
-    /* Third Page CSS*/
-    .thirdPageFlex {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        /* background-color: green; */
-    }
-
-    .page3Items {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-around;
-
-    }
-
-    .workshops {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        /* background-color: red; */
-        justify-content: space-between;
-        width: 33.33%;
-        height: 61vh;
-        padding-top: 3rem;
-    }
-
-    .titleWorkshop {
-        width: 100%;
-    }
-
-    .unitWorkshop {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        /* background-color: green; */
-    }
-
-    .workDescription {
-        width: 100%;
-        text-align: left;
-    }
-
-    .workshopTitle {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-        width: 100%;
-        /* background-color: bisque; */
-    }
-
-    .mainFooter {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    /* Third Page CSS Ends Here*/
-
-
-    /*Fourth Page CSS */
-
-    .fourthPageFlex {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        height: 100%;
-    }
-
-    .fourthPageFlex div {
-        width: 50%;
-        display: flex;
-        justify-content: center;
-    }
-
-    .fourthPageFlex div p {
-        font-size: 2.5rem;
-    }
-
-
-    .fifthPageFlex {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        height: 100%;
-    }
-
-
-
-    .fifthPageFlex div {
-        width: 50%;
-        height: 100% !important;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-evenly;
-        align-items: center;
-    }
-
-    .fifthPageFlex div p {
-        font-size: 1.5rem;
-        padding: 1rem;
-    }
-
-    .sixthPageFlex {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        row-gap: 5rem;
-        width: 100%;
-    }
-
-
-
-    .sixthPageHeader {
-        display: flex;
-        flex-direction: column;
-        align-items: center !important;
-        justify-content: center !important;
-    }
-
-    .centralFlex {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        column-gap: 1rem;
-    }
-
-    .centralItem {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        /* background-color: red; */
-        row-gap: 0.5rem;
-        width: 33.33%;
-    }
-
-
-    /*Fourth Page CSS ends here*/
-
-    /*Fifth Page CSS Starts Here */
-    .studentReview {
-        display: flex;
-        flex-direction: row;
-        column-gap: 4rem;
-    }
-
-    .eachReview {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .eachReview> :first-child {
-        font-size: 0.8rem;
-        font-weight: bold;
-        height: 1rem;
-    }
-
-    /*Fifth Page CSS ends here*/
-
-
-    /*Sixth Page CSS Stars Here*/
-
-
-    .textFlex {
-        display: flex;
-        flex-direction: row;
-        column-gap: 10rem;
-        font-weight: bold;
-    }
-
-    .mainSixthText {
-        display: flex;
-        flex-direction: column;
-        /* background-color: aliceblue; */
-        justify-content: center;
-        align-items: center;
-    }
-
-    /*Sixth Page CSS ends here*/
-
-
-    /*Seventh Page CSS starts here*/
-    .seventhPageFlex {
-        display: flex;
-        flex-direction: column;
-        row-gap: 5rem;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .seventhMiddleImage {
-        display: flex;
-        flex-direction: row;
-        column-gap: 2rem;
-        justify-content: center;
-        align-items: center;
-    }
-
-    #seventhPercentage {
-        padding-top: 3rem;
-    }
-
-    .seventhImageAndText {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        row-gap: 1rem;
-    }
-
-    .seventhImageAndText> :nth-child(2) {
-        height: 4rem;
-    }
-
-
-
-    /* Page 7 and 8 CSS ends here */
-
-    .ninthPage {
-        display: block;
-        position: absolute;
-    }
-
-    .ninthPageText {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        z-index: 1;
-        color: white;
-    }
-
-
-    /* Page 9 CSS ends here */
-
-
-    /* Page 10 CSS begins here */
-    .tenthPageFlex {
-        /* background-color: red; */
-        display: flex;
-        flex-direction: column;
-        align-items: start;
-        row-gap: 1rem;
-        justify-content: center;
-    }
-
-    .tenthPageFlex_title {
-        margin-bottom: -2rem;
-        font-size: larger;
-    }
-
-    .tenthPageGrid {
-        height: 10%;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(2, 1fr);
-        gap: 5px;
-    }
-
-    .tenthPageGrid_Card {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .tenthPageGrid_Card p {
-        margin: 0.1rem;
-        text-align: center;
-        font-size: 1.5rem;
-    }
-
-    /*CSS similar to 7th Page for 11th */
-
-    /*CSS similar to 5th Page for 12th */
-
-    /*CSS similar to 10th Page for 17th */
-    #seventeenth {
-        row-gap: 10rem;
-    }
-
-
-    .thirteenthPageFlex {
-        display: flex;
-        flex-direction: column;
-        width: 100% !important;
-        height: 100%;
-    }
-
-    .thirteenthPageFlex_Div {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        height: 100%;
-    }
-
-    .eighteenthPageFlex {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center !important;
-        justify-content: center !important;
-        /* background-color: red; */
-        row-gap: 2rem;
-    }
-
-    .nineteenthPageFlex {
-        display: flex;
-        flex-direction: column;
-        width: 100% !important;
-        height: 100%;
-    }
-
-    .nineteenthPageFlex_Div {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        height: 100%;
-    }
-
-    .nineteenthPageFlex_Div_1 {
-        flex: 1;
-    }
-
-    .nineteenthPageFlex_Div_2 {
-        flex: 1;
-        margin: 1rem;
-    }
-
-    .nineteenthPageFlex_Div_2_Grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(2, 1fr);
-        gap: 10px;
-        width: 100%;
-        height: 300px;
-    }
-
-    .nineteenthPageFlex_Div_2_Grid_Item {}
-
-
-
-    .grid-container {
-        width: 100% !important;
-        height: 80% !important;
-        display: grid !important;
-        grid-template-columns: repeat(3, 33.33%) !important;
-        grid-template-rows: repeat(3, 33.33%) !important;
-        gap: 1px;
-    }
-
-    .grid-item {
-        color: white;
-        height: 100% !important;
-        display: flex !important;
-        flex-direction: column;
-        justify-content: center !important;
-        align-items: center !important;
-        font-size: 12px;
-
-    }
-
-    .grid-item span {
-        font-size: 1.5rem;
-    }
-
-    .grid-item p {
-        text-align: center;
-    }
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+  background: white;
+}
+
+.page {
+  width: 297mm;
+  height: 180mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  page-break-after: always;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  background: white;
+}
+
+/* First Page CSS*/
+.page_div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  gap: 3rem;
+}
+
+/* Image container - left side */
+.image_container {
+  width: 55%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image_container img {
+  width: 100%;
+  height: auto;
+  max-height: 90%;
+  object-fit: contain;
+  border: 6px solid #90ee90;
+  border-radius: 12px;
+}
+
+/* Data container - right side */
+.data_div {
+  width: 45%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 0;
+  position: relative;
+}
+
+/* School year at top right */
+.school_year_top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #ffd700;
+  color: black;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+/* Main title section */
+.data_div_center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  margin-top: 4rem;
+}
+
+.data_div_center h1 {
+  font-size: 5rem;
+  font-weight: 300;
+  margin: 0.2rem 0;
+  color: #00bfff;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.grade_highlight {
+  background-color: #ffd700;
+  color: #00bfff;
+  padding: 0.3rem 1rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin: 0 0.5rem;
+  font-weight: bold;
+}
+
+.chapter_highlight {
+  background-color: #ffd700;
+  color: #00bfff;
+  padding: 0.3rem 1rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin: 0 0.5rem;
+  font-weight: bold;
+}
+
+/* School name at bottom */
+.data_div_bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.data_div_bottom .school_name {
+  background-color: #ffd700;
+  color: black;
+  padding: 0.8rem 2rem;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  display: inline-block;
+}
+
+/* Logo in bottom right of content area */
+.logo_container {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo_container img {
+  height: 40px;
+  width: auto;
+}
+
+.logo_container .powered_by {
+  font-size: 0.75rem;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+/* Second Page CSS*/
+.secondPageFlex {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 530px;
+  gap: 0;
+}
+
+.image_section {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image_section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.secondPageData {
+  width: 50%;
+  height: 100%;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+}
+
+.page_title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.page_title h2 {
+  font-size: 1.8rem;
+  color: #00bfff;
+  font-weight: 300;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.grade_section {
+  margin-bottom: 0.8rem;
+}
+
+.grade_header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.3rem;
+  gap: 1.5rem;
+}
+
+.grade_number {
+  font-size: 1.5=3rem;
+  font-weight: bold;
+  min-width: 70px;
+}
+
+.grade_number.orange {
+  color: #ff8c00;
+}
+
+.grade_number.green {
+  color: #32cd32;
+}
+
+.grade_number.blue {
+  color: #00bfff;
+}
+
+.phase_title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.phase_title.orange {
+  color: #ff8c00;
+}
+
+.phase_title.green {
+  color: #32cd32;
+}
+
+.phase_title.blue {
+  color: #00bfff;
+}
+
+.grade_description {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.3;
+  margin-left: 85px;
+  text-align: justify;
+}
+
+/* Third Page CSS*/
+.page3 {
+  width: 297mm;
+  height: 180mm;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  background: white;
+  page-break-after: always;
+}
+
+/* Header section for page 3 */
+.header-page3 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header-page3 h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.header-page3 p {
+  font-size: 1rem;
+  color: #888;
+  margin: 0.5rem 0 0 0;
+  font-weight: normal;
+}
+
+/* Main content area for page 3 */
+.content-page3 {
+  display: flex;
+  flex: 1;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* Left side illustration for page 3 */
+.illustration-page3 {
+  width: 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.illustration-page3 svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+.illustration-page3 img {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+}
+
+/* Right side workshops for page 3 */
+.workshops-container-page3 {
+  width: 65%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.workshops-row-page3 {
+  display: flex;
+  gap: 3rem;
+  justify-content: space-between;
+}
+
+.workshop-column-page3 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.workshop-item-page3 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.workshop-header-page3 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.workshop-icon-page3 {
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+}
+
+.workshop-01-page3 .workshop-icon-page3 {
+  background-color: #2e86ab;
+}
+
+.workshop-02-page3 .workshop-icon-page3 {
+  background-color: #f24236;
+}
+
+.workshop-03-page3 .workshop-icon-page3 {
+  background-color: #0f7b0f;
+}
+
+.workshop-04-page3 .workshop-icon-page3 {
+  background-color: #2e86ab;
+}
+
+.workshop-number-page3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.workshop-title-page3 {
+  background-color: #ffd700;
+  color: black;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 3px;
+  margin-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.workshop-description-page3 {
+  background-color: #ffd700;
+  color: black;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.6rem;
+  font-weight: bold;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* Footer for page 3 */
+.footer-page3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.school-name-page3 {
+  background-color: #ffd700;
+  color: black;
+  padding: 0.4rem 1.5rem;
+  /* Reduced vertical padding for better alignment */
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-top: 2rem;
+}
+
+/* Fourth Page CSS*/
+.fourthPageFlex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  width: 100%;
+}
+
+.fourthPageHeader {
+  text-align: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.fourthPageHeader h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 0 0 1rem 0;
+  letter-spacing: 1px;
+}
+
+.fourthPageHeader .subtitle {
+  font-size: 0.8rem;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+.subtitle .scale-text {
+  color: #3498db;
+  font-weight: 500;
+}
+
+.centralFlex {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex: 1;
+  margin-bottom: 2rem;
+}
+
+.centralItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 32%;
+  height: 100%;
+}
+
+.centralItem img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+}
+
+.centralItem .title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.centralItem .year {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.centralItem .year.highlight {
+  background: #f1c40f;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.centralItem .description {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+  max-width: 280px;
+}
+
+.centralItem .score {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  background: #f1c40f;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.percentage-text {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.4;
+  max-width: 280px;
+}
+
+.percentage-highlight {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.mainFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.name {
+  background: #f1c40f;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #2c3e50;
+  text-transform: uppercase;
+}
+
+.photoText {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.photoText img {
+  width: 40px;
+  height: auto;
+}
+
+.photoText .powered-by {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.2;
+}
+
+/* Placeholder background colors for images */
+.img-placeholder-1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.img-placeholder-2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.img-placeholder-3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* Fifth Page CSS */
+.chapter2-page5 {
+  width: 297mm;
+  height: 180mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  page-break-after: always;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  background: white;
+}
+
+.chapter2-page5-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+.chapter2-page5-text-section {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  padding-left: 3rem;
+}
+
+.chapter2-page5-image-section {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chapter2-page5-intro-paragraph {
+  font-size: 1.8rem;
+  font-weight: normal;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.chapter2-page5-definition-paragraph {
+  font-size: 1.6rem;
+  font-weight: normal;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.chapter2-page5-growth-term {
+  color: #2e8b57;
+  font-weight: bold;
+}
+
+.chapter2-page5-fixed-term {
+  color: #b22222;
+  font-weight: bold;
+}
+
+.chapter2-page5-student-image {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ch2p6-page-wrapper {
+  width: 297mm;
+  height: 180mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  page-break-after: always;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  background: white;
+}
+
+.ch2p6-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem;
+}
+
+.ch2p6-header {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 6rem;
+  color: #333;
+  line-height: 1.3;
+}
+
+.ch2p6-content-flex {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  gap: 1rem;
+  margin-bottom: 5rem;
+}
+
+.ch2p6-option-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 18%;
+  text-align: center;
+}
+
+.ch2p6-option-item img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.ch2p6-option-label {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.ch2p6-option-one .ch2p6-option-label {
+  color: #e74c3c;
+}
+
+.ch2p6-option-two .ch2p6-option-label {
+  color: #f39c12;
+}
+
+.ch2p6-option-three .ch2p6-option-label {
+  color: #f1c40f;
+}
+
+.ch2p6-option-four .ch2p6-option-label {
+  color: #3498db;
+}
+
+.ch2p6-option-five .ch2p6-option-label {
+  color: #27ae60;
+}
+
+.ch2p6-percentage {
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+  background: #ffd700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+
+.ch2p9-pageWrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+}
+
+.ch2p9-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ch2p9-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.ch2p9-main-title {
+  font-size: 1.8em;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.ch2p9-content-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  flex: 1;
+  gap: 40px;
+}
+
+.ch2p9-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ch2p9-image-container img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ch2p9-content-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+}
+
+.ch2p9-question-block {
+  margin-bottom: 25px;
+}
+
+.ch2p9-question-text {
+  font-size: 1.4rem;
+  color: #333;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.ch2p9-answer-highlight {
+  background-color: #ffd700;
+  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #000;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.ch2p9-commitment-stats {
+  background-color: #ffd700;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #000;
+  line-height: 1.4;
+}
+
+.ch2p9-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.ch2p9-school-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #666;
+}
+
+.ch2p9-school-highlight {
+  background-color: #ffd700;
+  padding: 2px 6px;
+  color: #000;
+  font-weight: bold;
+}
+
+.ch2p9-brand-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.ch2p9-brand-section img {
+  width: 50px;
+  height: auto;
+}
+
+.ch2p9-powered-by {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.2;
+}
+
+.ch2p9-powered-by div:first-child {
+  font-weight: normal;
+}
+
+.ch2p9-powered-by div:last-child {
+  font-weight: bold;
+}
+
+.chapter2-page12-body {
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+  background: white;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter2-page12-container {
+  width: 297mm;
+  height: 180mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  background: white;
+  page-break-after: always;
+}
+
+.chapter2-page12-main-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #666;
+  text-align: left;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.chapter2-page12-content-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-grow: 1;
+  gap: 2rem;
+}
+
+.chapter2-page12-questions-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.chapter2-page12-question-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.chapter2-page12-question-diamond {
+  width: 20px;
+  height: 20px;
+  background: #4a90e2;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+}
+
+.chapter2-page12-question-diamond.q2 {
+  background: #5cb3cc;
+}
+
+.chapter2-page12-question-diamond.q3 {
+  background: #7ed321;
+}
+
+.chapter2-page12-question-content {
+  flex: 1;
+}
+
+.chapter2-page12-question-title {
+  background: #ffe066;
+  color: #333;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.6rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.chapter2-page12-question-text {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #666;
+  margin: 0;
+}
+
+.chapter2-page12-highlight {
+  background: #ffe066;
+  padding: 0.2rem 0.4rem;
+  font-weight: bold;
+}
+
+.chapter2-page12-image-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chapter2-page12-image-section img {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+}
+
+.chapter2-page12-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.chapter2-page12-school-info {
+  background: #ffe066;
+  color: #333;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.chapter2-page12-powered-by {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chapter2-page12-powered-by img {
+  height: 40px;
+}
+
+.chapter2-page12-powered-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.chapter2-page12-powered-text div:first-child {
+  font-size: 0.7rem;
+}
+
+.chapter2-page12-powered-text div:last-child {
+  font-weight: bold;
+  color: #333;
+}
+
+.fifthPageFlex {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  row-gap: 2rem;
+  height: 100%;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: #666;
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+
+.gauge-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 200px;
+  margin-bottom: 2rem;
+}
+
+.meter-image {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.studentReview {
+  display: flex;
+  flex-direction: row;
+  column-gap: 4rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.eachReview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 120px;
+}
+
+.eachReview > :first-child {
+  font-size: 0.9rem;
+  font-weight: bold;
+  height: auto;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.eachReview > :nth-child(2) {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #f1c40f;
+  background: #f1c40f;
+  color: #333;
+  padding: 0.2rem 0.8rem;
+  border-radius: 4px;
+  min-width: 40px;
+  text-align: center;
+}
+
+.school-info {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  background: #f1c40f;
+  color: #333;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* eight Page CSS */
+.eighth-page {
+  page-break-after: always;
+}
+
+.eighth-page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.eighth-page-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #333;
+  line-height: 1.4;
+  max-width: 900px;
+}
+
+.eighth-page-influences-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 8rem;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.eighth-page-influence-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.eighth-page-circular-image {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eighth-page-circular-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eighth-page-influence-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  max-width: 250px;
+  line-height: 1.3;
+}
+
+.eighth-page-percentage {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000;
+  background: #ffd700;
+  padding: 0.3rem 1rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.eighth-page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 2rem;
+}
+
+.eighth-page-school-info {
+  background: #ffd700;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  color: #000;
+  font-size: 0.9rem;
+}
+
+.eighth-page-powered-by {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.eighth-page-powered-by img {
+  height: 40px;
+}
+
+.eighth-page-powered-by-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.2;
+}
+
+.eighth-page-powered-by-text .eighth-page-main-text {
+  font-weight: bold;
+  color: #333;
+}
+
+.tenth-page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+.tenth-page-background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.tenth-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.tenth-page-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.tenth-page-main-title {
+  font-size: 4rem;
+  font-weight: bold;
+  color: white;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 2px;
+}
+
+.tenth-page-subtitle {
+  font-size: 1.8rem;
+  color: white;
+  font-weight: 400;
+  line-height: 1.4;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  max-width: 800px;
+}
+
+.tenth-page-highlight {
+  font-size: 1rem;
+  color: white;
+  position: relative;
+  top: 0.2rem;
+  font-weight: normal;
+}
+
+.slide14-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.slide14-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.slide14-main-title {
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #2c3e50;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+.slide14-subtitle {
+  background: #f1c40f;
+  color: #000;
+  padding: 0.4rem 2rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.slide14-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1;
+  gap: 4rem;
+  margin-bottom: 2rem;
+}
+
+.slide14-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  width: 50%;
+}
+
+.slide14-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  width: 48%;
+}
+
+.slide14-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  width: 48%;
+}
+
+.slide14-recommendation {
+  text-align: left;
+}
+
+.slide14-rec-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 0.8rem;
+}
+
+.slide14-rec-content {
+  background: #f1c40f;
+  padding: 1rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #000;
+  font-weight: normal;
+}
+
+.slide14-image-container {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide14-circle-image {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.slide14-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  margin-top: auto;
+}
+
+.slide14-school-name {
+  background: #f1c40f;
+  color: #000;
+  padding: 0.4rem 1.5rem;
+  border-radius: 0;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.slide14-powered-by {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slide14-powered-by img {
+  width: 60px;
+  height: auto;
+}
+
+.slide14-powered-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #000;
+  font-weight: bold;
+}
+
+.slide14-powered-text div:first-child {
+  font-size: 0.7rem;
+  color: #666;
+}
+
+.slide14-powered-text div:last-child {
+  font-weight: bold;
+  color: #000;
+}
+
+.slide14-recommendations-grid {
+  display: flex;
+  justify-content: space-between;
+  width: 55%;
+}
+
+.ninth-page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 2rem;
+}
+
+.ninth-page-school-info {
+  background: #ffd700;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  color: #000;
+  font-size: 0.9rem;
+}
+
+.ninth-page-powered-by {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ninth-page-powered-by img {
+  height: 40px;
+}
+
+.ninth-page-powered-by-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.2;
+}
+
+.ninth-page-powered-by-text .ninth-page-main-text {
+  font-weight: bold;
+  color: #333;
+}
 `;
