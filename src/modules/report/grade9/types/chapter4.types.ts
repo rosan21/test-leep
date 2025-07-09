@@ -140,6 +140,7 @@ export interface IConsolidatedAnalysisResultsChapter4 {
 export interface IFinalResponseChapter4 {
   year: number;
   schoolName: string;
+  teacherName?: string; // Optional, default to "LEEP Teacher" if not provided
 
   // Week 15 Responses
   weekFifteenQ1OptionOne: number | string;

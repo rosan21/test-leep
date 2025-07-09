@@ -85,6 +85,7 @@ export interface IWeek4AnalysisResult {
 export interface IFinalResponseChapter1 {
   year: number;
   schoolName: string;
+  teacherName?: string; // Optional, default to "LEEP Teacher" if not provided
   // Week 1
   averageAll: number | string;
   averageSchool: number | string;
