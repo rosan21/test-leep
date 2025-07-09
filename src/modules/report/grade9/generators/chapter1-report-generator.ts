@@ -12,7 +12,7 @@ import { getChapterOneHtmlTemplate } from "../../../../assets/templates/report/g
 // UTILS IMPORTS
 // ============================================================================
 import { generateFooter } from "../utils/footer.utils";
-import { includeNineBoxCategoryStudents } from "../utils/ninebox.utils";
+
 
 /**
  * Generates the HTML document for Chapter 1 of the report.
@@ -110,13 +110,8 @@ export const chapterOneDocumentGenerator = ({
     recommendationFour,
   };
 
-  // Sample student data - replace with real data from props if available
-  const sampleStudents = Array(30).fill("Yugal Pariyar");
-
   return getChapterOneHtmlTemplate(
     params,
-    generateFooter,
-    includeNineBoxCategoryStudents,
-    sampleStudents,
+    generateFooter
   );
 };
