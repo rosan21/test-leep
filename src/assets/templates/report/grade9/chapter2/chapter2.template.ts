@@ -11,7 +11,10 @@ import { chapterTwoStyles } from "../../../../styles/grades/grade9/chapter2.styl
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { GLOBAL_IMAGE_CHAPTER_TWO_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import {
+  GLOBAL_IMAGE_CHAPTER_ONE_PATH,
+  GLOBAL_IMAGE_CHAPTER_TWO_PATH,
+} from "../../../../../modules/report/grade9/utils/constants";
 
 /**
  * Generates the HTML template for Chapter 2 report
@@ -27,6 +30,8 @@ export const getChapterTwoHtmlTemplate = (
   const {
     year,
     schoolName,
+    teacherName,
+
     weekFiveQ1OptionOne,
     weekFiveQ1OptionTwo,
     weekFiveQ1OptionThree,
@@ -77,795 +82,769 @@ export const getChapterTwoHtmlTemplate = (
 
 <body>
     <!--Page 1-->
-    <div class="pageWrapper">
-        <div class="page"> <!--Page-->
-            <div class="page_div">
-                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/1.png" width="50%">
-
-                <div class="data_div">
-
-                    <div class="data_div_top">
-                        <h1>CHAPTER 2 REPORT</h1>
-                        <h3>LEEP 9TH GRADE</h3>
-                    </div>
-
-                    <div class="data_div_bottom">
-                        <h1>${schoolName}</h1>
-                        <h1>SCHOOL YEAR ${year}|${year + 1}</h1>
-                    </div>
-
-                </div>
-            </div>
-            <!-- <div class="footer">
-        <h3>${schoolName}</h3>
-        <h3>Graphics</h3>
-    </div>
-     -->
-        </div>
-    </div> <!--PageEnd-->
-    <!--Page 1 Ends Here-->
-
-    <!--Page 2-->
-    <div class="pageWrapper">
-        <div style="margin-top: 1.7rem;" class="page">
-            <div class="secondPageFlex">
-                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/2.png"
-                    style="width: 50%;height: 80%;">
-
-                <div class="secondPageData">
-                    <h2> STUDENT LEEP EXPERIENCE BY GRADE </h2>
-
-                    <div class="dataItems">
-                        <h3>9<sup>TH</sup></h3>
-                        <h3>ASSIMILATION PHASE & THEME</h3>
-                    </div>
-
-                    <span class="dataItems" id="textSection">
-                        Designed to helps students create a plan to make their transition from middle school to high
-                        school smooth and successful, giving them the support and skills they need to start their
-                        journey confidence!
-                    </span>
-
-                    <div class="dataItems">
-                        <h3>10<sup>TH</sup></h3>
-                        <h3>EXPLORATION PHASE & THEME</h3>
-                    </div>
-
-                    <span class="dataItems" id="textSection">
-                        Designed to introduce, teach, and explore different types of post-secondary options for
-                        students, helping them discover the best paths for their future after high school.
-                    </span>
-
-                    <div class="dataItems">
-                        <h3>11<sup>TH</sup></h3>
-                        <h3>INTERACTION PHASE & THEME</h3>
-                    </div>
-
-                    <span class="dataItems" id="textSection">
-                        Designed to boost students' preparation, engagement, and confidence when interacting with
-                        colleges and employers, ensuring they feel ready and self-assured as they explore future
-                        opportunities.
-                    </span>
-
-                    <div class="dataItems">
-                        <h3>12<sup>TH</sup></h3>
-                        <h3>PREPARATION PHASE & THEME</h3>
-                    </div>
-
-                    <span class="dataItems" id="textSection">
-                        Designed to help students create a clear plan of action for a smooth transition from high school
-                        to their chosen post-secondary options, ensuring they are well-prepared for the next chapter of
-                        their journey.
-                    </span>
-
-                    ${generateFooter(schoolName)}
-
-                </div>
-            </div>
+    <div class="page">
+      <div class="page_div">
+        <!-- Left side - Image -->
+        <div class="image_container">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 1.png"
+            alt="School community image"
+          />
         </div>
 
+        <!-- Right side - Content -->
+        <div class="data_div">
+          <!-- School year at top right -->
+          <div class="school_year_top">SCHOOL YEAR ${year} | ${year + 1}</div>
+
+          <!-- Main title section -->
+          <div class="data_div_center">
+            <h1>
+              LEEP <span class="grade_highlight">9<sup>TH</sup></span> GRADE
+            </h1>
+            <h1>CHAPTER <span class="chapter_highlight">2</span> REPORT</h1>
+          </div>
+
+          <!-- School name at bottom -->
+          <div class="data_div_bottom">
+            <div class="school_name">${schoolName} | ${teacherName}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo_container">
+        <img
+          src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+          alt="LEEP Logo"
+          style="height: 40px; width: auto"
+        />
+        <div class="powered_by">
+          <div>POWERED BY</div>
+          <div style="font-weight: bold">OPEN MY NETWORK</div>
+        </div>
+      </div>
     </div>
-    <!--Page 2 Ends Here-->
+
+   <!--Page 2-->
+    <div class="page">
+      <div class="secondPageFlex">
+        <div class="image_section">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 2.png"
+            alt="Students with LEEP torch"
+          />
+        </div>
+        <div class="secondPageData">
+          <div class="page_title">
+            <h2>STUDENT LEEP EXPERIENCE BY GRADE</h2>
+          </div>
+
+          <div class="grade_section">
+            <div class="grade_header">
+              <div class="grade_number green">9TH</div>
+              <h3 class="phase_title green">ASSIMILATION PHASE & THEME</h3>
+            </div>
+            <div class="grade_description">
+              Designed to helps students create a plan to make their transition from middle school
+              to high school smooth and successful, giving them the support and skills they need to
+              start their journey confidence!
+            </div>
+          </div>
+
+          <div class="grade_section">
+            <div class="grade_header">
+              <div class="grade_number orange">10TH</div>
+              <h3 class="phase_title orange">EXPLORATION PHASE & THEME</h3>
+            </div>
+            <div class="grade_description">
+              Designed to introduce, teach, and explore different types of post-secondary options
+              for students, helping them discover the best paths for their future after high school.
+            </div>
+          </div>
+
+          <div class="grade_section">
+            <div class="grade_header">
+              <div class="grade_number green">11TH</div>
+              <h3 class="phase_title green">INTERACTION PHASE & THEME</h3>
+            </div>
+            <div class="grade_description">
+              Designed to boost students' preparation, engagement, and confidence when interacting
+              with colleges and employers, ensuring they feel ready and self-assured as they explore
+              future opportunities.
+            </div>
+          </div>
+
+          <div class="grade_section">
+            <div class="grade_header">
+              <div class="grade_number blue">12TH</div>
+              <h3 class="phase_title blue">PREPARATION PHASE & THEME</h3>
+            </div>
+            <div class="grade_description">
+              Designed to help students create a clear plan of action for a smooth transition from
+              high school to their chosen post-secondary options, ensuring they are well-prepared
+              for the next chapter of their journey.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo_container">
+        <img
+          src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+          alt="LEEP Logo"
+          style="height: 40px; width: auto"
+        />
+        <div class="powered_by">
+          <div>POWERED BY</div>
+          <div style="font-weight: bold">OPEN MY NETWORK</div>
+        </div>
+      </div>
+    </div>
 
     <!--Page 3-->
-    <div class="pageWrapper">
-        <div class="page">
-            <div class="thirdPageFlex">
-                <div>9<sup>TH</sup> GRADE DATA REPORT</div>
-                <div> Chapter1 - INTRODUCTION TOWARDS GREATNESS</div>
+    <div class="page3">
+      <!-- Header -->
+      <div class="header-page3">
+        <h1>9<sup>TH</sup> GRADE DATA REPORT</h1>
+        <p>Chapter 2 - INTRODUCTION TOWARDS GREATNESS</p>
+      </div>
 
-                <div class="page3Items">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/3.png"
-                        width="33.33%">
-
-                    <div class="workshops">
-
-                        <div class="unitWorkshop">
-                            <div class="workshopTitle">
-                                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/diamond.png">
-                                <span>Workshop 01</span>
-                            </div>
-                            <div class="titleWorkshop">
-                                TITLE OF THE WORKSHOP
-                            </div>
-                            <div class="workDescription">
-                                Description
-                            </div>
-                        </div>
-
-                        <div class="unitWorkshop">
-                            <div class="workshopTitle">
-                                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/diamond.png">
-                                <span>Workshop 02</span>
-                            </div>
-                            <div class="titleWorkshop">
-                                TITLE OF THE WORKSHOP
-                            </div>
-                            <div class="workDescription">
-                                Description
-                            </div>
-                        </div>
-
-                        <div class="unitWorkshop">
-                            <div class="workshopTitle">
-                                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/diamond.png">
-                                <span>Workshop 03</span>
-                            </div>
-                            <div class="titleWorkshop">
-                                TITLE OF THE WORKSHOP
-                            </div>
-                            <div class="workDescription">
-                                Description
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="workshops">
-
-                        <div class="unitWorkshop">
-                            <div class="workshopTitle">
-                                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/diamond.png">
-                                <span>Workshop 01</span>
-                            </div>
-                            <div class="titleWorkshop">
-                                TITLE OF THE WORKSHOP
-                            </div>
-                            <div class="workDescription">
-                                Description
-                            </div>
-                        </div>
-
-                        <div class="unitWorkshop">
-                            <div class="workshopTitle">
-                                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/diamond.png">
-                                <span>Workshop 02</span>
-                            </div>
-                            <div class="titleWorkshop">
-                                TITLE OF THE WORKSHOP
-                            </div>
-                            <div class="workDescription">
-                                Description
-                            </div>
-                        </div>
-
-                        <div class="unitWorkshop">
-                            <div class="workshopTitle">
-                                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/diamond.png">
-                                <span>Workshop 03</span>
-                            </div>
-                            <div class="titleWorkshop">
-                                TITLE OF THE WORKSHOP
-                            </div>
-                            <div class="workDescription">
-                                Description
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                ${generateFooter(schoolName)}
-            </div>
-
+      <!-- Main Content -->
+      <div class="content-page3">
+        <!-- Left side illustration -->
+        <div class="illustration-page3">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 3.png"
+            alt="Educational illustration with various learning icons"
+          />
         </div>
 
+        <!-- Right side workshops -->
+        <div class="workshops-container-page3">
+          <div class="workshops-row-page3">
+            <!-- Left column -->
+            <div class="workshop-column-page3">
+              <div class="workshop-item-page3 workshop-01-page3">
+                <div class="workshop-header-page3">
+                  <div class="workshop-icon-page3"></div>
+                  <span class="workshop-number-page3">WORKSHOP 05</span>
+                </div>
+                <div class="workshop-title-page3">GROWTH VS FIXED MINDSET</div>
+                <div class="workshop-description-page3">DESCRIPTION:</div>
+              </div>
+
+              <div class="workshop-item-page3 workshop-02-page3">
+                <div class="workshop-header-page3">
+                  <div class="workshop-icon-page3"></div>
+                  <span class="workshop-number-page3">WORKSHOP 06 + 07</span>
+                </div>
+                <div class="workshop-title-page3">Freshman Year – How to Plug in?</div>
+                <div class="workshop-description-page3">DESCRIPTION:</div>
+              </div>
+
+              <div class="workshop-item-page3 workshop-03-page3">
+                <div class="workshop-header-page3">
+                  <div class="workshop-icon-page3"></div>
+                  <span class="workshop-number-page3">WORKSHOP 08</span>
+                </div>
+                <div class="workshop-title-page3">High School LEEP Portfolio</div>
+                <div class="workshop-description-page3">DESCRIPTION:</div>
+              </div>
+            </div>
+
+            <!-- Right column -->
+            <div class="workshop-column-page3">
+              <div class="workshop-item-page3 workshop-04-page3">
+                <div class="workshop-header-page3">
+                  <div class="workshop-icon-page3"></div>
+                  <span class="workshop-number-page3">WORKSHOP 09</span>
+                </div>
+                <div class="workshop-title-page3">My High School Community Who Do I Have? </div>
+                <div class="workshop-description-page3">DESCRIPTION:</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="eighth-page-footer">
+        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-powered-by">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            alt="LEEP Logo"
+          />
+          <div class="eighth-page-powered-by-text">
+            <div class="eighth-page-main-text">POWERED BY</div>
+            <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <!--Page 3 Ends Here-->
 
     <!--Page 4-->
-    <div class="pageWrapper">
-        <div class="page">
-
-            <div class="fourthPageFlex">
-                <div>
-                    <p>
-                        Mindset Check: Where Do
-                        <br />
-                        Your Students Fall on the
-                        <br />
-                        Scale?
-                    </p>
-                </div>
-                <div>
-                    <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/4.png"
-                        width="100%" />
-                </div>
-            </div>
-
-
-        </div>
-
+    <div class="tenth-page">
+      <img
+        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/new.png"
+        alt="Students studying"
+        class="tenth-page-background-image"
+      />
+      <div class="tenth-page-content">
+        <h1 class="tenth-page-main-title">GROWTH VS. FIXED MINDSET FOR STUDETNS</h1>
+        <p class="tenth-page-subtitle">
+          Student shared how they plan to spend most their time to be successful in high school
+        </p>
+      </div>
     </div>
-    <!--Page 4 Ends Here-->
 
     <!--Page 5-->
     <div class="pageWrapper">
-        <div class="page">
+      <div class="chapter2-page5">
+        <div class="chapter2-page5-container">
+          <div class="chapter2-page5-text-section">
+            <p class="chapter2-page5-definition-paragraph">
+              Students explored the key differences<br />
+              between a <span class="chapter2-page5-growth-term">growth mindset</span> and a
+              <span class="chapter2-page5-fixed-term"
+                >fixed<br />
+                mindset</span
+              >.
+            </p>
 
-            <div class="fifthPageFlex">
-                <div>
-                    <p>
-                        Students explored the key differences<br /> between a growth mindset and a fixed
-                        <br />
-                        mindset.
-                    </p>
-                    <p>
-                        A growth mindset is the belief that
-                        <br />
-                        abilities and intelligence can develop <br />
-                        through hard work,
-                        learning, and
-                        <br />
-                        persistence.
-                    </p>
-                    <p>
+            <p class="chapter2-page5-definition-paragraph">
+              A <span class="chapter2-page5-growth-term">growth mindset</span> is the belief that<br />
+              abilities and intelligence can develop<br />
+              through hard work, learning, and<br />
+              persistence.
+            </p>
 
-                        In contrast, a fixed mindset is the belief
-                        <br />
-                        that talents and intelligence are static,
-                        <br />
-                        meaning
-                        they cannot change much.
-                    </p>
+            <p class="chapter2-page5-definition-paragraph">
+              In contrast, a <span class="chapter2-page5-fixed-term">fixed mindset</span> is the
+              belief<br />
+              that talents and intelligence are static,<br />
+              meaning they cannot change much.
+            </p>
+          </div>
 
-
-                </div>
-                <div>
-                    <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/4.png"
-                        width="100%" />
-                </div>
-            </div>
-
-
+          <div class="chapter2-page5-image-section">
+            <img
+              src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/4.png"
+              alt="Students looking at Growth Mindset vs Fixed Mindset chalkboard"
+              class="chapter2-page5-student-image"
+            />
+          </div>
         </div>
-
+      </div>
     </div>
-    <!--Page 5 Ends Here-->
 
     <!--Page 6-->
-    <div class="pageWrapper">
-        <div class="page">
+    <div class="ch2p6-page-wrapper">
+      <div class="ch2p6-header">
+        ON A SCALE OF 1 TO 5, HOW MUCH DO YOUR STUDENTS BELIEVE THEY CAN IMPROVE THEIR ABILITIES AND
+        INTELLIGENCE THROUGH EFFORT?
+      </div>
 
-            <div class="sixthPageFlex">
-                <div class="sixthPageHeader">
-                    <div style="text-align: center; font-size: large;">
-                        ON A SCALE OF 1 TO 5, HOW MUCH DO YOUR STUDENTS BELIEVE THEY CAN IMPROVE THEIR ABILITIES AND
-                        INTELLIGENCE THROUGH EFFORT?
-
-                    </div>
-                </div>
-
-                <div class="centralFlex">
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/5.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">NOT AT ALL (1)</div>
-                        <div style="font-weight: bold;">${weekFiveQ1OptionOne}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/6.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">SLIGHTLY (2)
-                        </div>
-                        <div style="font-weight: bold;">${weekFiveQ1OptionTwo}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/7.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">INDIFFERENT (3)
-                        </div>
-                        <div style="font-weight: bold;">${weekFiveQ1OptionThree}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/8.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">QUITE A BIT (4)
-                        </div>
-                        <div style="font-weight: bold;">${weekFiveQ1OptionFour}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/9.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">COMPLETELY (5)
-                        </div>
-                        <div style="font-weight: bold;">${weekFiveQ1OptionFive}%</div>
-
-                    </div>
-                </div>
-               ${generateFooter(schoolName)}
-            </div>
+      <div class="ch2p6-content-flex">
+        <div class="ch2p6-option-item ch2p6-option-one">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/5.png"
+            alt="Not at all"
+          />
+          <div class="ch2p6-option-label">NOT AT ALL (1)</div>
+          <div class="ch2p6-percentage">${weekFiveQ1OptionOne}%</div>
         </div>
-    </div>
-    <!--Page 6 Ends Here-->
 
+        <div class="ch2p6-option-item ch2p6-option-two">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/6.png"
+            alt="Slightly"
+          />
+          <div class="ch2p6-option-label">SLIGHTLY (2)</div>
+          <div class="ch2p6-percentage">${weekFiveQ1OptionTwo}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-three">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/7.png"
+            alt="Indifferent"
+          />
+          <div class="ch2p6-option-label">INDIFFERENT (3)</div>
+          <div class="ch2p6-percentage">${weekFiveQ1OptionThree}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-four">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/8.png"
+            alt="Quite a bit"
+          />
+          <div class="ch2p6-option-label">QUITE A BIT (4)</div>
+          <div class="ch2p6-percentage">${weekFiveQ1OptionFour}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-five">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/9.png"
+            alt="Completely"
+          />
+          <div class="ch2p6-option-label">COMPLETELY (5)</div>
+          <div class="ch2p6-percentage">${weekFiveQ1OptionFive}%</div>
+        </div>
+      </div>
+
+      <div class="eighth-page-footer">
+        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-powered-by">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            alt="LEEP Logo"
+          />
+          <div class="eighth-page-powered-by-text">
+            <div class="eighth-page-main-text">POWERED BY</div>
+            <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!--Page 7-->
-    <div class="pageWrapper">
-        <div class="page">
+    <div class="ch2p6-page-wrapper">
+      <div class="ch2p6-header">
+        HOW DO YOUR STUDENTS FEEL ABOUT FACING SETBACKS AND FAILURES IN THEIR ACADEMIC OR PERSONAL LIFE?
+      </div>
 
-            <div class="seventhPageFlex">
-                <div style="font-size: large; font-weight: bold;">
-                    HOW DO YOUR STUDENTS FEEL ABOUT FACING SETBACKS AND FAILURES IN THEIR ACADEMIC OR PERSONAL LIFE?
-
-                </div>
-
-                <div class="centralFlex">
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/10.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">GIVE UP</div>
-                        <p style="text-align: center;">
-                            I tend to give up when I face setbacks
-                        </p>
-                        <div style="font-weight: bold;">${weekFiveQ2OptionOne}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/11.png"
-                            width="90%">
-                        <div style="font-weight: bold;">DEMOTIVATING
-                        </div>
-                        <p style="text-align: center;">
-                            I find setbacks frustrating and demotivating.
-                        </p>
-                        <div style="font-weight: bold;">${weekFiveQ2OptionTwo}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/12.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">INDIFFERENT</div>
-                        <p style="text-align: center;">
-                            I am neutral in my feelings around setbacks
-
-                        </p>
-                        <div style="font-weight: bold;">${weekFiveQ2OptionThree}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/13.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">TRY TO BE POSITIVE</div>
-                        <p style="text-align: center;">
-                            I try to stay positive, but setbacks can be discouraging ​
-
-                        </p>
-                        <div style="font-weight: bold;">${weekFiveQ2OptionFour}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/14.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">LEARN AND GROW</div>
-                        <p style="text-align: center;">
-                            I see setbacks as opportunities to learn and grow ​
-
-                        </p>
-                        <div style="font-weight: bold;">${weekFiveQ2OptionFive}%</div>
-
-                    </div>
-
-                </div>
-                ${generateFooter(schoolName)}
-            </div>
+      <div class="ch2p6-content-flex">
+        <div class="ch2p6-option-item ch2p6-option-one">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/10.png"
+          />
+          <div class="ch2p6-option-label">GIVE UP​</div>
+          <div class="ch2p6-percentage">${weekFiveQ2OptionOne}%</div>
         </div>
+
+        <div class="ch2p6-option-item ch2p6-option-two">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/11.png"
+          />
+          <div class="ch2p6-option-label">DEMOTIVATED</div>
+          <div class="ch2p6-percentage">${weekFiveQ2OptionTwo}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-three">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/12.png"
+          />
+          <div class="ch2p6-option-label">INDIFFERENT</div>
+          <div class="ch2p6-percentage">${weekFiveQ2OptionThree}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-four">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/13.png"
+          />
+          <div class="ch2p6-option-label">TRY TO BE POSITIVE</div>
+          <div class="ch2p6-percentage">${weekFiveQ2OptionFour}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-five">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/14.png"
+          />
+          <div class="ch2p6-option-label">LEARN AND GROW ​</div>
+          <div class="ch2p6-percentage">${weekFiveQ2OptionFive}%</div>
+        </div>
+      </div>
+
+      <div class="eighth-page-footer">
+        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-powered-by">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            alt="LEEP Logo"
+          />
+          <div class="eighth-page-powered-by-text">
+            <div class="eighth-page-main-text">POWERED BY</div>
+            <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <!--Page 7 Ends Here-->
-
-
-
 
     <!--Page 8-->
-    <div class="pageWrapper">
-        <div class="page">
-
-            <div class="fourthPageFlex">
-                <div>
-                    <p style="font-size: 3rem;">
-                        How are your
-                        <br />
-                        students
-                        <br />
-                        planning to get
-                        <br />
-                        involved?
-                    </p>
-                </div>
-                <div>
-                    <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/15.png"
-                        width="100%" />
-                </div>
-            </div>
-
-
-        </div>
-
+    <div class="tenth-page">
+      <img
+        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/new1.png"
+        alt="Students studying"
+        class="tenth-page-background-image"
+      />
+      <div class="tenth-page-content">
+        <h1 class="tenth-page-main-title">How are your students planning to get involved?</h1>
+      </div>
     </div>
-    <!--Page 8 Ends Here-->
 
     <!--Page 9-->
-    <div class="pageWrapper">
-        <div class="page">
-            <div class="thirteenthPageFlex">
-                <h2>HERE'S WHAT YOUR STUDENTS ARE SAYING ABOUT HOW THEY PLAN TO GET INVOLVED IN THEIR NEW HIGH
-                    SCHOOL
-                </h2>
-                <div class="thirteenthPageFlex_Div">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/16.png"
-                        width="50%" />
-                    <div>
-                        <p style="font-size: 1.5rem;">
-                            Which activities are you most worried about
-                            <br />
-                            plugging into high school?
-                        </p>
-                        <p>
-                            ${weekSixQ1MostResponse} WITH ${weekSixQ1MostResponsePercentage}%
-                        </p>
-                        <p style="font-size: 1.5rem;">
-                            Which activities are you most excited to get involved in?
-                        </p>
-                        <p>
-                            ${weekSixQ2MostResponse} WITH ${weekSixQ2MostResponsePercentage}%
-                        </p>
-                        <p style="font-size: 1.5rem;">
-                            How determined are you to finish high school and earn your diploma?
-                        </p>
-                        <p>
-                            Uncommitted : ${uncommitted}% <br>
-                            Not Sure How Committed : ${notSure}% <br>
-                            Committed : ${committed}% <br>
-                        </p>
-                    </div>
-                </div>
-                ${generateFooter(schoolName)}
+    <div class="ch2p9-pageWrapper">
+      <div class="ch2p9-page">
+        <div class="ch2p9-container">
+          <h1 class="ch2p9-main-title">
+            HERE'S WHAT YOUR STUDENTS ARE SAYING ABOUT HOW THEY PLAN TO GET INVOLVED IN THEIR NEW HIGH SCHOOL
+          </h1>
+
+          <div class="ch2p9-content-wrapper">
+            <div class="ch2p9-image-container">
+              <img
+                src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/16.png"
+                alt="Students in school courtyard"
+              />
             </div>
+
+            <div class="ch2p9-content-container">
+              <div class="ch2p9-question-block">
+                <div class="ch2p9-question-text">
+                  Which activities are you most worried about plugging into high school?
+                </div>
+                <div class="ch2p9-answer-highlight">
+                  ${weekSixQ1MostResponse} WITH ${weekSixQ1MostResponsePercentage}%
+                </div>
+              </div>
+
+              <div class="ch2p9-question-block">
+                <div class="ch2p9-question-text">
+                  Which activities are you most excited to get involved in?
+                </div>
+                <div class="ch2p9-answer-highlight">
+                  ${weekSixQ2MostResponse} WITH ${weekSixQ2MostResponsePercentage}%
+                </div>
+              </div>
+
+              <div class="ch2p9-question-block">
+                <div class="ch2p9-question-text">
+                  How determined are you to finish high school and earn your diploma?
+                </div>
+                <div class="ch2p9-answer-highlight">
+                  Uncommitted: ${uncommitted}%<br>
+                  Not Sure How Committed: ${notSure}%<br>
+                  Committed: ${committed}%
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eighth-page-footer">
+            <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+            <div class="eighth-page-powered-by">
+              <img
+                src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                alt="LEEP Logo"
+              />
+              <div class="eighth-page-powered-by-text">
+                <div class="eighth-page-main-text">POWERED BY</div>
+                <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+              </div>
+            </div>
+          </div>
         </div>
-
+      </div>
     </div>
-    <!--Page 9 Ends Here-->
-
 
     <!--Page 10-->
+    <div class="tenth-page">
+      <img
+        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/Picture8.png"
+        alt="Students studying"
+        class="tenth-page-background-image"
+        style="object-position: top; object-fit: cover"
+      />
+      <div class="tenth-page-content">
+        <h1 class="tenth-page-main-title">LEEP High School Portfolio</h1>
+      </div>
+    </div>
+
+    <!--Page 11-->
     <div class="pageWrapper">
-        <div class="page">
+      <div class="chapter2-page5">
+        <div class="chapter2-page5-container">
+          <div class="chapter2-page5-text-section">
+            <h1 style="font-size: 3.5rem">The Goal</h1>
+            <p class="chapter2-page5-definition-paragraph">
+              Build a dynamic High School Portfolio starting in 9th grade, showcasing achievements,
+              skills, and experiences that set your students up for success in college, career, and
+              beyond
+            </p>
 
-            <div class="fourthPageFlex">
-                <div style="display: flex;flex-direction: column;">
-                    <h1>The Goal
-                    </h1>
-                    <p style="font-size: 1.5rem;">
-                        Build a dynamic High School Portfolio starting in 9th grade, showcasing achievements, skills,
-                        and experiences that set your students up for success in college, career, and beyond
-                    </p>
-                    <p style="font-size: 1.5rem;">
+            <p class="chapter2-page5-definition-paragraph">
+              <span style="color: rgb(129, 188, 208)">First Milestone 9th Grade</span><br />
+              Set the foundation by exploring interests, setting academic and personal goals, and
+              starting to document achievements, projects, and extracurricular activities.
+            </p>
+          </div>
 
-                        First Milestone 9th Grade
-                    </p>
+          <div class="chapter2-page5-image-section">
+            <img
+              src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/17.png"
+              alt="Students looking at Growth Mindset vs Fixed Mindset chalkboard"
+              class="chapter2-page5-student-image"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
 
-                    <p style="font-size: 1.5rem;">
-                        Set the foundation by exploring interests, setting academic and personal goals, and starting to
-                        document achievements, projects, and extracurricular activities.
+    <!--Page 12-->
+    <div class="chapter2-page12-container">
+      <div class="chapter2-page12-main-title">HIGH SCHOOL PORTFOLIO</div>
 
-
-                    </p>
-                </div>
-                <div>
-                    <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/17.png"
-                        width="100%" />
-                </div>
-
+      <div class="chapter2-page12-content-wrapper">
+        <div class="chapter2-page12-questions-section">
+          <div class="chapter2-page12-question-item">
+            <div class="chapter2-page12-question-diamond"></div>
+            <div class="chapter2-page12-question-content">
+              <div class="chapter2-page12-question-title">QUESTION 1</div>
+              <p class="chapter2-page12-question-text">
+                Percentage <strong>${weekEightQ1TotalPercentage}</strong> of students who have better understanding of
+                importance of high school portfolio
+                <span class="chapter2-page12-highlight">(total from C – E)</span>
+              </p>
             </div>
+          </div>
 
+          <div class="chapter2-page12-question-item">
+            <div class="chapter2-page12-question-diamond q2"></div>
+            <div class="chapter2-page12-question-content">
+              <div class="chapter2-page12-question-title">QUESTION 2</div>
+              <p class="chapter2-page12-question-text">
+                Percentage <strong>${weekEightQ2TotalPercentage}</strong> of students who feel better prepared in creating a
+                high school portfolio
+                <span class="chapter2-page12-highlight">(total from C – E)</span>
+              </p>
+            </div>
+          </div>
 
+          <div class="chapter2-page12-question-item">
+            <div class="chapter2-page12-question-diamond q3"></div>
+            <div class="chapter2-page12-question-content">
+              <div class="chapter2-page12-question-title">QUESTION 6</div>
+              <p class="chapter2-page12-question-text">
+                Percentage <strong>${weekEightQ6TotalPercentage}</strong> of students who would like more time and guidance
+                building their Portfolio?
+                <span class="chapter2-page12-highlight">(total from A – C)</span>
+              </p>
+            </div>
+          </div>
         </div>
 
-    </div>
-    <!--Page 10 Ends Here-->
-
-
-
-    <!--Page 11 -->
-    <div class="pageWrapper">
-        <div class="page">
-            <div>
-                <div style="display: flex;justify-content: center;">
-
-                    <h1>HIGH SCHOOL PORTFOLIO
-                    </h1>
-                </div>
-                <div class="fourthPageFlex">
-                    <div>
-                        <ol>
-                            <li>
-                                <p style="font-size: 1rem;">
-                                    QUESTION 1
-                                    <br />
-                                    Percentage ${weekEightQ1TotalPercentage} of students who have better understanding
-                                    of importance of high
-                                    school
-                                    portfolio (total from C – E)
-                                </p>
-                            </li>
-                            <br />
-                            <li>
-                                <p style="font-size: 1rem;">
-                                    QUESTION 2
-                                    <br />
-                                    Percentage ${weekEightQ2TotalPercentage} of students who feel better prepared in
-                                    creating a high school
-                                    portfolio (total from C – E)
-                                </p>
-                            </li>
-                            <br />
-                            <li>
-                                <p style="font-size: 1rem;">
-                                    QUESTION 3
-                                    <br />
-                                    Percentage ${weekEightQ6TotalPercentage} of students who would like more time and
-                                    guidance building their
-                                    Portfolio? (total from A – C)
-
-                                </p>
-                            </li>
-
-                        </ol>
-                    </div>
-                    <div>
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/18.png"
-                            width="100%" />
-                    </div>
-                </div>
-                ${generateFooter(schoolName)}
-            </div>
+        <div class="chapter2-page12-image-section">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/Picture6.png"
+            alt="Digital Portfolio Illustration"
+          />
         </div>
+      </div>
 
-    </div>
-    <!--Page 11 Ends Here-->
-
-
-    <!--Page 12 -->
-    <div class="pageWrapper">
-        <div class="page">
-
-            <div class="fourthPageFlex">
-                <div>
-                    <p style="font-size: 3rem;">
-                        HIGH SCHOOL
-                        <br />
-                        COMMUNITY
-                        <br />
-                    </p>
-                </div>
-                <div>
-                    <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/19.png"
-                        width="100%" />
-                </div>
-            </div>
-
-
+      <div class="eighth-page-footer">
+        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-powered-by">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            alt="LEEP Logo"
+          />
+          <div class="eighth-page-powered-by-text">
+            <div class="eighth-page-main-text">POWERED BY</div>
+            <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+          </div>
         </div>
-
+      </div>
     </div>
-    <!--Page 12 Ends Here-->
 
     <!--Page 13-->
-    <div class="pageWrapper">
-        <div class="page">
-
-            <div class="seventhPageFlex">
-                <div style="font-size: large; font-weight: bold;">
-                    ARE YOUR STUDENTS AWARE OF THE RESOURCES AT YOUR SCHOOL TO SUPPORT THEIR STUDENT JOURNEY
-
-
-                </div>
-
-                <div class="centralFlex">
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/10.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">NO, NOT REALLY ​
-                        </div>
-                        <div style="font-weight: bold;">${weekNineQ2OptionOne}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/11.png"
-                            width="90%">
-                        <div style="font-weight: bold;">BELOW AVERAGE
-                        </div>
-                        <div style="font-weight: bold;">${weekNineQ2OptionTwo}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/12.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">AVERAGE
-                        </div>
-                        <div style="font-weight: bold;">${weekNineQ2OptionThree}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/13.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">YES, ABOVE AVERAGE
-                        </div>
-                        <div style="font-weight: bold;">${weekNineQ2OptionFour}%</div>
-
-                    </div>
-
-                    <div class="centralItem">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/14.png"
-                            width="90%">
-
-                        <div style="font-weight: bold;">DEFINITELY CLEAR
-                        </div>
-                        <div style="font-weight: bold;">${weekNineQ2OptionFive}%</div>
-                    </div>
-                </div>
-                ${generateFooter(schoolName)}
-            </div>
-        </div>
+    <div class="tenth-page">
+      <img
+        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/Picture7.png"
+        alt="Students studying"
+        class="tenth-page-background-image"
+      />
+      <div class="tenth-page-content">
+        <h1 class="tenth-page-main-title">YOUR HIGH SCHOOL COMMUNITY</h1>
+      </div>
     </div>
-    <!--Page 13 Ends Here-->
 
     <!--Page 14-->
-    <div class="pageWrapper">
-        <div class="page">
-            <div class="eighteenthPageFlex">
-                <div style="font-size: x-large; font-weight: bold;"> Here’s how your students rate their overall
-                    experience within their first <span style="color: green;">60</span> days in high school:</div>
+    <div class="ch2p6-page-wrapper">
+      <div class="ch2p6-header">
+        ARE YOUR STUDENTS AWARE OF THE RESOURCES AT YOUR SCHOOL TO SUPPORT THEIR STUDENT JOURNEY
+      </div>
 
-                <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/p4.png" width="100%">
-
-                <div class="studentReview">
-                    <div class="eachReview">
-                        <div>POOR</div>
-                        <div>${weekNineQ7OptionOne}% FOR ANSWER A</div>
-                    </div>
-
-                    <div class="eachReview">
-                        <div>BELOW AVERAGE</div>
-                        <div>${weekNineQ7OptionTwo}% FOR ANSWER B</div>
-                    </div>
-
-                    <div class="eachReview">
-                        <div> AVERAGE </div>
-                        <div>${weekNineQ7OptionThree}% FOR ANSWER C</div>
-                    </div>
-
-                    <div class="eachReview">
-                        <div> ABOVE AVERAGE </div>
-                        <div>${weekNineQ7OptionFour}% FOR ANSWER D</div>
-                    </div>
-
-                    <div class="eachReview">
-                        <div> EXCELLENT</div>
-                        <div>${weekNineQ7OptionFive}% FOR ANSWER E</div>
-                    </div>
-
-
-                </div>
-
-                ${generateFooter(schoolName)}
-            </div>
+      <div class="ch2p6-content-flex">
+        <div class="ch2p6-option-item ch2p6-option-one">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/10.png"
+          />
+          <div class="ch2p6-option-label">NO, NOT REALLY ​​</div>
+          <div class="ch2p6-percentage">${weekNineQ2OptionOne}%</div>
         </div>
-    </div>
-    <!--Page 14 Ends Here-->
 
-    <!--Page 15 -->
-    <div class="pageWrapper">
-        <div class="page">
-            <div class="nineteenthPageFlex">
-
-                <div class="nineteenthPageFlex_Div">
-
-                    <div class="nineteenthPageFlex_Div_1">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/20.png"
-                            width="100%" />
-
-                    </div>
-                    <div class="nineteenthPageFlex_Div_2">
-                        <h1>
-                            CHAPTER TITLE SUMMARY
-                        </h1>
-
-                        <p>
-                            Green marketing is a practice whereby companies seek to go above and
-                            beyond traditional
-                            <br />
-                            marketing by promoting environmental core values in the hope that
-                            consumers will associate
-                            these values with their company or brand. Engaging in these sustainable activities can lead
-                            to
-                            <br />
-                            creating a new product line that caters to a new target market.
-
-                        </p>
-
-                        <div>
-                            <div class="nineteenthPageFlex_Div_2_Grid">
-                                <div class="nineteenthPageFlex_Div_2_Grid_Item">
-                                    <h5>RECOMMENDATION 1
-                                    </h5>
-                                    <div>
-                                        ${recommendationOne}
-                                    </div>
-
-                                </div>
-                                <div class="nineteenthPageFlex_Div_2_Grid_Item">
-                                    <h5>RECOMMENDATION 2
-                                    </h5>
-                                    <div>
-                                        ${recommendationTwo}
-                                    </div>
-                                </div>
-                                <div class="nineteenthPageFlex_Div_2_Grid_Item">
-                                    <h5>RECOMMENDATION 3
-                                    </h5>
-                                    <div>
-                                        ${recommendationThree}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                ${generateFooter(schoolName)}
-            </div>
+        <div class="ch2p6-option-item ch2p6-option-two">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/11.png"
+          />
+          <div class="ch2p6-option-label">BELOW AVERAGE</div>
+          <div class="ch2p6-percentage">${weekNineQ2OptionTwo}%</div>
         </div>
+
+        <div class="ch2p6-option-item ch2p6-option-three">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/12.png"
+          />
+          <div class="ch2p6-option-label">AVERAGE</div>
+          <div class="ch2p6-percentage">${weekNineQ2OptionThree}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-four">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/13.png"
+          />
+          <div class="ch2p6-option-label">YES, ABOVE AVERAGE</div>
+          <div class="ch2p6-percentage">${weekNineQ2OptionFour}%</div>
+        </div>
+
+        <div class="ch2p6-option-item ch2p6-option-five">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/14.png"
+          />
+          <div class="ch2p6-option-label">DEFINITELY CLEAR</div>
+          <div class="ch2p6-percentage">${weekNineQ2OptionFive}%</div>
+        </div>
+      </div>
+
+      <div class="eighth-page-footer">
+        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-powered-by">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            alt="LEEP Logo"
+          />
+          <div class="eighth-page-powered-by-text">
+            <div class="eighth-page-main-text">POWERED BY</div>
+            <div class="eighth-page-main-text">OPEN MY NETWORK</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <!--Page 15 Ends Here-->
+
+    <!--Page 15-->
+    <div class="page">
+      <div class="fifthPageFlex">
+        <div class="page-title">
+          Here's how your students rate their overall experience within their first 60 days in high
+          school:
+        </div>
+        <div class="gauge-container">
+          <img
+            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/2 (1).png"
+            alt="Student Rating Meter"
+            class="meter-image"
+          />
+        </div>
+
+        <div class="studentReview">
+          <div class="eachReview">
+            <div>POOR</div>
+            <div>${weekNineQ7OptionOne}%</div>
+          </div>
+          <div class="eachReview">
+            <div>BELOW AVERAGE</div>
+            <div>${weekNineQ7OptionTwo}%</div>
+          </div>
+          <div class="eachReview">
+            <div>AVERAGE</div>
+            <div>${weekNineQ7OptionThree}%</div>
+          </div>
+          <div class="eachReview">
+            <div>ABOVE AVERAGE</div>
+            <div>${weekNineQ7OptionFour}%</div>
+          </div>
+          <div class="eachReview">
+            <div>EXCELLENT</div>
+            <div>${weekNineQ7OptionFive}%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="school-info">${schoolName} | ${teacherName}</div>
+
+      <div class="logo_container">
+        <img
+          src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+          alt="LEEP Logo"
+          style="height: 40px; width: auto"
+        />
+        <div class="powered_by">
+          <div>POWERED BY</div>
+          <div style="font-weight: bold">OPEN MY NETWORK</div>
+        </div>
+      </div>
+    </div>
+
+    <!--Page 16-->
+    <div class="page">
+      <div class="slide14-container">
+        <div class="slide14-header">
+          <h1 class="slide14-main-title">LEEP CHAPTER RECOMMENDATIONS</h1>
+          <div class="slide14-subtitle">9TH GRADE CHAPTER #2</div>
+        </div>
+
+        <div class="slide14-content">
+          <div class="slide14-recommendations-grid">
+            <div class="slide14-left-column">
+              <div class="slide14-recommendation">
+                <div class="slide14-rec-title">RECOMMENDATION 1</div>
+                <div class="slide14-rec-content">
+                  ${recommendationOne}
+                </div>
+              </div>
+
+              <div class="slide14-recommendation">
+                <div class="slide14-rec-title">RECOMMENDATION 3</div>
+                <div class="slide14-rec-content">
+                  ${recommendationThree}
+                </div>
+              </div>
+            </div>
+
+            <div class="slide14-right-column">
+              <div class="slide14-recommendation">
+                <div class="slide14-rec-title">RECOMMENDATION 2</div>
+                <div class="slide14-rec-content">
+                  ${recommendationTwo}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide14-image-container">
+            <img
+              src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/20.png"
+              alt="Team meeting"
+              class="slide14-circle-image"
+            />
+          </div>
+        </div>
+
+        <div class="ninth-page-footer">
+          <div class="ninth-page-school-info">${schoolName} | ${teacherName}</div>
+          <div class="ninth-page-powered-by">
+            <img
+              src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+              alt="LEEP Logo"
+            />
+            <div class="ninth-page-powered-by-text">
+              <div class="ninth-page-main-text">POWERED BY</div>
+              <div class="ninth-page-main-text">OPEN MY NETWORK</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 </body>
 </html>
 `;
