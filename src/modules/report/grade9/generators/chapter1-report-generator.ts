@@ -13,7 +13,6 @@ import { getChapterOneHtmlTemplate } from "../../../../assets/templates/report/g
 // ============================================================================
 import { generateFooter } from "../utils/footer.utils";
 
-
 /**
  * Generates the HTML document for Chapter 1 of the report.
  * @param params Object containing all the necessary data for the report.
@@ -110,8 +109,5 @@ export const chapterOneDocumentGenerator = ({
     recommendationFour,
   };
 
-  return getChapterOneHtmlTemplate(
-    params,
-    generateFooter
-  );
+  return getChapterOneHtmlTemplate(params, generateFooter);
 };

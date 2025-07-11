@@ -24,7 +24,7 @@ import { GLOBAL_IMAGE_CHAPTER_ONE_PATH } from "../../../../../modules/report/gra
  */
 export const getChapterOneHtmlTemplate = (
   params: IFinalResponseChapter1,
-  generateFooter: (schoolName?: string, teacherName?: string) => string  
+  generateFooter: (schoolName?: string, teacherName?: string) => string,
 ): string => {
   const {
     year,

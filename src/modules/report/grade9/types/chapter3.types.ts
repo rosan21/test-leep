@@ -184,6 +184,7 @@ export interface IConsolidatedAnalysisResults {
 export interface IFinalResponseChapter3 {
   year: number;
   schoolName: string;
+  teacherName?: string;
 
   // Week 10&11 Responses
   weekTenAndElevenQ1OptionOne: number | string;

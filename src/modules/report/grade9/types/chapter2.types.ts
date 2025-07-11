@@ -91,6 +91,7 @@ export interface IWeek9Q7TotalResponse {
 export interface IFinalResponseChapter2 {
   year: number;
   schoolName: string;
+  teacherName?: string;
 
   weekFiveQ1OptionOne: number | string;
   weekFiveQ1OptionTwo: number | string;

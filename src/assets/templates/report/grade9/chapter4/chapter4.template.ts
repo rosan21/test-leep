@@ -11,7 +11,12 @@ import { chapterFourStyles } from "../../../../styles/grades/grade9/chapter4.sty
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { GLOBAL_IMAGE_CHAPTER_FOUR_PATH, GLOBAL_IMAGE_CHAPTER_ONE_PATH, GLOBAL_IMAGE_CHAPTER_THREE_PATH, GLOBAL_IMAGE_CHAPTER_TWO_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import {
+  GLOBAL_IMAGE_CHAPTER_FOUR_PATH,
+  GLOBAL_IMAGE_CHAPTER_ONE_PATH,
+  GLOBAL_IMAGE_CHAPTER_THREE_PATH,
+  GLOBAL_IMAGE_CHAPTER_TWO_PATH,
+} from "../../../../../modules/report/grade9/utils/constants";
 
 /**
  * Generates the HTML template for Chapter 4 of the report.
