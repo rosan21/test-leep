@@ -300,12 +300,16 @@ export const totalResponseForWeek9Q7 = (week9Query: any): IWeek9Q7TotalResponse 
 export const buildFinalResponseObject = (
   analysisResults: any,
   schoolName: string,
+  section: string | null | undefined,
+  teacher_name: string,
 ): IFinalResponseChapter2 => {
   const year = new Date().getFullYear();
 
   return {
     year,
     schoolName,
+    section,
+    teacherName: teacher_name,
 
     // Week 5 Q1 responses
     weekFiveQ1OptionOne: analysisResults.week5.weekFiveQ1OptionOne,
