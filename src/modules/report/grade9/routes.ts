@@ -1,6 +1,11 @@
 import express, { Router } from "express";
 
 // ============================================================================
+// VALIDATION IMPORTS
+// ============================================================================
+import { validateReportParams } from "./utils/validation.util";
+
+// ============================================================================
 // CHAPTER WISE REPORT CONTROLLERS
 // ============================================================================
 import { chapter1ReportController } from "./controllers/chapter1.controller";
