@@ -174,12 +174,8 @@ export class Chapter1ReportController {
         saveToFile: false,
       });
 
-      const cleanSchoolName = schoolName.replace(/\s+/g, "_").toLowerCase();
-      const sectionSuffix = section ? `_section_${section}` : "";
-      const s3FileName = `${cleanSchoolName}_grade_9_chapter_1${sectionSuffix}_${Date.now()}.pdf`;
       const folderName = `reports/school=${school_id}/grade=9${section ? `/section/${section}` : ""}/chapter=1`;
-
-      const uploadResponse = await s3UploadV3(s3FileName, folderName, buffer);
+      const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
 
       // Calculate processing time for performance monitoring
       const processingTime = Date.now() - startTime;
@@ -187,11 +183,12 @@ export class Chapter1ReportController {
       // Prepare success response with generated file URL and metadata
       const successData: IReportGenerationSuccess = {
         fileUrl: uploadResponse.fileUrl,
-        fileName: s3FileName,
+        fileName: uploadResponse.fileName,
         schoolId: school_id,
         schoolName,
         grade: "9",
         section: section,
+        chapter: "1",
         teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
         reportType: "pdf",
