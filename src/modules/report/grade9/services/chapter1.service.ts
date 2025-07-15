@@ -344,12 +344,17 @@ export const processWeek4Question5Analysis = (week4Query: any[]): IWeek4Analysis
 export const buildFinalResponseObject = (
   analysisResults: any,
   schoolName: string,
+  section: string | null,
+  teacher_name: string,
 ): IFinalResponseChapter1 => {
   const currentYear = new Date().getFullYear();
 
   return {
     year: currentYear,
     schoolName,
+    section,
+    teacherName: teacher_name,
+
     averageAll: analysisResults.week1.schoolAverage,
     averageSchool: analysisResults.week1.filterSchoolAverage,
     totalStudentsPercentage: analysisResults.week1.totalStudentsPercentage,

@@ -21,6 +21,9 @@ import { generateFooter } from "../utils/footer.utils";
 export const chapterOneDocumentGenerator = ({
   year,
   schoolName,
+  section,
+  teacherName,
+
   averageAll,
   averageSchool,
   totalStudentsPercentage,
@@ -66,6 +69,9 @@ export const chapterOneDocumentGenerator = ({
   const params = {
     year,
     schoolName,
+    section,
+    teacherName,
+
     averageAll,
     averageSchool,
     totalStudentsPercentage,
