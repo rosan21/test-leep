@@ -344,7 +344,7 @@ export const processWeek4Question5Analysis = (week4Query: any[]): IWeek4Analysis
 export const buildFinalResponseObject = (
   analysisResults: any,
   schoolName: string,
-  section: string | null,
+  section: string | null | undefined,
   teacher_name: string,
 ): IFinalResponseChapter1 => {
   const currentYear = new Date().getFullYear();

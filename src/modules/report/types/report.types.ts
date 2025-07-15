@@ -8,6 +8,7 @@ export interface IReportGenerationSuccess {
   schoolName: string;
   grade: string;
   section: string | null | undefined;
+  chapter?: string;
   teacherName: string;
   generatedAt: string;
   reportType: string;
