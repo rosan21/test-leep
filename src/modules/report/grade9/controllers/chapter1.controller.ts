@@ -93,8 +93,9 @@ export class Chapter1ReportController {
     const startTime = Date.now();
 
     try {
-      // TODO: Extract school_id from request parameters, Currently hardcoded - should be dynamic
-      const school_id = 1;
+      const school_id = Number(req.query.school_id as string) || 1;
+      const section = (req.query.section as string) || null;
+      const teacher_name = (req.query.teacher_name as string) || "LEEP TEACHER";
 
       // Execute all database queries concurrently for optimal performance
       // This parallel execution reduces total response time significantly
@@ -159,46 +160,53 @@ export class Chapter1ReportController {
       const finalResponseData: IFinalResponseChapter1 = buildFinalResponseObject(
         consolidatedAnalysis,
         schoolName,
+        section,
+        teacher_name,
       );
 
       // Generate PDF report from processed data
+      const sectionPart = section ? `section_${section}_` : "";
+      const baseFileName = `grade_9_${sectionPart}chapter_1_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`;
 
-      // Old method
-      // const pdfBuffer = await pdfGenerate({
-      //   htmlContent: chapterOneDocumentGenerator(finalResponseData),
-      //   fileName: `chapter_1_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`,
-      // });
-
-      // New method using PdfGeneratorService
-      const { buffer: pdfBuffer } = await PdfGeneratorService.generatePdf({
+      const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
         htmlContent: chapterOneDocumentGenerator(finalResponseData),
-        fileName: `chapter_1_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`,
+        fileName: baseFileName,
         saveToFile: false,
       });
 
-      // Upload generated PDF to S3 storage
-      const fileName = `reports/chapter_1_${school_id}_${Date.now()}.pdf`;
-      const uploadResponse = await s3UploadV3(fileName, "report_pdf", pdfBuffer);
+      const cleanSchoolName = schoolName.replace(/\s+/g, "_").toLowerCase();
+      const sectionSuffix = section ? `_section_${section}` : "";
+      const s3FileName = `${cleanSchoolName}_grade_9_chapter_1${sectionSuffix}_${Date.now()}.pdf`;
+      const folderName = `reports/school=${school_id}/grade=9${section ? `/section/${section}` : ""}/chapter=1`;
+
+      const uploadResponse = await s3UploadV3(s3FileName, folderName, buffer);
 
       // Calculate processing time for performance monitoring
       const processingTime = Date.now() - startTime;
 
-      // Prepare success response data
+      // Prepare success response with generated file URL and metadata
       const successData: IReportGenerationSuccess = {
         fileUrl: uploadResponse.fileUrl,
-        schoolName,
+        fileName: s3FileName,
         schoolId: school_id,
+        schoolName,
         grade: "9",
+        section: section,
+        teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
-        reportType: "chapter_1",
-        fileSize: pdfBuffer.length,
+        reportType: "pdf",
+        fileSize,
       };
 
-      const response = ApiResponseBuilder.success(
-        "Grade 9 Chapter 1 report generated successfully",
-        successData,
-        { processingTime },
-      );
+      // Create dynamic success message based on whether section is provided
+      const sectionMessage = section ? ` Section ${section}` : "";
+      const successMessage = `Grade 9 Chapter 1${sectionMessage} report for ${schoolName} generated successfully`;
+
+      const response = ApiResponseBuilder.success(successMessage, successData, {
+        processingTime,
+        pdfGenerationTime: generationTime,
+        queryExecutionTime: processingTime - generationTime,
+      });
 
       res.status(StatusCodes.OK).json(response);
     } catch (error) {
