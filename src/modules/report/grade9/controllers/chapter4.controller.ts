@@ -64,8 +64,9 @@ export class Chapter4ReportController {
     const startTime = Date.now();
 
     try {
-      // TODO: Make dynamic from request
-      const school_id = 1;
+      const school_id = Number(req.query.school_id as string) || 1;
+      const section = (req.query.section as string) || null;
+      const teacher_name = (req.query.teacher_name as string) || "LEEP TEACHER";
 
       // Execute all queries in parallel
       const [week15Query, week16Query, week17Query] = await Promise.all([
@@ -203,42 +204,54 @@ export class Chapter4ReportController {
         },
       };
 
-      // Build final response
+      // Build final response object for PDF generation
       const finalResponseData: IFinalResponseChapter4 = buildFinalResponseObjectChapter4(
         consolidatedAnalysis,
         schoolName,
+        section,
+        teacher_name,
       );
 
       // Generate PDF report from processed data
-      const { buffer: pdfBuffer } = await PdfGeneratorService.generatePdf({
+      const sectionPart = section ? `section_${section}_` : "";
+      const baseFileName = `grade_9_${sectionPart}chapter_4_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`;
+
+      const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
         htmlContent: chapterFourDocumentGenerator(finalResponseData),
-        fileName: `chapter_4_${schoolName.replace(/\s+/g, "_")}_${Date.now()}`,
+        fileName: baseFileName,
         saveToFile: false,
       });
 
-      // Upload to S3
-      const fileName = `reports/chapter_4_${school_id}_${Date.now()}.pdf`;
-      const uploadResponse = await s3UploadV3(fileName, "report_pdf", pdfBuffer);
+      const folderName = `reports/school=${school_id}/grade=9${section ? `/section/${section}` : ""}/chapter=4`;
+      const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
 
-      // Calculate processing time
+      // Calculate processing time for performance monitoring
       const processingTime = Date.now() - startTime;
 
-      // Prepare success response
+      // Prepare success response with generated file URL and metadata
       const successData: IReportGenerationSuccess = {
         fileUrl: uploadResponse.fileUrl,
-        schoolName,
+        fileName: uploadResponse.fileName,
         schoolId: school_id,
+        schoolName,
         grade: "9",
+        section: section,
+        chapter: "4",
+        teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
-        reportType: "chapter_4",
-        fileSize: pdfBuffer.length,
+        reportType: "pdf",
+        fileSize,
       };
 
-      const response = ApiResponseBuilder.success(
-        "Grade 9 Chapter 4 report generated successfully",
-        successData,
-        { processingTime },
-      );
+      // Create dynamic success message based on whether section is provided
+      const sectionMessage = section ? ` Section ${section}` : "";
+      const successMessage = `Grade 9 Chapter 4${sectionMessage} report for ${schoolName} generated successfully`;
+
+      const response = ApiResponseBuilder.success(successMessage, successData, {
+        processingTime,
+        pdfGenerationTime: generationTime,
+        queryExecutionTime: processingTime - generationTime,
+      });
 
       res.status(StatusCodes.OK).json(response);
     } catch (error) {

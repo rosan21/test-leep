@@ -283,12 +283,16 @@ export const totalResponseForWeek17Q6 = (week17Query: any): IWeek17Q6Response =>
 export const buildFinalResponseObjectChapter4 = (
   analysisResults: IConsolidatedAnalysisResultsChapter4,
   schoolName: string,
+  section: string | null | undefined,
+  teacher_name: string,
 ): IFinalResponseChapter4 => {
   const year = new Date().getFullYear();
 
   return {
     year,
     schoolName,
+    section,
+    teacherName: teacher_name,
 
     // Week 15 responses
     weekFifteenQ1OptionOne: analysisResults.week15.weekFifteenQ1OptionOne,
