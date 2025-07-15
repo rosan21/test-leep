@@ -1,48 +1,29 @@
 import path from "path";
 import { promises as fs } from "fs";
-
-// ============================================================================
-// Puppeteer PDF Generation Service
-// ============================================================================
 import puppeteer, { Browser, Page, PDFOptions } from "puppeteer";
 
-/**
- * Configuration interface for PDF generation
- */
+// ============================================================================
+// LOGGER IMPORTS
+// ============================================================================
+import { logger } from "../../core/logger/logger.service";
+
 interface PdfGenerationConfig {
-  /** HTML content to convert to PDF */
   htmlContent: string;
-  /** Output filename (with or without .pdf extension) */
   fileName: string;
-  /** Optional output directory path */
   outputDir?: string;
-  /** Whether to save file to disk or return buffer only */
   saveToFile?: boolean;
-  /** Custom PDF options to override defaults */
   pdfOptions?: Partial<PDFOptions>;
-  /** Browser launch timeout in milliseconds */
   browserTimeout?: number;
-  /** Page content load timeout in milliseconds */
   pageTimeout?: number;
 }
 
-/**
- * Result interface for PDF generation
- */
 interface PdfGenerationResult {
-  /** PDF content as Buffer */
   buffer: Buffer;
-  /** Full file path if saved to disk */
   filePath?: string;
-  /** File size in bytes */
   fileSize: number;
-  /** Generation time in milliseconds */
   generationTime: number;
 }
 
-/**
- * Custom error class for PDF generation failures
- */
 class PdfGenerationError extends Error {
   constructor(
     message: string,
@@ -59,22 +40,22 @@ class PdfGenerationError extends Error {
   }
 }
 
-/**
- * Enterprise-grade PDF generation service using Puppeteer
- *
- * Features:
- * - Configurable timeouts and browser options
- * - Optional file system persistence
- * - Comprehensive error handling with detailed context
- * - Performance monitoring and logging
- * - Resource cleanup guarantees
- * - Flexible PDF configuration
- */
 class PdfGeneratorService {
-  private static readonly DEFAULT_BROWSER_TIMEOUT = 120000; // 2 minutes
-  private static readonly DEFAULT_PAGE_TIMEOUT = 600000; // 10 minutes
+  // BALANCED TIMEOUTS - Reasonable but not excessive
+  private static readonly DEFAULT_BROWSER_TIMEOUT = 30000; // 30 seconds
+  private static readonly DEFAULT_PAGE_TIMEOUT = 60000; // 60 seconds (more time for images)
   private static readonly DEFAULT_OUTPUT_DIR = "./generated-pdfs";
 
+  /**
+   * Default PDF options for generation
+   * These options are optimized for most use cases
+   * - A4 format
+   * - Landscape orientation
+   * - Print background enabled
+   * - Margins set for better readability
+   * - Prefer CSS page size disabled (for better performance)
+   * - Header/footer disabled (unless needed)
+   */
   private static readonly DEFAULT_PDF_OPTIONS: PDFOptions = {
     format: "A4",
     landscape: true,
@@ -89,27 +70,62 @@ class PdfGeneratorService {
     displayHeaderFooter: false,
   };
 
+  // OPTIMIZED BROWSER ARGS - Keep essential ones, remove blocking flags
   private static readonly BROWSER_ARGS = [
     "--no-sandbox",
     "--disable-setuid-sandbox",
     "--disable-dev-shm-usage",
     "--disable-gpu",
     "--disable-web-security",
-    "--disable-features=VizDisplayCompositor",
     "--disable-background-timer-throttling",
     "--disable-backgrounding-occluded-windows",
     "--disable-renderer-backgrounding",
     "--no-first-run",
     "--no-default-browser-check",
     "--disable-default-apps",
+    "--disable-extensions",
+    "--disable-plugins",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--disable-background-downloads",
+    "--disable-add-to-shelf",
+    "--disable-translate",
+    // Enable faster image loading
+    "--aggressive-cache-discard",
+    "--memory-pressure-off",
   ];
 
+  // SINGLETON BROWSER INSTANCE for better performance
+  private static browserInstance: Browser | null = null;
+  private static browserPromise: Promise<Browser> | null = null;
+
   /**
-   * Generates PDF from HTML content with comprehensive error handling and optional file persistence
+   * Get or create browser instance (singleton pattern)
+   */
+  private static async getBrowser(): Promise<Browser> {
+    if (this.browserInstance && this.browserInstance.connected) {
+      return this.browserInstance;
+    }
+
+    if (this.browserPromise) {
+      return this.browserPromise;
+    }
+
+    this.browserPromise = this.launchBrowser();
+    this.browserInstance = await this.browserPromise;
+    this.browserPromise = null;
+
+    return this.browserInstance;
+  }
+
+  /**
+   * FAST PDF generation with image support
+   * This method generates a PDF from HTML content with optimized settings:
+   * @param config - Configuration object with HTML content, filename, and options
+   * @returns - Promise resolving to PDF generation result
    */
   public static async generatePdf(config: PdfGenerationConfig): Promise<PdfGenerationResult> {
     const startTime = Date.now();
-    let browser: Browser | null = null;
     let page: Page | null = null;
 
     try {
@@ -122,14 +138,14 @@ class PdfGeneratorService {
           ? this.prepareFilePaths(config.fileName, config.outputDir)
           : { resolvedFileName: config.fileName, fullPath: undefined };
 
-      // Launch browser with optimized settings
-      browser = await this.launchBrowser(config.browserTimeout);
+      // Get browser instance (reuse existing or create new)
+      const browser = await this.getBrowser();
 
       // Create new page with optimized settings
-      page = await this.createPage(browser);
+      page = await this.createOptimizedPage(browser);
 
-      // Load HTML content with retry mechanism
-      await this.loadContent(page, config.htmlContent, config.pageTimeout);
+      // Load HTML content with IMAGE-OPTIMIZED settings
+      await this.loadContentWithImages(page, config.htmlContent, config.pageTimeout);
 
       // Generate PDF with merged options
       const pdfOptions = { ...this.DEFAULT_PDF_OPTIONS, ...config.pdfOptions };
@@ -149,19 +165,21 @@ class PdfGeneratorService {
         generationTime,
       };
     } catch (error) {
+      logger.error("❌ PDF generation failed:", error);
       throw new PdfGenerationError(
         `PDF generation failed: ${error instanceof Error ? error.message : "Unknown error"}`,
         error instanceof Error ? error : undefined,
       );
     } finally {
-      // Guarantee resource cleanup
-      await this.cleanup(browser, page);
+      // Only close the page, keep browser alive for reuse
+      if (page && !page.isClosed()) {
+        await page.close().catch(logger.warn);
+      }
     }
   }
 
   /**
    * Legacy method for backward compatibility
-   * @deprecated Use generatePdf instead for better error handling and features
    */
   public static async pdfGenerate(props: {
     htmlContent: string;
@@ -170,7 +188,7 @@ class PdfGeneratorService {
     const result = await this.generatePdf({
       htmlContent: props.htmlContent,
       fileName: props.fileName,
-      saveToFile: false, // Maintain original behavior of not saving to disk
+      saveToFile: false,
     });
 
     return result.buffer;
@@ -207,11 +225,11 @@ class PdfGeneratorService {
     return { resolvedFileName, fullPath };
   }
 
-  private static async launchBrowser(timeout?: number): Promise<Browser> {
+  private static async launchBrowser(): Promise<Browser> {
     try {
       return await puppeteer.launch({
         args: this.BROWSER_ARGS,
-        timeout: timeout || this.DEFAULT_BROWSER_TIMEOUT,
+        timeout: this.DEFAULT_BROWSER_TIMEOUT,
         headless: true,
         devtools: false,
         handleSIGINT: false,
@@ -227,24 +245,47 @@ class PdfGeneratorService {
     }
   }
 
-  private static async createPage(browser: Browser): Promise<Page> {
+  private static async createOptimizedPage(browser: Browser): Promise<Page> {
     try {
       const page = await browser.newPage();
 
-      // Optimize page settings for PDF generation
-      await page.setViewport({ width: 1920, height: 1080 });
-      await page.setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
+      // Optimize viewport - not too large to avoid memory issues
+      await page.setViewport({ width: 1280, height: 720 });
 
-      // Disable unnecessary resources for faster loading
+      // SMART REQUEST INTERCEPTION - Allow images but block unnecessary resources
       await page.setRequestInterception(true);
       page.on("request", (req) => {
         const resourceType = req.resourceType();
-        if (["image", "stylesheet", "font"].includes(resourceType)) {
+        const url = req.url();
+
+        // Allow essential resources for PDF generation
+        if (resourceType === "document") {
           req.continue();
-        } else if (["media", "websocket", "manifest"].includes(resourceType)) {
-          req.abort();
+        } else if (resourceType === "stylesheet") {
+          req.continue();
+        } else if (resourceType === "image") {
+          // Allow images but with optimization
+          req.continue();
+        } else if (resourceType === "font") {
+          // Allow fonts for better text rendering
+          req.continue();
+        } else if (resourceType === "script") {
+          // Allow scripts but only if they're essential (you might want to block these)
+          // Skip tracking scripts, analytics, etc.
+          if (
+            url.includes("google-analytics") ||
+            url.includes("facebook") ||
+            url.includes("twitter") ||
+            url.includes("gtag") ||
+            url.includes("analytics")
+          ) {
+            req.abort();
+          } else {
+            req.continue();
+          }
         } else {
-          req.continue();
+          // Block everything else (websockets, media, etc.)
+          req.abort();
         }
       });
 
@@ -258,25 +299,49 @@ class PdfGeneratorService {
     }
   }
 
-  private static async loadContent(
+  private static async loadContentWithImages(
     page: Page,
     htmlContent: string,
     timeout?: number,
   ): Promise<void> {
     try {
+      // OPTIMIZED LOADING - Use networkidle2 instead of networkidle0
+      // networkidle2 waits for 500ms with <=2 network requests (faster than networkidle0)
       await page.setContent(htmlContent, {
-        waitUntil: ["networkidle0", "domcontentloaded"],
+        waitUntil: ["load", "networkidle2"], // Better balance of speed and completeness
         timeout: timeout || this.DEFAULT_PAGE_TIMEOUT,
       });
 
-      // Wait for any dynamic content to render
+      // Wait for images to load specifically
       await page.evaluate(() => {
         return new Promise<void>((resolve) => {
-          if (document.readyState === "complete") {
+          const images = Array.from(document.querySelectorAll("img"));
+          if (images.length === 0) {
             resolve();
-          } else {
-            window.addEventListener("load", () => resolve());
+            return;
           }
+
+          let loadedCount = 0;
+          const totalImages = images.length;
+
+          const checkAllLoaded = () => {
+            loadedCount++;
+            if (loadedCount >= totalImages) {
+              resolve();
+            }
+          };
+
+          images.forEach((img) => {
+            if (img.complete) {
+              checkAllLoaded();
+            } else {
+              img.addEventListener("load", checkAllLoaded);
+              img.addEventListener("error", checkAllLoaded); // Count errors as "loaded"
+            }
+          });
+
+          // Fallback timeout for image loading
+          setTimeout(resolve, 10000); // 10 seconds max wait for images
         });
       });
     } catch (error) {
@@ -303,11 +368,9 @@ class PdfGeneratorService {
 
   private static async savePdfToFile(buffer: Buffer, filePath: string): Promise<void> {
     try {
-      // Ensure directory exists
       const directory = path.dirname(filePath);
       await fs.mkdir(directory, { recursive: true });
 
-      // Write file atomically
       const tempPath = `${filePath}.tmp`;
       await fs.writeFile(tempPath, buffer);
       await fs.rename(tempPath, filePath);
@@ -320,25 +383,15 @@ class PdfGeneratorService {
     }
   }
 
-  private static async cleanup(browser: Browser | null, page: Page | null): Promise<void> {
-    try {
-      if (page && !page.isClosed()) {
-        await page.close();
-      }
-    } catch (error) {
-      console.warn("Warning: Failed to close page:", error);
-    }
-
-    try {
-      if (browser && browser.connected) {
-        await browser.close();
-      }
-    } catch (error) {
-      console.warn("Warning: Failed to close browser:", error);
+  /**
+   * Clean up browser instance (call this when your app shuts down)
+   */
+  public static async cleanup(): Promise<void> {
+    if (this.browserInstance && this.browserInstance.connected) {
+      await this.browserInstance.close().catch(logger.warn);
+      this.browserInstance = null;
     }
   }
 }
 
-// Export both the service class and legacy function
 export { PdfGeneratorService, PdfGenerationError };
-export const pdfGenerate = PdfGeneratorService.pdfGenerate;
