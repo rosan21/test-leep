@@ -15,10 +15,11 @@ import {
   GLOBAL_IMAGE_CHAPTER_ONE_PATH,
   GLOBAL_IMAGE_CHAPTER_TWO_PATH,
 } from "../../../../../modules/report/grade9/utils/constants";
+
 // ============================================================================
-//  COMMON CONTROLLER FOR ALL TEMPLATES
+//  UTILITY IMPORTS
 // ============================================================================
-import meterImage from "../controller/common.controller";
+import meterImage from "../../../../../shared/utils/meterImage.util";
 
 /**
  * Generates the HTML template for Chapter 2 report
@@ -78,7 +79,6 @@ export const getChapterTwoHtmlTemplate = (
     Number(weekNineQ7OptionFour),
     Number(weekNineQ7OptionFive),
   ];
-
 
   const weekNineQ7meterImage = meterImage(weekNineQ7, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
   return `

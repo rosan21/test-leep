@@ -14,9 +14,9 @@ import { chapterOneStyles } from "../../../../styles/grades/grade9/chapter1.styl
 import { GLOBAL_IMAGE_CHAPTER_ONE_PATH } from "../../../../../modules/report/grade9/utils/constants";
 
 // ============================================================================
-//  COMMON CONTROLLER FOR ALL TEMPLATES
+//  UTILITY IMPORTS
 // ============================================================================
-import meterImage from "../controller/common.controller";
+import meterImage from "../../../../../shared/utils/meterImage.util";
 
 /**
  * Generates the HTML template for Chapter 1 report
@@ -87,7 +87,6 @@ export const getChapterOneHtmlTemplate = (
     Number(weekOneQ5OptionFive),
   ];
 
-
   const weekOneQuestion5MeterImage = meterImage(weekOneQuestion5, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
 
   // Create an array for week four Q5 percentages
@@ -98,7 +97,6 @@ export const getChapterOneHtmlTemplate = (
     Number(weekFourQ5OptionFour),
     Number(weekFourQ5OptionFive),
   ];
-
 
   const weekFourQuestion5MeterImage = meterImage(weekFourQuestion5, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
 

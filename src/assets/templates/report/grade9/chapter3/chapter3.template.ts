@@ -11,11 +11,15 @@ import { chapterThreeStyles } from "../../../../styles/grades/grade9/chapter3.st
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { GLOBAL_IMAGE_CHAPTER_ONE_PATH, GLOBAL_IMAGE_CHAPTER_THREE_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import {
+  GLOBAL_IMAGE_CHAPTER_ONE_PATH,
+  GLOBAL_IMAGE_CHAPTER_THREE_PATH,
+} from "../../../../../modules/report/grade9/utils/constants";
+
 // ============================================================================
-//  COMMON CONTROLLER FOR ALL TEMPLATES
+//  UTILITY IMPORTS
 // ============================================================================
-import meterImage from "../controller/common.controller";
+import meterImage from "../../../../../shared/utils/meterImage.util";
 
 /**
  * Generates the HTML template for Chapter 3 of the report.
@@ -92,8 +96,10 @@ export const getChapterThreeHtmlTemplate = (
     Number(weekThirteenAndFourteenQ8OptionFive),
   ];
 
-
-  const weekThirteenAndFourteenQ8meterImage = meterImage(weekThirteenAndFourteenQ8, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
+  const weekThirteenAndFourteenQ8meterImage = meterImage(
+    weekThirteenAndFourteenQ8,
+    GLOBAL_IMAGE_CHAPTER_ONE_PATH,
+  );
   return `
 <!doctype html>
 <html lang="en">
