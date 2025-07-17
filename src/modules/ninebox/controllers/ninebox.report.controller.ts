@@ -60,20 +60,22 @@ export class NineBoxReportController {
   static async createNineBoxReport(req: Request, res: Response, next: NextFunction): Promise<void> {
     const startTime = Date.now();
     try {
-      // TODO: Replace with actual school ID from request and then get school name
-      const school_id = 1;
+      const school_id = Number(req.query.school_id as string) || 1;
+      const section = (req.query.section as string) || null;
+      const teacher_name = (req.query.teacher_name as string) || "LEEP TEACHER";
 
       const schoolName = "Sunrise High School";
       const [nineBoxQuery] = await Promise.all([runQuery(nineBox, [schoolName])]);
 
       const result = await NineBoxService.processCoordinates(nineBoxQuery);
 
-      const { buffer: pdfBuffer } = await PdfGeneratorService.generatePdf({
+      const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
         htmlContent: chapterOneNineBoxGenerator({ result }),
         fileName: "chapter_1_leep_data_report",
         saveToFile: false,
       });
 
+      // TODO: need to make it save to the same chapter's pdf
       const outputFile = fs.readFileSync("output.pdf");
       res.setHeader("Content-Type", "application/pdf");
       res.setHeader("Content-Disposition", "attachment; filename=output.pdf");
@@ -82,22 +84,22 @@ export class NineBoxReportController {
 
       const successData: IReportGenerationSuccess = {
         fileUrl: outputFile.toString("base64"),
-        schoolName,
+        fileName: "chapter_1_leep_data_report.pdf",
         schoolId: school_id,
+        schoolName,
         grade: "9",
+        section: section,
+        chapter: "1",
+        teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
         reportType: "NineBox",
-        fileSize: pdfBuffer.length,
-        //TODO
-        fileName: "report.pdf",      
-        section: "A",                
-        teacherName: "Mr. Smith",
+        fileSize,
       };
 
       const response = ApiResponseBuilder.success(
         "Nine-box report generated successfully",
         successData,
-        { processingTime },
+        { processingTime, pdfGenerationTime: generationTime },
       );
 
       res.status(StatusCodes.OK).json(response);
