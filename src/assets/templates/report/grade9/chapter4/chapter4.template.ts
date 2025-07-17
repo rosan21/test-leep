@@ -11,9 +11,9 @@ import { chapterFourStyles } from "../../../../styles/grades/grade9/chapter4.sty
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
+import { FOOTER_IMAGE_PATH } from "../../../../../modules/report/utils/constants";
 import {
   GLOBAL_IMAGE_CHAPTER_FOUR_PATH,
-  GLOBAL_IMAGE_CHAPTER_ONE_PATH,
   GLOBAL_IMAGE_CHAPTER_THREE_PATH,
   GLOBAL_IMAGE_CHAPTER_TWO_PATH,
 } from "../../../../../modules/report/grade9/utils/constants";
@@ -93,7 +93,7 @@ export const getChapterFourHtmlTemplate = (
     Number(weekSixteenQ6OptionFive),
   ];
 
-  const weekSixteenQ6meterImage = meterImage(weekSixteenQ6, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
+  const weekSixteenQ6meterImage = meterImage(weekSixteenQ6);
 
   return `
  <!DOCTYPE html>
@@ -115,7 +115,7 @@ export const getChapterFourHtmlTemplate = (
             <div class="page_div">
                 <!-- Left side - Image -->
                 <div class="image_container">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 1.png"
+                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/school_community_image.png"
                         alt="School community image" />
                 </div>
 
@@ -140,7 +140,7 @@ export const getChapterFourHtmlTemplate = (
             </div>
 
             <div class="logo_container">
-                <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                     alt="LEEP Logo" style="height: 40px; width: auto" />
                 <div class="powered_by">
                     <div>POWERED BY</div>
@@ -153,7 +153,7 @@ export const getChapterFourHtmlTemplate = (
         <div class="page">
             <div class="secondPageFlex">
                 <div class="image_section">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 2.png"
+                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/students_with_leep_torch.png"
                         alt="Students with LEEP torch" />
                 </div>
                 <div class="secondPageData">
@@ -215,7 +215,7 @@ export const getChapterFourHtmlTemplate = (
             </div>
 
             <div class="logo_container">
-                <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                     alt="LEEP Logo" style="height: 40px; width: auto" />
                 <div class="powered_by">
                     <div>POWERED BY</div>
@@ -236,8 +236,10 @@ export const getChapterFourHtmlTemplate = (
             <div class="content-page3">
                 <!-- Left side illustration -->
                 <div class="illustration-page3">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 3.png"
-                        alt="Educational illustration with various learning icons" />
+                    <img 
+                        src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/educational_illustration_with_various_learning_icons.png"
+                        alt="Educational illustration with various learning icons" 
+                    />
                 </div>
 
                 <!-- Right side workshops -->
@@ -301,7 +303,7 @@ export const getChapterFourHtmlTemplate = (
                     ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                    <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                         alt="LEEP Logo" />
                     <div class="eighth-page-powered-by-text">
                         <div class="eighth-page-main-text">POWERED BY</div>
@@ -399,7 +401,7 @@ export const getChapterFourHtmlTemplate = (
                     ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                    <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                         alt="LEEP Logo" />
                     <div class="eighth-page-powered-by-text">
                         <div class="eighth-page-main-text">POWERED BY</div>
@@ -467,7 +469,7 @@ export const getChapterFourHtmlTemplate = (
                     ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                    <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                         alt="LEEP Logo" />
                     <div class="eighth-page-powered-by-text">
                         <div class="eighth-page-main-text">POWERED BY</div>
@@ -586,7 +588,7 @@ export const getChapterFourHtmlTemplate = (
                     ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                    <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                         alt="LEEP Logo" />
                     <div class="eighth-page-powered-by-text">
                         <div class="eighth-page-main-text">POWERED BY</div>
@@ -654,7 +656,7 @@ export const getChapterFourHtmlTemplate = (
                     ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                    <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                         alt="LEEP Logo" />
                     <div class="eighth-page-powered-by-text">
                         <div class="eighth-page-main-text">POWERED BY</div>
@@ -722,7 +724,7 @@ export const getChapterFourHtmlTemplate = (
                     ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                    <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                         alt="LEEP Logo" />
                     <div class="eighth-page-powered-by-text">
                         <div class="eighth-page-main-text">POWERED BY</div>
@@ -830,7 +832,7 @@ export const getChapterFourHtmlTemplate = (
             <div class="school-info">${schoolName} | ${teacherName}</div>
 
             <div class="logo_container">
-                <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                     alt="LEEP Logo" style="height: 40px; width: auto" />
                 <div class="powered_by">
                     <div>POWERED BY</div>
@@ -893,7 +895,7 @@ export const getChapterFourHtmlTemplate = (
                         ${schoolName} | ${teacherName}
                     </div>
                     <div class="ninth-page-powered-by">
-                        <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                        <img src="${FOOTER_IMAGE_PATH}/footerImg.png"
                             alt="LEEP Logo" />
                         <div class="ninth-page-powered-by-text">
                             <div class="ninth-page-main-text">POWERED BY</div>
