@@ -14,11 +14,11 @@ export default function meterImage(optionPercentages: number[]): string {
 
   // Map each option to its image
   const optionImages = [
-    `${METER_IMAGE_PATH}/very_unhappy.png`, // for Option 1
-    `${METER_IMAGE_PATH}/unhappy.png`, // for Option 2
-    `${METER_IMAGE_PATH}/neutral.png`, // for Option 3
-    `${METER_IMAGE_PATH}/happy.png`, // for Option 4
-    `${METER_IMAGE_PATH}/very_happy.png`, // for Option 5
+    `${METER_IMAGE_PATH}/very_unhappy.webp`, // for Option 1
+    `${METER_IMAGE_PATH}/unhappy.webp`, // for Option 2
+    `${METER_IMAGE_PATH}/neutral.webp`, // for Option 3
+    `${METER_IMAGE_PATH}/happy.webp`, // for Option 4
+    `${METER_IMAGE_PATH}/very_happy.webp`, // for Option 5
   ];
 
   // Return the image for the highest option
