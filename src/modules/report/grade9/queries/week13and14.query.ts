@@ -70,6 +70,13 @@ export const week13and14 = `
               AND um.meta_key = "${week13and14Config.metaKeys.grades}"
               AND um.meta_value LIKE CONCAT("%", ${week13and14Config.gradeValue}, "%")
         )
+        AND (? IS NULL OR EXISTS (
+            SELECT 1
+            FROM wp_usermeta um
+            WHERE um.user_id = i.user_id
+              AND um.meta_key = "section"
+              AND um.meta_value = ?
+        ))
     GROUP BY
         i.id, i.user_id, i.name;
 `;

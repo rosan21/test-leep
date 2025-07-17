@@ -13,6 +13,11 @@ import { chapterOneStyles } from "../../../../styles/grades/grade9/chapter1.styl
 // ============================================================================
 import { GLOBAL_IMAGE_CHAPTER_ONE_PATH } from "../../../../../modules/report/grade9/utils/constants";
 
+// ============================================================================
+//  COMMON CONTROLLER FOR ALL TEMPLATES
+// ============================================================================
+import meterImage from "../controller/common.controller";
+
 /**
  * Generates the HTML template for Chapter 1 report
  *
@@ -29,6 +34,7 @@ export const getChapterOneHtmlTemplate = (
   const {
     year,
     schoolName,
+    teacherName,
     averageAll,
     averageSchool,
     totalStudentsPercentage,
@@ -71,6 +77,30 @@ export const getChapterOneHtmlTemplate = (
     recommendationThree,
     recommendationFour,
   } = params;
+
+  // Create an array for week one Q5 percentages
+  const weekOneQuestion5 = [
+    Number(weekOneQ5OptionOne),
+    Number(weekOneQ5OptionTwo),
+    Number(weekOneQ5OptionThree),
+    Number(weekOneQ5OptionFour),
+    Number(weekOneQ5OptionFive),
+  ];
+
+
+  const weekOneQuestion5MeterImage = meterImage(weekOneQuestion5, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
+
+  // Create an array for week four Q5 percentages
+  const weekFourQuestion5 = [
+    Number(weekFourQ5OptionOne),
+    Number(weekFourQ5OptionTwo),
+    Number(weekFourQ5OptionThree),
+    Number(weekFourQ5OptionFour),
+    Number(weekFourQ5OptionFive),
+  ];
+
+
+  const weekFourQuestion5MeterImage = meterImage(weekFourQuestion5, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
 
   return `
 <!DOCTYPE html>
@@ -268,7 +298,7 @@ ${chapterOneStyles}
   <!-- Footer -->
   <div class="eighth-page-footer">
     <div class="eighth-page-school-info">
-      ${schoolName}
+      ${schoolName} | ${teacherName}
     </div>
     <div class="eighth-page-powered-by">
       <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" />
@@ -334,7 +364,7 @@ ${chapterOneStyles}
 
     <div class="eighth-page-footer">
       <div class="eighth-page-school-info">
-        ${schoolName}
+        ${schoolName} | ${teacherName}
       </div>
       <div class="eighth-page-powered-by">
         <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" />
@@ -360,7 +390,7 @@ ${chapterOneStyles}
     </div>
 
     <div class="gauge-container">
-      <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/2 (1).png" alt="Student Rating Meter" class="meter-image" />
+      <img src="${weekOneQuestion5MeterImage}" alt="Student Rating Meter" class="meter-image" />
     </div>
 
     <div class="studentReview">
@@ -387,7 +417,7 @@ ${chapterOneStyles}
     </div>
   </div>
 
-  <div class="school-info">${schoolName}</div>
+  <div class="school-info">${schoolName} | ${teacherName}</div>
 
   <div class="logo_container">
     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" style="height: 40px; width: auto" />
@@ -445,7 +475,7 @@ ${chapterOneStyles}
         </div>
       </div>
 
-      <div class="school-info">${schoolName}</div>
+      <div class="school-info">${schoolName} | ${teacherName}</div>
     </div>
   </div>
 </div>
@@ -479,7 +509,7 @@ ${chapterOneStyles}
 
   <div class="eighth-page-footer">
     <div class="eighth-page-school-info">
-      ${schoolName}
+      ${schoolName} | ${teacherName}
     </div>
     <div class="eighth-page-powered-by">
       <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" />
@@ -528,7 +558,7 @@ ${chapterOneStyles}
 
   <div class="ninth-page-footer">
     <div class="ninth-page-school-info">
-      ${schoolName}
+      ${schoolName} | ${teacherName}
     </div>
     <div class="ninth-page-powered-by">
       <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" />
@@ -568,7 +598,7 @@ ${chapterOneStyles}
         <div class="page11Texts">
           <div class="page11Text">
             <div class="page11BoldText">
-              <span style="background-color: yellow;"> ${weekFourQ2OptionOne}%</span> of Students
+              <span style="background-color:  #ffd700;"> ${weekFourQ2OptionOne}%</span> of Students
             </div>
             <div>
               say they want to get to know their teachers and counselors better this year — to set themselves up for
@@ -578,7 +608,7 @@ ${chapterOneStyles}
 
           <div class="page11Text">
             <div class="page11BoldText">
-              <span style="background-color: yellow;">${weekFourQ2OptionThree}%</span> of students
+              <span style="background-color:  #ffd700;">${weekFourQ2OptionThree}%</span> of students
             </div>
             <div>
               Identifying habits they think they need to change or improve
@@ -588,7 +618,7 @@ ${chapterOneStyles}
 
           <div class="page11Text">
             <div class="page11BoldText">
-              <span style="background-color: yellow;">${weekFourQ2OptionFive}%</span> of students
+              <span style="background-color:  #ffd700;">${weekFourQ2OptionFive}%</span> of students
             </div>
             <div>
               Exploring extracurricular activities outside the classroom they are interested in, and think will help
@@ -602,7 +632,7 @@ ${chapterOneStyles}
         <div class="page11Texts">
           <div class="page11Text">
             <div class="page11BoldText">
-              <span style="background-color: yellow;"> ${weekFourQ2OptionTwo}%</span> of Students
+              <span style="background-color:  #ffd700;"> ${weekFourQ2OptionTwo}%</span> of Students
             </div>
             <div>
               say they're planning to stay organized and focused — with a study plan to help them succeed in high
@@ -612,7 +642,7 @@ ${chapterOneStyles}
 
           <div class="page11Text">
             <div class="page11BoldText">
-              <span style="background-color: yellow;"> ${weekFourQ2OptionFour}%</span> of Students
+              <span style="background-color:  #ffd700;"> ${weekFourQ2OptionFour}%</span> of Students
             </div>
             <div>
               still figuring out their plan for high school success.
@@ -623,7 +653,7 @@ ${chapterOneStyles}
 
       <div class="ninth-page-footer">
         <div class="ninth-page-school-info">
-          ${schoolName}
+          ${schoolName} | ${teacherName}
         </div>
         <div class="ninth-page-powered-by">
           <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" />
@@ -686,7 +716,7 @@ ${chapterOneStyles}
 
   <div class="ninth-page-footer">
     <div class="ninth-page-school-info">
-      ${schoolName}
+      ${schoolName} | ${teacherName}
     </div>
     <div class="ninth-page-powered-by">
       <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" />
@@ -705,7 +735,7 @@ ${chapterOneStyles}
       Here’s how your students rate their overall experience within their first 30 days in high school:
     </div>
     <div class="gauge-container">
-      <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/2 (1).png" alt="Student Rating Meter" class="meter-image" />
+      <img src="${weekFourQuestion5MeterImage}" alt="Student Rating Meter" class="meter-image" />
     </div>
 
     <div class="studentReview">
@@ -732,7 +762,7 @@ ${chapterOneStyles}
     </div>
   </div>
 
-  <div class="school-info">${schoolName}</div>
+  <div class="school-info">${schoolName} | ${teacherName}</div>
 
   <div class="logo_container">
     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" style="height: 40px; width: auto" />
@@ -795,7 +825,7 @@ ${chapterOneStyles}
 
     <div class="ninth-page-footer">
         <div class="ninth-page-school-info">
-          ${schoolName}
+          ${schoolName} | ${teacherName}
         </div>
         <div class="ninth-page-powered-by">
           <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png" alt="LEEP Logo" />

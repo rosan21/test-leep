@@ -87,6 +87,13 @@ export const week1Filter = `
             AND um.meta_key = "${week1Config.metaKeys.grades}" 
             AND um.meta_value LIKE CONCAT("%", '${week1Config.gradeValue}', "%")
         )
+        AND (? IS NULL OR EXISTS (
+            SELECT 1
+            FROM wp_usermeta um
+            WHERE um.user_id = i.user_id
+            AND um.meta_key = "section"
+            AND um.meta_value = ?
+        ))
     GROUP BY 
         i.id, i.user_id, i.name;
 `;
@@ -97,7 +104,16 @@ export const totalStudents = `
     JOIN ${week1Config.tables.userMeta} u2 ON u1.user_id = u2.user_id
     WHERE u1.meta_key = 'school_id' AND u1.meta_value = ?
     AND u2.meta_key = '${week1Config.metaKeys.grades}' 
-    AND u2.meta_value = 's:24:"a:1:{i:0;s:7:\"${week1Config.gradeValue}\";}";';
+    AND u2.meta_value = 's:24:"a:1:{i:0;s:7:\"${week1Config.gradeValue}\";}";'
+    AND (? IS NULL OR EXISTS (
+        SELECT 1
+        FROM wp_usermeta um
+        WHERE um.user_id = u1.user_id
+          AND um.meta_key = "section"
+          AND um.meta_value = ?
+    ))
+    ;
+
 `;
 
 export const totalStudentsSurvey = `
@@ -119,5 +135,12 @@ export const totalStudentsSurvey = `
         WHERE um.user_id = i.user_id 
           AND um.meta_key = '${week1Config.metaKeys.grades}' 
           AND um.meta_value LIKE '%${week1Config.gradeValue}%'
-    );
+    )
+    AND (? IS NULL OR EXISTS (
+        SELECT 1
+        FROM wp_usermeta um
+        WHERE um.user_id = i.user_id
+        AND um.meta_key = "section"
+        AND um.meta_value = ?
+    ));
 `;

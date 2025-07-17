@@ -17,6 +17,10 @@ import {
   GLOBAL_IMAGE_CHAPTER_THREE_PATH,
   GLOBAL_IMAGE_CHAPTER_TWO_PATH,
 } from "../../../../../modules/report/grade9/utils/constants";
+// ============================================================================
+//  COMMON CONTROLLER FOR ALL TEMPLATES
+// ============================================================================
+import meterImage from "../controller/common.controller";
 
 /**
  * Generates the HTML template for Chapter 4 of the report.
@@ -32,6 +36,7 @@ export const getChapterFourHtmlTemplate = (
   const {
     year,
     schoolName,
+    teacherName,
     weekFifteenQ1OptionOne,
     weekFifteenQ1OptionTwo,
     weekFifteenQ1OptionThree,
@@ -77,6 +82,18 @@ export const getChapterFourHtmlTemplate = (
     recommendationThree,
     recommendationFour,
   } = params;
+
+  // Create an array for weekSixteenQ6 percentages
+  const weekSixteenQ6 = [
+    Number(weekSixteenQ6OptionOne),
+    Number(weekSixteenQ6OptionTwo),
+    Number(weekSixteenQ6OptionThree),
+    Number(weekSixteenQ6OptionFour),
+    Number(weekSixteenQ6OptionFive),
+  ];
+
+
+  const weekSixteenQ6meterImage = meterImage(weekSixteenQ6, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
 
   return `
  <!DOCTYPE html>
@@ -281,7 +298,7 @@ export const getChapterFourHtmlTemplate = (
             <!-- Footer -->
             <div class="eighth-page-footer">
                 <div class="eighth-page-school-info">
-                    ${schoolName}
+                    ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
                     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
@@ -379,7 +396,7 @@ export const getChapterFourHtmlTemplate = (
 
             <div class="eighth-page-footer">
                 <div class="eighth-page-school-info">
-                    ${schoolName}
+                    ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
                     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
@@ -447,7 +464,7 @@ export const getChapterFourHtmlTemplate = (
 
             <div class="eighth-page-footer">
                 <div class="eighth-page-school-info">
-                    ${schoolName}
+                    ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
                     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
@@ -566,7 +583,7 @@ export const getChapterFourHtmlTemplate = (
 
             <div class="eighth-page-footer">
                 <div class="eighth-page-school-info">
-                    ${schoolName}
+                    ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
                     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
@@ -634,7 +651,7 @@ export const getChapterFourHtmlTemplate = (
 
             <div class="eighth-page-footer">
                 <div class="eighth-page-school-info">
-                    ${schoolName}
+                    ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
                     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
@@ -702,7 +719,7 @@ export const getChapterFourHtmlTemplate = (
 
             <div class="eighth-page-footer">
                 <div class="eighth-page-school-info">
-                    ${schoolName}
+                    ${schoolName} | ${teacherName}
                 </div>
                 <div class="eighth-page-powered-by">
                     <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
@@ -782,7 +799,7 @@ export const getChapterFourHtmlTemplate = (
                     Here’s how your students are rating their high school experience after the first 120 days.
                 </div>
                 <div class="gauge-container">
-                    <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/2 (1).png"
+                    <img src="${weekSixteenQ6meterImage}"
                         alt="Student Rating Meter" class="meter-image" />
                 </div>
 
@@ -810,7 +827,7 @@ export const getChapterFourHtmlTemplate = (
                 </div>
             </div>
 
-            <div class="school-info">${schoolName}</div>
+            <div class="school-info">${schoolName} | ${teacherName}</div>
 
             <div class="logo_container">
                 <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
@@ -873,7 +890,7 @@ export const getChapterFourHtmlTemplate = (
 
                 <div class="ninth-page-footer">
                     <div class="ninth-page-school-info">
-                        ${schoolName}
+                        ${schoolName} | ${teacherName}
                     </div>
                     <div class="ninth-page-powered-by">
                         <img src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
