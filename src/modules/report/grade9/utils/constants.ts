@@ -1,20 +1,28 @@
 //  ============================================================================
-//  CONFIG IMPORTS
+//  CONSTANTS IMPORTS
 //  ============================================================================
-import { awsConfig } from "../../../../config";
+import { GRADE_9_IMAGES_PATH } from "../../utils/constants";
 
 // ============================================================================
 // CONSTANTS
 // ============================================================================
-const CHAPTER_GENERIC_PATH = `${awsConfig.s3.assetBaseUrl}/data_report`;
+const GRADE_9_CHAPTER_ONE_IMAGE_PATH = `${GRADE_9_IMAGES_PATH}/chapter-1`;
+const GRADE_9_CHAPTER_TWO_IMAGE_PATH = `${GRADE_9_IMAGES_PATH}/chapter-2`;
+const GRADE_9_CHAPTER_THREE_IMAGE_PATH = `${GRADE_9_IMAGES_PATH}/chapter-3`;
+const GRADE_9_CHAPTER_FOUR_IMAGE_PATH = `${GRADE_9_IMAGES_PATH}/chapter-4`;
+const GRADE_9_CHAPTER_FIVE_IMAGE_PATH = `${GRADE_9_IMAGES_PATH}/chapter-5`;
+const GRADE_9_CHAPTER_SIX_IMAGE_PATH = `${GRADE_9_IMAGES_PATH}/chapter-6`;
+const GRADE_9_CHAPTER_SEVEN_IMAGE_PATH = `${GRADE_9_IMAGES_PATH}/chapter-7`;
 
 // ============================================================================
 // EXPORT CONSTANTS
 // ============================================================================
-export const GLOBAL_IMAGE_CHAPTER_ONE_PATH = `${CHAPTER_GENERIC_PATH}/chapter-1`;
-export const GLOBAL_IMAGE_CHAPTER_TWO_PATH = `${CHAPTER_GENERIC_PATH}/chapter-2`;
-export const GLOBAL_IMAGE_CHAPTER_THREE_PATH = `${CHAPTER_GENERIC_PATH}/chapter-3`;
-export const GLOBAL_IMAGE_CHAPTER_FOUR_PATH = `${CHAPTER_GENERIC_PATH}/chapter-4`;
-export const GLOBAL_IMAGE_CHAPTER_FIVE_PATH = `${CHAPTER_GENERIC_PATH}/chapter-5`;
-export const GLOBAL_IMAGE_CHAPTER_SIX_PATH = `${CHAPTER_GENERIC_PATH}/chapter-6`;
-export const GLOBAL_IMAGE_CHAPTER_SEVEN_PATH = `${CHAPTER_GENERIC_PATH}/chapter-7`;
+export {
+  GRADE_9_CHAPTER_ONE_IMAGE_PATH,
+  GRADE_9_CHAPTER_TWO_IMAGE_PATH,
+  GRADE_9_CHAPTER_THREE_IMAGE_PATH,
+  GRADE_9_CHAPTER_FOUR_IMAGE_PATH,
+  GRADE_9_CHAPTER_FIVE_IMAGE_PATH,
+  GRADE_9_CHAPTER_SIX_IMAGE_PATH,
+  GRADE_9_CHAPTER_SEVEN_IMAGE_PATH,
+};
