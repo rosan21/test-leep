@@ -108,11 +108,11 @@ export class Chapter1ReportController {
         week4Query,
       ] = await Promise.all([
         runQuery(week1All, []),
-        runQuery(week1Filter, [school_id]),
-        runQuery(totalStudents, [school_id]),
-        runQuery(totalStudentsSurvey, [school_id]),
-        runQuery(week2, [school_id]),
-        runQuery(week4, [school_id]),
+        runQuery(week1Filter, [school_id, section, section]),
+        runQuery(totalStudents, [school_id, section, section]),
+        runQuery(totalStudentsSurvey, [school_id, section, section]),
+        runQuery(week2, [school_id, section, section]),
+        runQuery(week4, [school_id, section, section]),
       ]);
 
       const schoolName = week2Query.length > 0 ? week2Query[0]["School Name"] : "Unknown";

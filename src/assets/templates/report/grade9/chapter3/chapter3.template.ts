@@ -11,7 +11,11 @@ import { chapterThreeStyles } from "../../../../styles/grades/grade9/chapter3.st
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { GLOBAL_IMAGE_CHAPTER_THREE_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import { GLOBAL_IMAGE_CHAPTER_ONE_PATH, GLOBAL_IMAGE_CHAPTER_THREE_PATH } from "../../../../../modules/report/grade9/utils/constants";
+// ============================================================================
+//  COMMON CONTROLLER FOR ALL TEMPLATES
+// ============================================================================
+import meterImage from "../controller/common.controller";
 
 /**
  * Generates the HTML template for Chapter 3 of the report.
@@ -79,6 +83,17 @@ export const getChapterThreeHtmlTemplate = (
     recommendationThree,
   } = params;
 
+  // Create an array for week 13&14 Q8 percentages
+  const weekThirteenAndFourteenQ8 = [
+    Number(weekThirteenAndFourteenQ8OptionOne),
+    Number(weekThirteenAndFourteenQ8OptionTwo),
+    Number(weekThirteenAndFourteenQ8OptionThree),
+    Number(weekThirteenAndFourteenQ8OptionFour),
+    Number(weekThirteenAndFourteenQ8OptionFive),
+  ];
+
+
+  const weekThirteenAndFourteenQ8meterImage = meterImage(weekThirteenAndFourteenQ8, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
   return `
 <!doctype html>
 <html lang="en">
@@ -1109,7 +1124,7 @@ export const getChapterThreeHtmlTemplate = (
         </div>
         <div class="gauge-container">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_THREE_PATH}/2 (1).png"
+            src="${weekThirteenAndFourteenQ8meterImage}"
             alt="Student Rating Meter"
             class="meter-image"
           />

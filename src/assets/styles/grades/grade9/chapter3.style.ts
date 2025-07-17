@@ -1083,8 +1083,8 @@ body {
 .eachReview > :nth-child(2) {
   font-size: 1.2rem;
   font-weight: bold;
-  color: #f1c40f;
-  background: #f1c40f;
+  color: #ffd700;
+  background: #ffd700;
   color: #333;
   padding: 0.2rem 0.8rem;
   border-radius: 4px;
@@ -1096,7 +1096,7 @@ body {
   position: absolute;
   bottom: 2rem;
   left: 2rem;
-  background: #f1c40f;
+  background: #ffd700;
   color: #333;
   padding: 0.3rem 0.8rem;
   font-size: 0.8rem;
@@ -1125,7 +1125,7 @@ body {
 }
 
 .slide14-subtitle {
-  background: #f1c40f;
+  background: #ffd700;
   color: #000;
   padding: 0.4rem 2rem;
   border-radius: 20px;
@@ -1176,7 +1176,7 @@ body {
 }
 
 .slide14-rec-content {
-  background: #f1c40f;
+  background: #ffd700;
   padding: 1rem;
   border-radius: 0;
   font-size: 0.9rem;
@@ -1208,7 +1208,7 @@ body {
 }
 
 .slide14-school-name {
-  background: #f1c40f;
+  background: #ffd700;
   color: #000;
   padding: 0.4rem 1.5rem;
   border-radius: 0;

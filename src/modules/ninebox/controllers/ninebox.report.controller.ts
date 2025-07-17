@@ -88,6 +88,10 @@ export class NineBoxReportController {
         generatedAt: new Date().toISOString(),
         reportType: "NineBox",
         fileSize: pdfBuffer.length,
+        //TODO
+        fileName: "report.pdf",      
+        section: "A",                
+        teacherName: "Mr. Smith",
       };
 
       const response = ApiResponseBuilder.success(

@@ -90,9 +90,9 @@ export class Chapter3ReportController {
 
       // Execute all queries in parallel
       const [week10and11Query, week12Query, week13and14Query] = await Promise.all([
-        runQuery(week10and11, [school_id]),
-        runQuery(week12, [school_id]),
-        runQuery(week13and14, [school_id]),
+        runQuery(week10and11, [school_id, section, section]),
+        runQuery(week12, [school_id, section, section]),
+        runQuery(week13and14, [school_id, section, section]),
       ]);
 
       const schoolName =

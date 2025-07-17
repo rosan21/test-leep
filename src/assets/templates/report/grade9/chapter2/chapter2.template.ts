@@ -15,6 +15,10 @@ import {
   GLOBAL_IMAGE_CHAPTER_ONE_PATH,
   GLOBAL_IMAGE_CHAPTER_TWO_PATH,
 } from "../../../../../modules/report/grade9/utils/constants";
+// ============================================================================
+//  COMMON CONTROLLER FOR ALL TEMPLATES
+// ============================================================================
+import meterImage from "../controller/common.controller";
 
 /**
  * Generates the HTML template for Chapter 2 report
@@ -66,7 +70,17 @@ export const getChapterTwoHtmlTemplate = (
     recommendationTwo,
     recommendationThree,
   } = params;
+  // Create an array for week nine Q7 percentages
+  const weekNineQ7 = [
+    Number(weekNineQ7OptionOne),
+    Number(weekNineQ7OptionTwo),
+    Number(weekNineQ7OptionThree),
+    Number(weekNineQ7OptionFour),
+    Number(weekNineQ7OptionFive),
+  ];
 
+
+  const weekNineQ7meterImage = meterImage(weekNineQ7, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -740,7 +754,7 @@ export const getChapterTwoHtmlTemplate = (
         </div>
         <div class="gauge-container">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/2 (1).png"
+            src="${weekNineQ7meterImage}"
             alt="Student Rating Meter"
             class="meter-image"
           />

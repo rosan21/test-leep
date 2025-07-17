@@ -93,10 +93,10 @@ export class Chapter2ReportController {
 
       // Execute all queries in parallel
       const [week5Query, week6Query, week8Query, week9Query] = await Promise.all([
-        runQuery(week5, [school_id]),
-        runQuery(week6, [school_id]),
-        runQuery(week8, [school_id]),
-        runQuery(week9, [school_id]),
+        runQuery(week5, [school_id, section, section]),
+        runQuery(week6, [school_id, section, section]),
+        runQuery(week8, [school_id, section, section]),
+        runQuery(week9, [school_id, section, section]),
       ]);
 
       const schoolName = week5Query.length > 0 ? week5Query[0]["School Name"] : "Unknown";

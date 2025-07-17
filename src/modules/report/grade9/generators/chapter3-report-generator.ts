@@ -21,6 +21,8 @@ import { generateFooter } from "../utils/footer.utils";
 export const chapterThreeDocumentGenerator = ({
   year,
   schoolName,
+  section,
+  teacherName,
 
   // Week 10&11 Responses
   weekTenAndElevenQ1OptionOne,
@@ -93,6 +95,8 @@ export const chapterThreeDocumentGenerator = ({
   const params = {
     year,
     schoolName,
+    section,
+    teacherName,
     weekTenAndElevenQ1OptionOne,
     weekTenAndElevenQ1OptionTwo,
     weekTenAndElevenQ1OptionThree,

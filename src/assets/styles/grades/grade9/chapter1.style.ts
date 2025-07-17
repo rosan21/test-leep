@@ -515,7 +515,7 @@ export const chapterOneStyles = `
     }
 
     .centralItem .year.highlight {
-      background: #f1c40f;
+      background:#ffd700;
       padding: 0.2rem 0.5rem;
       border-radius: 3px;
       display: inline-block;
@@ -533,7 +533,7 @@ export const chapterOneStyles = `
       font-size: 1.5rem;
       font-weight: bold;
       color: #333;
-      background: #f1c40f;
+      background:#ffd700;
       width: 50px;
       height: 50px;
       border-radius: 50%;
@@ -566,7 +566,7 @@ export const chapterOneStyles = `
     }
 
     .name {
-      background: #f1c40f;
+      background:#ffd700;
       padding: 0.5rem 1rem;
       font-weight: bold;
       font-size: 1rem;
@@ -687,8 +687,8 @@ export const chapterOneStyles = `
     .eachReview> :nth-child(2) {
       font-size: 1.2rem;
       font-weight: bold;
-      color: #f1c40f;
-      background: #f1c40f;
+      color:#ffd700;
+      background:#ffd700;
       color: #333;
       padding: 0.2rem 0.8rem;
       border-radius: 4px;
@@ -700,7 +700,7 @@ export const chapterOneStyles = `
       position: absolute;
       bottom: 2rem;
       left: 2rem;
-      background: #f1c40f;
+      background:#ffd700;
       color: #333;
       padding: 0.3rem 0.8rem;
       font-size: 0.8rem;
@@ -1414,7 +1414,7 @@ export const chapterOneStyles = `
     }
 
     .slide14-subtitle {
-      background: #f1c40f;
+      background:#ffd700;
       color: #000;
       padding: 0.4rem 2rem;
       border-radius: 20px;
@@ -1469,7 +1469,7 @@ export const chapterOneStyles = `
     }
 
     .slide14-rec-content {
-      background: #f1c40f;
+      background:#ffd700;
       padding: 1rem;
       border-radius: 0;
       font-size: 0.85rem;
@@ -1506,7 +1506,7 @@ export const chapterOneStyles = `
     }
 
     .slide14-school-name {
-      background: #f1c40f;
+      background:#ffd700;
       color: #000;
       padding: 0.4rem 1.5rem;
       border-radius: 0;
