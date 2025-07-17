@@ -16,7 +16,7 @@ import { GLOBAL_IMAGE_CHAPTER_ONE_PATH } from "../../../../../modules/report/gra
 // ============================================================================
 //  UTILITY IMPORTS
 // ============================================================================
-import meterImage from "../../../../../shared/utils/meterImage.util";
+import meterImage from "../../../../../shared/utils/meter-image.util";
 
 /**
  * Generates the HTML template for Chapter 1 report

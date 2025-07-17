@@ -21,7 +21,7 @@ import {
 // ============================================================================
 //  UTILITY IMPORTS
 // ============================================================================
-import meterImage from "../../../../../shared/utils/meterImage.util";
+import meterImage from "../../../../../shared/utils/meter-image.util";
 
 /**
  * Generates the HTML template for Chapter 4 of the report.
