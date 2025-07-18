@@ -11,10 +11,8 @@ import { chapterTwoStyles } from "../../../../styles/grades/grade9/chapter2.styl
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import {
-  GLOBAL_IMAGE_CHAPTER_ONE_PATH,
-  GLOBAL_IMAGE_CHAPTER_TWO_PATH,
-} from "../../../../../modules/report/grade9/utils/constants";
+import { FOOTER_IMAGE_PATH } from "../../../../../modules/report/utils/constants";
+import { GRADE_9_CHAPTER_TWO_IMAGE_PATH } from "../../../../../modules/report/grade9/utils/constants";
 
 // ============================================================================
 //  UTILITY IMPORTS
@@ -80,7 +78,7 @@ export const getChapterTwoHtmlTemplate = (
     Number(weekNineQ7OptionFive),
   ];
 
-  const weekNineQ7meterImage = meterImage(weekNineQ7, GLOBAL_IMAGE_CHAPTER_ONE_PATH);
+  const weekNineQ7meterImage = meterImage(weekNineQ7);
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -101,7 +99,7 @@ export const getChapterTwoHtmlTemplate = (
         <!-- Left side - Image -->
         <div class="image_container">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 1.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/school_community_image.png"
             alt="School community image"
           />
         </div>
@@ -128,7 +126,7 @@ export const getChapterTwoHtmlTemplate = (
 
       <div class="logo_container">
         <img
-          src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+          src="${FOOTER_IMAGE_PATH}/footerImg.webp"
           alt="LEEP Logo"
           style="height: 40px; width: auto"
         />
@@ -144,7 +142,7 @@ export const getChapterTwoHtmlTemplate = (
       <div class="secondPageFlex">
         <div class="image_section">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 2.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/students_with_leep_torch.png"
             alt="Students with LEEP torch"
           />
         </div>
@@ -204,7 +202,7 @@ export const getChapterTwoHtmlTemplate = (
 
       <div class="logo_container">
         <img
-          src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+          src="${FOOTER_IMAGE_PATH}/footerImg.webp"
           alt="LEEP Logo"
           style="height: 40px; width: auto"
         />
@@ -228,7 +226,7 @@ export const getChapterTwoHtmlTemplate = (
         <!-- Left side illustration -->
         <div class="illustration-page3">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/Copy of 3.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/educational_illustration_with_various_learning_icons.png"
             alt="Educational illustration with various learning icons"
           />
         </div>
@@ -286,7 +284,7 @@ export const getChapterTwoHtmlTemplate = (
         <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
         <div class="eighth-page-powered-by">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -300,7 +298,7 @@ export const getChapterTwoHtmlTemplate = (
     <!--Page 4-->
     <div class="tenth-page">
       <img
-        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/new.png"
+        src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/student_studying.png"
         alt="Students studying"
         class="tenth-page-background-image"
       />
@@ -343,7 +341,7 @@ export const getChapterTwoHtmlTemplate = (
 
           <div class="chapter2-page5-image-section">
             <img
-              src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/4.png"
+              src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/students_looking_at_growth_mindset_vs_fixed_mindset_chalkboard.png"
               alt="Students looking at Growth Mindset vs Fixed Mindset chalkboard"
               class="chapter2-page5-student-image"
             />
@@ -362,7 +360,7 @@ export const getChapterTwoHtmlTemplate = (
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/5.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/not_at_all.png"
             alt="Not at all"
           />
           <div class="ch2p6-option-label">NOT AT ALL (1)</div>
@@ -371,7 +369,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/6.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/slightly.png"
             alt="Slightly"
           />
           <div class="ch2p6-option-label">SLIGHTLY (2)</div>
@@ -380,7 +378,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/7.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/indifferent.png"
             alt="Indifferent"
           />
           <div class="ch2p6-option-label">INDIFFERENT (3)</div>
@@ -389,7 +387,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/8.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/quite_a_bit.png"
             alt="Quite a bit"
           />
           <div class="ch2p6-option-label">QUITE A BIT (4)</div>
@@ -398,7 +396,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/9.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/completely.png"
             alt="Completely"
           />
           <div class="ch2p6-option-label">COMPLETELY (5)</div>
@@ -410,7 +408,7 @@ export const getChapterTwoHtmlTemplate = (
         <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
         <div class="eighth-page-powered-by">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -430,15 +428,15 @@ export const getChapterTwoHtmlTemplate = (
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/10.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/giveup.png"
           />
-          <div class="ch2p6-option-label">GIVE UP​</div>
+          <div class="ch2p6-option-label">GIVE UP</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionOne}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/11.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/demotivated.png"
           />
           <div class="ch2p6-option-label">DEMOTIVATED</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionTwo}%</div>
@@ -446,7 +444,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/12.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/indifferent_.png"
           />
           <div class="ch2p6-option-label">INDIFFERENT</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionThree}%</div>
@@ -454,7 +452,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/13.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/try_to_be_positive.png"
           />
           <div class="ch2p6-option-label">TRY TO BE POSITIVE</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionFour}%</div>
@@ -462,9 +460,9 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/14.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/learn_and_grow.png"
           />
-          <div class="ch2p6-option-label">LEARN AND GROW ​</div>
+          <div class="ch2p6-option-label">LEARN AND GROW</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionFive}%</div>
         </div>
       </div>
@@ -473,7 +471,7 @@ export const getChapterTwoHtmlTemplate = (
         <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
         <div class="eighth-page-powered-by">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -487,8 +485,8 @@ export const getChapterTwoHtmlTemplate = (
     <!--Page 8-->
     <div class="tenth-page">
       <img
-        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/new1.png"
-        alt="Students studying"
+        src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/students_studying_in_ground.png"
+        alt="Students studying in ground"
         class="tenth-page-background-image"
       />
       <div class="tenth-page-content">
@@ -507,7 +505,7 @@ export const getChapterTwoHtmlTemplate = (
           <div class="ch2p9-content-wrapper">
             <div class="ch2p9-image-container">
               <img
-                src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/16.png"
+                src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/students_in_school_courtyard.png"
                 alt="Students in school courtyard"
               />
             </div>
@@ -548,7 +546,7 @@ export const getChapterTwoHtmlTemplate = (
             <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
             <div class="eighth-page-powered-by">
               <img
-                src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+                src="${FOOTER_IMAGE_PATH}/footerImg.webp"
                 alt="LEEP Logo"
               />
               <div class="eighth-page-powered-by-text">
@@ -564,8 +562,8 @@ export const getChapterTwoHtmlTemplate = (
     <!--Page 10-->
     <div class="tenth-page">
       <img
-        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/Picture8.png"
-        alt="Students studying"
+        src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/leep_high_portfolio.png"
+        alt="Leep High Portfolio"
         class="tenth-page-background-image"
         style="object-position: top; object-fit: cover"
       />
@@ -595,8 +593,8 @@ export const getChapterTwoHtmlTemplate = (
 
           <div class="chapter2-page5-image-section">
             <img
-              src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/17.png"
-              alt="Students looking at Growth Mindset vs Fixed Mindset chalkboard"
+              src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/leep_high_portfolio_.png"
+              alt="Leep High Portfolio"
               class="chapter2-page5-student-image"
             />
           </div>
@@ -649,7 +647,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="chapter2-page12-image-section">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/Picture6.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/digital_portfolio_illustration.png"
             alt="Digital Portfolio Illustration"
           />
         </div>
@@ -659,7 +657,7 @@ export const getChapterTwoHtmlTemplate = (
         <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
         <div class="eighth-page-powered-by">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -673,8 +671,8 @@ export const getChapterTwoHtmlTemplate = (
     <!--Page 13-->
     <div class="tenth-page">
       <img
-        src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/Picture7.png"
-        alt="Students studying"
+        src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/leep_school_community_challenge.png"
+        alt="LEEP School Community Challenge"
         class="tenth-page-background-image"
       />
       <div class="tenth-page-content">
@@ -691,15 +689,15 @@ export const getChapterTwoHtmlTemplate = (
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/10.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/giveup.png"
           />
-          <div class="ch2p6-option-label">NO, NOT REALLY ​​</div>
+          <div class="ch2p6-option-label">NO, NOT REALLY</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionOne}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/11.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/demotivated.png"
           />
           <div class="ch2p6-option-label">BELOW AVERAGE</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionTwo}%</div>
@@ -707,7 +705,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/12.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/indifferent_.png"
           />
           <div class="ch2p6-option-label">AVERAGE</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionThree}%</div>
@@ -715,7 +713,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/13.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/try_to_be_positive.png"
           />
           <div class="ch2p6-option-label">YES, ABOVE AVERAGE</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionFour}%</div>
@@ -723,7 +721,7 @@ export const getChapterTwoHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/14.png"
+            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/learn_and_grow.png"
           />
           <div class="ch2p6-option-label">DEFINITELY CLEAR</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionFive}%</div>
@@ -734,7 +732,7 @@ export const getChapterTwoHtmlTemplate = (
         <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
         <div class="eighth-page-powered-by">
           <img
-            src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -788,7 +786,7 @@ export const getChapterTwoHtmlTemplate = (
 
       <div class="logo_container">
         <img
-          src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+          src="${FOOTER_IMAGE_PATH}/footerImg.webp"
           alt="LEEP Logo"
           style="height: 40px; width: auto"
         />
@@ -837,8 +835,8 @@ export const getChapterTwoHtmlTemplate = (
 
           <div class="slide14-image-container">
             <img
-              src="${GLOBAL_IMAGE_CHAPTER_TWO_PATH}/20.png"
-              alt="Team meeting"
+              src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/leep_chapter_recommendation.png"
+              alt="LEEP Chapter Recommendation"
               class="slide14-circle-image"
             />
           </div>
@@ -848,7 +846,7 @@ export const getChapterTwoHtmlTemplate = (
           <div class="ninth-page-school-info">${schoolName} | ${teacherName}</div>
           <div class="ninth-page-powered-by">
             <img
-              src="${GLOBAL_IMAGE_CHAPTER_ONE_PATH}/footerImg.png"
+              src="${FOOTER_IMAGE_PATH}/footerImg.webp"
               alt="LEEP Logo"
             />
             <div class="ninth-page-powered-by-text">
