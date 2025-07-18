@@ -11,7 +11,7 @@ import { chapterFiveStyles } from "../../../../styles/grades/grade9/chapter5.sty
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { GLOBAL_IMAGE_CHAPTER_FIVE_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import { GRADE_9_CHAPTER_FIVE_IMAGE_PATH } from "../../../../../modules/report/grade9/utils/constants";
 
 /**
  * Generates the HTML template for Chapter 5 of the report.
@@ -27,6 +27,7 @@ export const getChapterFiveHtmlTemplate = (
   const {
     year,
     schoolName,
+    teacherName,
     // other
   } = params;
 
