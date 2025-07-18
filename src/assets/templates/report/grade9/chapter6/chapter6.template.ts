@@ -11,7 +11,7 @@ import { chapterSixStyles } from "../../../../styles/grades/grade9/chapter6.styl
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { GLOBAL_IMAGE_CHAPTER_SIX_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import { GRADE_9_CHAPTER_SIX_IMAGE_PATH } from "../../../../../modules/report/grade9/utils/constants";
 
 /**
  * Generates the HTML template for Chapter 6 of the report.
