@@ -63,3 +63,18 @@ export {
   IConsolidatedAnalysisResultsChapter4,
   IFinalResponseChapter4,
 } from "./chapter4.types";
+
+// ============================================================================
+// Chapter 5 Types export
+// ============================================================================
+export { IFinalResponseChapter5 } from "./chapter5.types";
+
+// ============================================================================
+// Chapter 6 Types export
+// ============================================================================
+export { IFinalResponseChapter6 } from "./chapter6.types";
+
+// ============================================================================
+// Chapter 7 Types export
+// ============================================================================
+export { IFinalResponseChapter7 } from "./chapter7.types";
