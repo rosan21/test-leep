@@ -117,7 +117,7 @@ ${chapterOneStyles}
   <div class="page_div">
     <!-- Left side - Image -->
     <div class="image_container">
-      <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/school_community_image.png" alt="School community image" />
+      <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/school_community_image.webp" alt="School community image" />
     </div>
 
     <!-- Right side - Content -->
@@ -153,7 +153,7 @@ ${chapterOneStyles}
 <div class="page">
   <div class="secondPageFlex">
     <div class="image_section">
-      <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_with_leep_torch.png" alt="Students with LEEP torch" />
+      <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_with_leep_torch.webp" alt="Students with LEEP torch" />
     </div>
     <div class="secondPageData">
       <div class="page_title">
@@ -235,7 +235,7 @@ ${chapterOneStyles}
     <!-- Left side illustration -->
     <div class="illustration-page3">
       <img 
-        src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/educational_illustration_with_various_learning_icons.png" 
+        src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/educational_illustration_with_various_learning_icons.webp" 
         alt="Educational illustration with various learning icons" 
       />
     </div>
@@ -328,7 +328,7 @@ ${chapterOneStyles}
       <div class="centralItem">
         <div class="img-placeholder-1" style="width: 200px; height: 180px; border-radius: 50%">
           <img 
-            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_school_score_with_students.png" 
+            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_school_score_with_students.webp" 
             alt=
           />
         </div>
@@ -343,7 +343,7 @@ ${chapterOneStyles}
 
       <div class="centralItem">
         <div class="img-placeholder-2" style="width: 200px; height: 180px; border-radius: 50%">
-          <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_students_group.png" />
+          <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_students_group.webp" />
         </div>
         <div class="title">FEELING FROM YOUR STUDENTS</div>
         <div class="description">
@@ -356,7 +356,7 @@ ${chapterOneStyles}
       <div class="centralItem">
         <div class="img-placeholder-3" style="width: 200px; height: 180px; border-radius: 50%">
           <img 
-            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_with_percentage_symbol.png" 
+            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_with_percentage_symbol.webp" 
             alt="Students with percentage symbol"
           />
         </div>
@@ -439,7 +439,7 @@ ${chapterOneStyles}
 <div class="page">
   <div class="image-container">
     <img 
-      src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_cheers_and_fears.png.png"
+      src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_cheers_and_fears.webp.webp"
       alt="LEEP Cheers & Fears"
       class="cheers-fears-image"
     />
@@ -455,7 +455,7 @@ ${chapterOneStyles}
     <!-- Left Section with Your Image -->
     <div class="seventh-page-left">
       <img
-        src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/cheers_and_fears_characters.png"
+        src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/cheers_and_fears_characters.webp"
         alt="Cheers and Fears Characters"
       />
     </div>
@@ -506,7 +506,7 @@ ${chapterOneStyles}
       <div class="eighth-page-influence-card">
         <div class="eighth-page-circular-image">
           <img
-            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/family_members.png"
+            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/family_members.webp"
             alt="Family Members" 
           />
         </div>
@@ -516,7 +516,7 @@ ${chapterOneStyles}
 
       <div class="eighth-page-influence-card">
         <div class="eighth-page-circular-image">
-          <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/friends_and_peers.png" alt="Friends and Peers" />
+          <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/friends_and_peers.webp" alt="Friends and Peers" />
         </div>
         <div class="eighth-page-influence-label">Friends or Peers Attending the Same School</div>
         <div class="eighth-page-percentage">${weekTwoQ6OptionTwo}%</div>
@@ -550,7 +550,7 @@ ${chapterOneStyles}
       <div class="ninth-page-influence-card">
         <div class="ninth-page-circular-image">
           <img
-            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/personal_goals_and_aspirations.png"
+            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/personal_goals_and_aspirations.webp"
             alt="Personal Goals and Aspirations"
           />
         </div>
@@ -561,7 +561,7 @@ ${chapterOneStyles}
       <div class="ninth-page-influence-card">
         <div class="ninth-page-circular-image">
           <img
-            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/personal_experiences_or_challenges.png"
+            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/personal_experiences_or_challenges.webp"
             alt="Personal Experiences or Challenges"
           />
         </div>
@@ -572,7 +572,7 @@ ${chapterOneStyles}
       <div class="ninth-page-influence-card">
         <div class="ninth-page-circular-image">
           <img
-            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/inspirational_members.png"
+            src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/inspirational_members.webp"
             alt="Inspirational Teachers, Mentors, School Staff"
           />
         </div>
@@ -599,7 +599,7 @@ ${chapterOneStyles}
 <!--Page 10-->
 <div class="tenth-page">
   <img
-    src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_studying.png"
+    src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_studying.webp"
     alt="Students studying" 
     class="tenth-page-background-image"
   />
@@ -658,7 +658,7 @@ ${chapterOneStyles}
         </div>
 
         <img 
-          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_studying.png"
+          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_studying.webp"
           id="page11Image"
           alt="Students studying"
         />
@@ -710,7 +710,7 @@ ${chapterOneStyles}
     <div class="page12Categories">
       <div class="page12Category">
         <img
-          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/relationships.png" 
+          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/relationships.webp" 
           alt="Relationships"
         />
         <div class="page12CategoryName">RELATIONSHIPS</div>
@@ -721,7 +721,7 @@ ${chapterOneStyles}
 
       <div class="page12Category">
         <img
-          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/planning.png"
+          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/planning.webp"
           alt="Planning"
         />
         <div class="page12CategoryName">PLANNING</div>
@@ -730,21 +730,21 @@ ${chapterOneStyles}
       </div>
 
       <div class="page12Category">
-        <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/change.png" alt="Change">
+        <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/change.webp" alt="Change">
         <div class="page12CategoryName">CHANGE</div>
         <div class="page12CategoryDesc">Breaking old habits and managing all this new change</div>
         <div class="page12Percentage">${weekFourQ1OptionThree}% of Students</div>
       </div>
 
       <div class="page12Category">
-        <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/focus.png" alt="Focus">
+        <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/focus.webp" alt="Focus">
         <div class="page12CategoryName">FOCUS</div>
         <div class="page12CategoryDesc">Becoming or staying organized and focus on success in each grade</div>
         <div class="page12Percentage">${weekFourQ1OptionFour}% of Students</div>
       </div>
 
       <div class="page12Category">
-        <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/awareness.png" alt="Awareness">
+        <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/awareness.webp" alt="Awareness">
         <div class="page12CategoryName">AWARENESS</div>
         <div class="page12CategoryDesc">Identifying and participating in extracurricular activities outside of the
           classroom</div>
@@ -857,7 +857,7 @@ ${chapterOneStyles}
 
       <div class="slide14-image-container">
         <img
-          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/team_meeting.png"
+          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/team_meeting.webp"
           alt="Team meeting"
           class="slide14-circle-image"
         />
