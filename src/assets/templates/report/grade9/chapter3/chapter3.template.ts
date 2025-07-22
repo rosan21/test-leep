@@ -115,7 +115,7 @@ export const getChapterThreeHtmlTemplate = (
         <!-- Left side - Image -->
         <div class="image_container">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/school_community_image.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/school_community_image.webp"
             alt="School community image"
           />
         </div>
@@ -158,7 +158,7 @@ export const getChapterThreeHtmlTemplate = (
       <div class="secondPageFlex">
         <div class="image_section">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/students_with_leep_torch.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/students_with_leep_torch.webp"
             alt="Students with LEEP torch"
           />
         </div>
@@ -242,7 +242,7 @@ export const getChapterThreeHtmlTemplate = (
         <!-- Left side illustration -->
         <div class="illustration-page3">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/educational_illustration_with_various_learning_icons.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/educational_illustration_with_various_learning_icons.webp"
             alt="Educational illustration with various learning icons"
           />
         </div>
@@ -302,7 +302,7 @@ export const getChapterThreeHtmlTemplate = (
     <!--Page 4-->
     <div class="tenth-page">
       <img
-        src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/five_stages_of_change.png"
+        src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/five_stages_of_change.webp"
         alt="Five Stages of Change"
         class="tenth-page-background-image"
       />
@@ -342,7 +342,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="imageContent">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/stages_of_change_illustration.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/stages_of_change_illustration.webp"
               alt="Stages of Change Illustration"
             />
           </div>
@@ -400,7 +400,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="imageContent">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/stages_of_change_illustration.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/stages_of_change_illustration.webp"
               alt="Stages of Change Illustration"
             />
           </div>
@@ -420,7 +420,7 @@ export const getChapterThreeHtmlTemplate = (
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
             alt="Pre Contemplation"
           />
           <div class="ch2p6-option-label">PRE-CONTEMPLATION</div>
@@ -429,7 +429,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp"
             alt="Contemplation"
           />
           <div class="ch2p6-option-label">CONTEMPLATION</div>
@@ -438,7 +438,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp"
             alt="Preparation"
           />
           <div class="ch2p6-option-label">PREPARATION</div>
@@ -447,7 +447,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp"
             alt="Action"
           />
           <div class="ch2p6-option-label">ACTION</div>
@@ -456,7 +456,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp"
             alt="Maintenance"
           />
           <div class="ch2p6-option-label">MAINTENANCE</div>
@@ -490,7 +490,7 @@ export const getChapterThreeHtmlTemplate = (
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
             alt="Anxious"
           />
           <div class="ch2p6-option-label">ANXIOUS</div>
@@ -499,7 +499,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp"
             alt="Need Support"
           />
           <div class="ch2p6-option-label">NEED SUPPORT</div>
@@ -508,7 +508,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp"
             alt="Indifferent"
           />
           <div class="ch2p6-option-label">INDIFFERENT</div>
@@ -517,7 +517,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp"
             alt="Confident & Prepared"
           />
           <div class="ch2p6-option-label">CONFIDENT & PREPARED</div>
@@ -526,7 +526,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp"
             alt="Excited & Ready"
           />
           <div class="ch2p6-option-label">EXCITED & READY</div>
@@ -560,7 +560,7 @@ export const getChapterThreeHtmlTemplate = (
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
             alt="Overwhelmed"
           />
           <div class="ch2p6-option-label">OVERWHELMED</div>
@@ -569,7 +569,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp"
             alt="Struggling"
           />
           <div class="ch2p6-option-label">STRUGGLING</div>
@@ -578,7 +578,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp"
             alt="Neutral"
           />
           <div class="ch2p6-option-label">NEUTRAL</div>
@@ -587,7 +587,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp"
             alt="Mostly Positive"
           />
           <div class="ch2p6-option-label">MOSTLY POSITIVE</div>
@@ -596,7 +596,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp"
             alt="Excited"
           />
           <div class="ch2p6-option-label">EXCITED</div>
@@ -622,7 +622,7 @@ export const getChapterThreeHtmlTemplate = (
     <!--Page 10-->
     <div class="tenth-page">
       <img
-        src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/student_studying.png"
+        src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/student_studying.webp"
         alt="Student studying"
         class="tenth-page-background-image"
       />
@@ -639,7 +639,7 @@ export const getChapterThreeHtmlTemplate = (
         <div class="eleventhPageContainer">
           <div class="eleventhPageImageSection">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/student_showing_grit_while_studying.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/student_showing_grit_while_studying.webp"
               alt="Student showing grit while studying"
               class="eleventhPageImage"
             />
@@ -687,7 +687,7 @@ export const getChapterThreeHtmlTemplate = (
         <div class="ch3p12-grit-scale">
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/tend_to_give_up_easily.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/tend_to_give_up_easily.webp"
               alt="Tend to Give Up Easily"
               class="ch3p12-grit-image"
             />
@@ -701,7 +701,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
               alt="Struggle when things get tough"
               class="ch3p12-grit-image"
             />
@@ -715,7 +715,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp"
               alt="Tries their best to persevere"
               class="ch3p12-grit-image"
             />
@@ -729,7 +729,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp"
               alt="Quite Resilient and Persistent"
               class="ch3p12-grit-image"
             />
@@ -743,7 +743,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp"
               alt="Extremely Gritty and keeps going"
               class="ch3p12-grit-image"
             />
@@ -786,7 +786,7 @@ export const getChapterThreeHtmlTemplate = (
         <div class="ch3p12-grit-scale">
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/tend_to_give_up_easily.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/tend_to_give_up_easily.webp"
               alt="Tend to Give Up Easily"
               class="ch3p12-grit-image"
             />
@@ -799,7 +799,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
               alt="Struggle when things get tough"
               class="ch3p12-grit-image"
             />
@@ -812,7 +812,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp"
               alt="Tries their best to persevere"
               class="ch3p12-grit-image"
             />
@@ -825,7 +825,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp"
               alt="Quite Resilient and Persistent"
               class="ch3p12-grit-image"
             />
@@ -838,7 +838,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp"
               alt="Extremely Gritty and keeps going"
               class="ch3p12-grit-image"
             />
@@ -880,7 +880,7 @@ export const getChapterThreeHtmlTemplate = (
         <div class="ch3p12-grit-scale">
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/tend_to_give_up_easily.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/tend_to_give_up_easily.webp"
               alt="Tend to Give Up Easily"
               class="ch3p12-grit-image"
             />
@@ -894,7 +894,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
               alt="Struggle when things get tough"
               class="ch3p12-grit-image"
             />
@@ -908,7 +908,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp"
               alt="Tries their best to persevere"
               class="ch3p12-grit-image"
             />
@@ -922,7 +922,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp"
               alt="Quite Resilient and Persistent"
               class="ch3p12-grit-image"
             />
@@ -936,7 +936,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="ch3p12-grit-item">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp"
               alt="Extremely Gritty and keeps going"
               class="ch3p12-grit-image"
             />
@@ -969,7 +969,7 @@ export const getChapterThreeHtmlTemplate = (
     <!--Page 15-->
     <div class="tenth-page">
       <img
-        src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/girl_student_studying.png"
+        src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/girl_student_studying.webp"
         alt="Students studying"
         class="tenth-page-background-image"
       />
@@ -995,7 +995,7 @@ export const getChapterThreeHtmlTemplate = (
 
         <div class="image-section">
           <img
-            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.png"
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp"
             alt="Student studying with time management focus"
             class="main-image"
           />
@@ -1013,35 +1013,35 @@ export const getChapterThreeHtmlTemplate = (
 
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp" />
           <div class="ch2p6-option-label">Not at all</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">1</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionOne}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp" />
           <div class="ch2p6-option-label">Somewhat</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">2</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionTwo}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-three">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp" />
           <div class="ch2p6-option-label">Moderately</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">3</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionThree}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-four">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp" />
           <div class="ch2p6-option-label">Very Well</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">4</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionFour}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-five">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp" />
           <div class="ch2p6-option-label">Exceptionally</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">5</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionFive}%</div>
@@ -1073,31 +1073,31 @@ export const getChapterThreeHtmlTemplate = (
 
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp" />
           <div class="ch2p6-option-label">I struggle to prioritize</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionOne}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp" />
           <div class="ch2p6-option-label">Prioritize based on importance</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionTwo}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-three">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp" />
           <div class="ch2p6-option-label">Prioritize based on what I enjoy</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionThree}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-four">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp" />
           <div class="ch2p6-option-label">Prioritize based on my friends</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionFour}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-five">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.png" />
+          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp" />
           <div class="ch2p6-option-label">Prioritize based on due dates</div>
           <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionFive}%</div>
         </div>
@@ -1209,7 +1209,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <div class="slide14-image-container">
             <img
-              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/team_meeting.png"
+              src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/team_meeting.webp"
               alt="Team meeting"
               class="slide14-circle-image"
             />
