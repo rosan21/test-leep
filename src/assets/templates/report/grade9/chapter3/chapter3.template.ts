@@ -18,22 +18,20 @@ import { GRADE_9_CHAPTER_THREE_IMAGE_PATH } from "../../../../../modules/report/
 //  UTILITY IMPORTS
 // ============================================================================
 import meterImage from "../../../../../shared/utils/meter-image.util";
+import renderSchoolInfo from "../../../../../shared/utils/render-school-info.util";
 
 /**
  * Generates the HTML template for Chapter 3 of the report.
  *
  * @param {IFinalResponseChapter3} params - Object containing all the necessary data for the report.
- * @param {Function} generateFooter - Function to generate the footer HTML.
  * @returns {string} - HTML string representing the complete report.
  */
-export const getChapterThreeHtmlTemplate = (
-  params: IFinalResponseChapter3,
-  generateFooter: (schoolName?: string, teacherName?: string) => string,
-): string => {
+export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): string => {
   const {
     year,
     schoolName,
     teacherName,
+    section,
 
     weekTenAndElevenQ1OptionOne,
     weekTenAndElevenQ1OptionTwo,
@@ -135,7 +133,7 @@ export const getChapterThreeHtmlTemplate = (
 
           <!-- School name at bottom -->
           <div class="data_div_bottom">
-            <div class="school_name">${schoolName}</div>
+            <div class="school_name">${renderSchoolInfo(schoolName, teacherName, section)}</div>
           </div>
         </div>
       </div>
@@ -285,7 +283,9 @@ export const getChapterThreeHtmlTemplate = (
 
       <!-- Footer -->
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -465,7 +465,9 @@ export const getChapterThreeHtmlTemplate = (
       </div>
 
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -535,7 +537,9 @@ export const getChapterThreeHtmlTemplate = (
       </div>
 
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -605,7 +609,9 @@ export const getChapterThreeHtmlTemplate = (
       </div>
 
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -759,7 +765,9 @@ export const getChapterThreeHtmlTemplate = (
 
       <!-- Footer -->
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -853,7 +861,9 @@ export const getChapterThreeHtmlTemplate = (
 
       <!-- Footer -->
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -952,7 +962,9 @@ export const getChapterThreeHtmlTemplate = (
 
       <!-- Footer -->
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -1049,7 +1061,9 @@ export const getChapterThreeHtmlTemplate = (
       </div>
 
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -1104,7 +1118,9 @@ export const getChapterThreeHtmlTemplate = (
       </div>
 
       <div class="eighth-page-footer">
-        <div class="eighth-page-school-info">${schoolName} | ${teacherName}</div>
+        <div class="eighth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+        </div>
         <div class="eighth-page-powered-by">
           <img
             src="${FOOTER_IMAGE_PATH}/footerImg.webp"
@@ -1156,7 +1172,9 @@ export const getChapterThreeHtmlTemplate = (
         </div>
       </div>
 
-      <div class="school-info">${schoolName} | ${teacherName}</div>
+      <div class="school-info">
+        ${renderSchoolInfo(schoolName, teacherName, section)}
+      </div>
 
       <div class="logo_container">
         <img
@@ -1217,7 +1235,9 @@ export const getChapterThreeHtmlTemplate = (
         </div>
 
         <div class="ninth-page-footer">
-          <div class="ninth-page-school-info">${schoolName} | ${teacherName}</div>
+          <div class="ninth-page-school-info">
+          ${renderSchoolInfo(schoolName, teacherName, section)}
+          </div>
           <div class="ninth-page-powered-by">
             <img
               src="${FOOTER_IMAGE_PATH}/footerImg.webp"
