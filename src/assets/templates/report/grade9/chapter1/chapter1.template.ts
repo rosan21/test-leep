@@ -18,22 +18,20 @@ import { GRADE_9_CHAPTER_ONE_IMAGE_PATH } from "../../../../../modules/report/gr
 //  UTILITY IMPORTS
 // ============================================================================
 import meterImage from "../../../../../shared/utils/meter-image.util";
+import renderSchoolInfo from "../../../../../shared/utils/render-school-info.util";
 
 /**
  * Generates the HTML template for Chapter 1 report
  *
  * @param {IFinalResponseChapter1} params - The parameters containing chapter data
- * @param {function} generateFooter - Function to generate the footer content
  * @returns {string} - The complete HTML template as a string
  */
-export const getChapterOneHtmlTemplate = (
-  params: IFinalResponseChapter1,
-  generateFooter: (schoolName?: string, teacherName?: string) => string,
-): string => {
+export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): string => {
   const {
     year,
     schoolName,
     teacherName,
+    section,
 
     averageAll,
     averageSchool,
@@ -299,7 +297,7 @@ ${chapterOneStyles}
   <!-- Footer -->
   <div class="eighth-page-footer">
     <div class="eighth-page-school-info">
-      ${schoolName} | ${teacherName}
+      ${renderSchoolInfo(schoolName, teacherName, section)}
     </div>
     <div class="eighth-page-powered-by">
       <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
@@ -371,7 +369,7 @@ ${chapterOneStyles}
 
     <div class="eighth-page-footer">
       <div class="eighth-page-school-info">
-        ${schoolName} | ${teacherName}
+        ${renderSchoolInfo(schoolName, teacherName, section)}
       </div>
       <div class="eighth-page-powered-by">
         <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
@@ -424,7 +422,7 @@ ${chapterOneStyles}
     </div>
   </div>
 
-  <div class="school-info">${schoolName} | ${teacherName}</div>
+  <div class="school-info">${renderSchoolInfo(schoolName, teacherName, section)}</div>
 
   <div class="logo_container">
     <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
@@ -439,7 +437,7 @@ ${chapterOneStyles}
 <div class="page">
   <div class="image-container">
     <img 
-      src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_cheers_and_fears.webp.webp"
+      src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_cheers_and_fears.webp"
       alt="LEEP Cheers & Fears"
       class="cheers-fears-image"
     />
@@ -489,7 +487,7 @@ ${chapterOneStyles}
         </div>
       </div>
 
-      <div class="school-info">${schoolName} | ${teacherName}</div>
+      <div class="school-info">${renderSchoolInfo(schoolName, teacherName, section)}</div>
     </div>
   </div>
 </div>
@@ -526,7 +524,7 @@ ${chapterOneStyles}
 
   <div class="eighth-page-footer">
     <div class="eighth-page-school-info">
-      ${schoolName} | ${teacherName}
+      ${renderSchoolInfo(schoolName, teacherName, section)}
     </div>
     <div class="eighth-page-powered-by">
       <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
@@ -584,7 +582,7 @@ ${chapterOneStyles}
 
   <div class="ninth-page-footer">
     <div class="ninth-page-school-info">
-      ${schoolName} | ${teacherName}
+      ${renderSchoolInfo(schoolName, teacherName, section)}
     </div>
     <div class="ninth-page-powered-by">
       <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
@@ -686,7 +684,7 @@ ${chapterOneStyles}
 
       <div class="ninth-page-footer">
         <div class="ninth-page-school-info">
-          ${schoolName} | ${teacherName}
+          ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
           <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
@@ -755,7 +753,7 @@ ${chapterOneStyles}
 
   <div class="ninth-page-footer">
     <div class="ninth-page-school-info">
-      ${schoolName} | ${teacherName}
+      ${renderSchoolInfo(schoolName, teacherName, section)}
     </div>
     <div class="ninth-page-powered-by">
       <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
@@ -801,7 +799,7 @@ ${chapterOneStyles}
     </div>
   </div>
 
-  <div class="school-info">${schoolName} | ${teacherName}</div>
+  <div class="school-info">${renderSchoolInfo(schoolName, teacherName, section)}</div>
 
   <div class="logo_container">
     <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
@@ -866,7 +864,7 @@ ${chapterOneStyles}
 
     <div class="ninth-page-footer">
         <div class="ninth-page-school-info">
-          ${schoolName} | ${teacherName}
+          ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
           <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />

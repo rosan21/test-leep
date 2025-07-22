@@ -185,7 +185,7 @@ export interface IFinalResponseChapter3 {
   year: number;
   schoolName: string;
   section: string | null | undefined;
-  teacherName?: string;
+  teacherName: string;
 
   // Week 10&11 Responses
   weekTenAndElevenQ1OptionOne: number | string;
