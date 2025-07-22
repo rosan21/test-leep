@@ -92,7 +92,7 @@ export interface IFinalResponseChapter2 {
   year: number;
   schoolName: string;
   section: string | null | undefined;
-  teacherName?: string;
+  teacherName: string;
 
   weekFiveQ1OptionOne: number | string;
   weekFiveQ1OptionTwo: number | string;
