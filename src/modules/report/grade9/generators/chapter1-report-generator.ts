@@ -115,5 +115,5 @@ export const chapterOneDocumentGenerator = ({
     recommendationFour,
   };
 
-  return getChapterOneHtmlTemplate(params, generateFooter);
+  return getChapterOneHtmlTemplate(params);
 };
