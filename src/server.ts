@@ -1,7 +1,7 @@
 import cluster from "cluster";
 
 // ==========================================
-// Application configuration imports
+// CONFIG IMPORTS
 // ===========================================
 import { appConfig } from "./config";
 import { createApp } from "./app";
