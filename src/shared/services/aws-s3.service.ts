@@ -7,6 +7,10 @@ import { awsConfig } from "../../config";
 // AWS S3 CLIENT IMPORTS
 // ============================================================================
 import { PutObjectCommand, PutObjectCommandOutput, S3Client } from "@aws-sdk/client-s3";
+
+// ============================================================================
+// LOGGER IMPORTS
+// ============================================================================
 import { logger } from "../../core/logger/logger.service";
 
 /**

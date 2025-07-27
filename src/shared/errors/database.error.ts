@@ -1,4 +1,11 @@
+// ==========================================
+// UTILS IMPORTS
+// ===========================================
 import { logger } from "../../core/logger/logger.service";
+
+// ==========================================
+// SERVICES IMPORTS
+// ===========================================
 import { CustomError } from "../services/error-handle.service";
 
 export interface DatabaseErrorContext {
