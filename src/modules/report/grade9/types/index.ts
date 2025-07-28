@@ -67,7 +67,23 @@ export {
 // ============================================================================
 // Chapter 5 Types export
 // ============================================================================
-export { IFinalResponseChapter5 } from "./chapter5.types";
+export {
+  IWeek18Q1Response,
+  IWeek18Q2Response,
+  IWeek18Q5Response,
+  IWeek18Q7Response,
+  IWeek19Q1Response,
+  IWeek19Q2Response,
+  IWeek19Q6Response,
+  IWeek20Q1Response,
+  IWeek20Q5Response,
+  IWeek21Q1Response,
+  IWeek21Q2Response,
+  IWeek21Q3Response,
+  IWeek21Q4Response,
+  IFinalResponseChapter5,
+  IConsolidatedAnalysisResultsChapter5,
+} from "./chapter5.types";
 
 // ============================================================================
 // Chapter 6 Types export

@@ -147,5 +147,5 @@ export const chapterThreeDocumentGenerator = ({
     recommendationThree,
   };
 
-  return getChapterThreeHtmlTemplate(params, generateFooter);
+  return getChapterThreeHtmlTemplate(params);
 };
