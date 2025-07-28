@@ -1,7 +1,7 @@
 import express, { Router } from "express";
 
 // ============================================================================
-// VALIDATION IMPORTS
+// UTILS IMPORTS
 // ============================================================================
 import { validateReportParams } from "./utils/validation.util";
 
