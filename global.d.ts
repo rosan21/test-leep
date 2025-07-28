@@ -4,8 +4,6 @@ declare global {
   namespace NodeJS {
     interface ProcessEnv {
       PORT?: string;
-      // JWT_SECRET: string;
-      // JWT_LIFETIME: string;
       DATABASE_HOST: string;
       DATABASE_PORT: string;
       DATABASE_USERNAME: string;
@@ -13,10 +11,14 @@ declare global {
       DATABASE_NAME: string;
     }
   }
-  namespace Express {
-    interface Request {
-      user: RequestUser;
-    }
+}
+
+// Extend Express Request interface
+declare module "express-serve-static-core" {
+  interface Request {
+    user?: RequestUser;
+    ip?: string;
+    pending?: boolean; // Indicates if the request is pending approval
   }
 }
 
