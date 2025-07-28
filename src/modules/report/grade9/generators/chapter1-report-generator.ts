@@ -8,11 +8,6 @@ import { IFinalResponseChapter1 } from "../types";
 // ============================================================================
 import { getChapterOneHtmlTemplate } from "../../../../assets/templates/report/grade9/chapter1/chapter1.template";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
-import { generateFooter } from "../utils/footer.utils";
-
 /**
  * Generates the HTML document for Chapter 1 of the report.
  * @param params Object containing all the necessary data for the report.
