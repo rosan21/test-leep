@@ -17,13 +17,9 @@ import { GRADE_9_CHAPTER_SEVEN_IMAGE_PATH } from "../../../../../modules/report/
  * Generates the HTML template for Chapter 7 of the report.
  *
  * @param {IFinalResponseChapter7} params - Object containing all the necessary data for the report.
- * @param {Function} generateFooter - Function to generate the footer HTML.
  * @returns {string} - HTML string representing the complete report.
  */
-export const getChapterSevenHtmlTemplate = (
-  params: IFinalResponseChapter7,
-  generateFooter: (schoolName?: string, teacherName?: string) => string,
-): string => {
+export const getChapterSevenHtmlTemplate = (params: IFinalResponseChapter7): string => {
   const {
     year,
     schoolName,
