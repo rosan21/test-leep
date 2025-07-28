@@ -16,11 +16,6 @@ interface ApprovalResult {
 interface RejectionResult {
   requestId: string;
   rejectedAt: string;
-  originalRequest: {
-    method: string;
-    path: string;
-    original_url: string;
-  };
 }
 
 interface PendingRequestsResult {
@@ -69,7 +64,7 @@ export class AdminService {
    */
   static async rejectRequest(requestId: string): Promise<RejectionResult> {
     // 1. Validate the pending request
-    const pendingRequest = await this.validatePendingRequest(requestId);
+    await this.validatePendingRequest(requestId);
 
     // 2. Reject the request
     const rejectedRequest = await PendingRequestService.rejectRequest(requestId);
@@ -77,11 +72,6 @@ export class AdminService {
     return {
       requestId: rejectedRequest.id ?? requestId,
       rejectedAt: new Date().toISOString(),
-      originalRequest: {
-        method: pendingRequest.method,
-        path: pendingRequest.path,
-        original_url: pendingRequest.original_url,
-      },
     };
   }
 
