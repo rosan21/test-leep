@@ -64,7 +64,7 @@ export const s3UploadV3 = async (
     const result = await s3Client.send(new PutObjectCommand(params));
 
     // Construct file URL
-    const fileUrl = `${awsConfig.s3.assetBaseUrl}/${KEY}`;
+    const fileUrl = `${awsConfig.s3.bucketBaseUrl}/${KEY}`;
 
     logger.info(`File uploaded successfully to S3: ${fileUrl}`);
 
