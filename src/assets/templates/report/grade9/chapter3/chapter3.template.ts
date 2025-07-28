@@ -140,7 +140,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
 
       <div class="logo_container">
         <img
-          src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+          src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
           alt="LEEP Logo"
           style="height: 40px; width: auto"
         />
@@ -216,7 +216,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
 
       <div class="logo_container">
         <img
-          src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+          src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
           alt="LEEP Logo"
           style="height: 40px; width: auto"
         />
@@ -288,7 +288,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -470,7 +470,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -542,7 +542,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -614,7 +614,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -770,7 +770,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -866,7 +866,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -967,7 +967,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -1066,7 +1066,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -1123,7 +1123,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         </div>
         <div class="eighth-page-powered-by">
           <img
-            src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
             alt="LEEP Logo"
           />
           <div class="eighth-page-powered-by-text">
@@ -1178,7 +1178,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
 
       <div class="logo_container">
         <img
-          src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+          src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
           alt="LEEP Logo"
           style="height: 40px; width: auto"
         />
@@ -1240,7 +1240,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           </div>
           <div class="ninth-page-powered-by">
             <img
-              src="${FOOTER_IMAGE_PATH}/footerImg.webp"
+              src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
               alt="LEEP Logo"
             />
             <div class="ninth-page-powered-by-text">

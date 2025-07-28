@@ -22,7 +22,6 @@ import renderSchoolInfo from "../../../../../shared/utils/render-school-info.uti
  * Generates the HTML template for Chapter 5 of the report.
  *
  * @param {IFinalResponseChapter5} params - Object containing all the necessary data for the report.
- * @param {Function} generateFooter - Function to generate the footer HTML.
  * @returns {string} - HTML string representing the complete report.
  */
 export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): string => {
@@ -137,7 +136,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
     </div>
 
     <div class="logo_container">
-      <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
+      <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
       <div class="powered_by">
         <div>POWERED BY</div>
         <div style="font-weight: bold">OPEN MY NETWORK</div>
@@ -210,7 +209,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
     </div>
 
     <div class="logo_container">
-      <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
+      <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
       <div class="powered_by">
         <div>POWERED BY</div>
         <div style="font-weight: bold">OPEN MY NETWORK</div>
@@ -295,7 +294,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
         ${renderSchoolInfo(schoolName, teacherName, section)} 
       </div>
       <div class="eighth-page-powered-by">
-        <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+        <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
         <div class="eighth-page-powered-by-text">
           <div class="eighth-page-main-text">POWERED BY</div>
           <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -407,7 +406,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="ninth-page-powered-by-text">
             <div class="ninth-page-main-text">POWERED BY</div>
             <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -462,7 +461,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
         ${renderSchoolInfo(schoolName, teacherName, section)}
       </div>
       <div class="eighth-page-powered-by">
-        <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+        <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
         <div class="eighth-page-powered-by-text">
           <div class="eighth-page-main-text">POWERED BY</div>
           <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -517,7 +516,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
         ${renderSchoolInfo(schoolName, teacherName, section)}
       </div>
       <div class="eighth-page-powered-by">
-        <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+        <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
         <div class="eighth-page-powered-by-text">
           <div class="eighth-page-main-text">POWERED BY</div>
           <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -588,7 +587,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="ninth-page-powered-by-text">
             <div class="ninth-page-main-text">POWERED BY</div>
             <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -608,7 +607,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
       <h2 class="c5-s10-right-subtitle">Plan & Journey</h2>
 
       <div class="c5-s10-logo-container">
-        <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" class="c5-s10-logo-placeholder" />
+        <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" class="c5-s10-logo-placeholder" />
         <div class="c5-s10-powered-text">
           <span>POWERED BY</span>
           <span>OPEN MY NETWORK</span>
@@ -643,7 +642,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
       </div>
 
       <div class="c5-s10-logo-container">
-        <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" class="c5-s10-logo-placeholder" />
+        <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" class="c5-s10-logo-placeholder" />
         <div class="c5-s10-powered-text">
           <span>POWERED BY</span>
           <span>OPEN MY NETWORK</span>
@@ -715,7 +714,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="ninth-page-powered-by-text">
             <div class="ninth-page-main-text">POWERED BY</div>
             <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -788,7 +787,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="ninth-page-powered-by-text">
             <div class="ninth-page-main-text">POWERED BY</div>
             <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -861,7 +860,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="ninth-page-powered-by-text">
             <div class="ninth-page-main-text">POWERED BY</div>
             <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -981,7 +980,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="ninth-page-powered-by-text">
             <div class="ninth-page-main-text">POWERED BY</div>
             <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -1053,7 +1052,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="ninth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="ninth-page-powered-by-text">
             <div class="ninth-page-main-text">POWERED BY</div>
             <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -1114,7 +1113,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
         ${renderSchoolInfo(schoolName, teacherName, section)}
       </div>
       <div class="eighth-page-powered-by">
-        <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+        <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
         <div class="eighth-page-powered-by-text">
           <div class="eighth-page-main-text">POWERED BY</div>
           <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -1178,7 +1177,7 @@ export const getChapterFiveHtmlTemplate = (params: IFinalResponseChapter5): stri
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img src="${FOOTER_IMAGE_PATH}/footerImg.webp" alt="LEEP Logo" />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
