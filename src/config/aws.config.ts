@@ -4,6 +4,7 @@ interface S3Config {
   accessKeyId: string;
   secretAccessKey: string;
   assetBaseUrl: string;
+  bucketBaseUrl: string;
 }
 
 interface CloudWatchConfig {
@@ -25,6 +26,7 @@ export const awsConfig: AwsS3Config = {
     region: process.env.AWS_BUCKET_REGION || "us-east-1",
     accessKeyId: process.env.AWS_BUCKET_ACCESS_ID || "",
     secretAccessKey: process.env.AWS_BUCKET_SECRET_ACCESS_KEY || "",
+    bucketBaseUrl: process.env.AWS_BUCKET_BASE_URL || "",
     assetBaseUrl: process.env.AWS_BUCKET_ASSET_BASE_URL || "",
   },
   cloudWatch: {
