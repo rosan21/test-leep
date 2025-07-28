@@ -1,0 +1,143 @@
+// ============================================================================
+// TYPE IMPORTS
+// ============================================================================
+import { IFinalResponseChapter5 } from "../types";
+
+// ============================================================================
+// TEMPLATE IMPORTS
+// ============================================================================
+import { getChapterFiveHtmlTemplate } from "../../../../assets/templates/report/grade9/chapter5/chapter5.template";
+
+// ============================================================================
+// UTILS IMPORTS
+// ============================================================================
+import { generateFooter } from "../utils/footer.utils";
+
+/**
+ * Generates the HTML document for Chapter 5 of the report.
+ * @param params Object containing all the necessary data for the report.
+ * @returns HTML string representing the complete report.
+ */
+export const chapterFiveDocumentGenerator = ({
+  year,
+  schoolName,
+  section,
+  teacherName,
+  weekEighteenQ1OptionOne,
+  weekEighteenQ1OptionTwo,
+  weekEighteenQ1OptionThree,
+  weekEighteenQ1OptionFour,
+  weekEighteenQ1OptionFive,
+  weekEighteenQ2OptionOne,
+  weekEighteenQ2OptionTwo,
+  weekEighteenQ2OptionThree,
+  weekEighteenQ2OptionFour,
+  weekEighteenQ2OptionFive,
+  weekEighteenQ7OptionOne,
+  weekEighteenQ7OptionTwo,
+  weekEighteenQ7OptionThree,
+  weekEighteenQ7OptionFour,
+  weekEighteenQ7OptionFive,
+  weekEighteenQ5OptionOne,
+  weekEighteenQ5OptionTwo,
+  weekEighteenQ5OptionThree,
+  weekEighteenQ5OptionFour,
+  weekEighteenQ5OptionFive,
+  weekNineteenQ1OptionOne,
+  weekNineteenQ1OptionTwo,
+  weekNineteenQ1OptionThree,
+  weekNineteenQ1OptionFour,
+  weekNineteenQ1OptionFive,
+  weekNineteenQ2OptionOne,
+  weekNineteenQ2OptionTwo,
+  weekNineteenQ2OptionThree,
+  weekNineteenQ2OptionFour,
+  weekNineteenQ2OptionFive,
+  weekNineteenQ6OptionOne,
+  weekNineteenQ6OptionTwo,
+  weekNineteenQ6OptionThree,
+  weekNineteenQ6OptionFour,
+  weekNineteenQ6OptionFive,
+  weekTwentyQ1OptionOne,
+  weekTwentyQ1OptionTwo,
+  weekTwentyQ1OptionThree,
+  weekTwentyQ1OptionFour,
+  weekTwentyQ1OptionFive,
+  weekTwentyQ5OptionOne,
+  weekTwentyQ5OptionTwo,
+  weekTwentyQ5OptionThree,
+  weekTwentyQ5OptionFour,
+  weekTwentyQ5OptionFive,
+  weekTwentyOneQ1OptionOne,
+  weekTwentyOneQ1OptionTwo,
+  weekTwentyOneQ1OptionThree,
+  weekTwentyOneQ1OptionFour,
+  weekTwentyOneQ1OptionFive,
+  recommendationOne,
+  recommendationTwo,
+  recommendationThree,
+  recommendationFour,
+}: IFinalResponseChapter5) => {
+  const params = {
+    year,
+    schoolName,
+    section,
+    teacherName,
+    weekEighteenQ1OptionOne,
+    weekEighteenQ1OptionTwo,
+    weekEighteenQ1OptionThree,
+    weekEighteenQ1OptionFour,
+    weekEighteenQ1OptionFive,
+    weekEighteenQ2OptionOne,
+    weekEighteenQ2OptionTwo,
+    weekEighteenQ2OptionThree,
+    weekEighteenQ2OptionFour,
+    weekEighteenQ2OptionFive,
+    weekEighteenQ5OptionOne,
+    weekEighteenQ5OptionTwo,
+    weekEighteenQ5OptionThree,
+    weekEighteenQ5OptionFour,
+    weekEighteenQ5OptionFive,
+    weekEighteenQ7OptionOne,
+    weekEighteenQ7OptionTwo,
+    weekEighteenQ7OptionThree,
+    weekEighteenQ7OptionFour,
+    weekEighteenQ7OptionFive,
+    weekNineteenQ1OptionOne,
+    weekNineteenQ1OptionTwo,
+    weekNineteenQ1OptionThree,
+    weekNineteenQ1OptionFour,
+    weekNineteenQ1OptionFive,
+    weekNineteenQ2OptionOne,
+    weekNineteenQ2OptionTwo,
+    weekNineteenQ2OptionThree,
+    weekNineteenQ2OptionFour,
+    weekNineteenQ2OptionFive,
+    weekNineteenQ6OptionOne,
+    weekNineteenQ6OptionTwo,
+    weekNineteenQ6OptionThree,
+    weekNineteenQ6OptionFour,
+    weekNineteenQ6OptionFive,
+    weekTwentyQ1OptionOne,
+    weekTwentyQ1OptionTwo,
+    weekTwentyQ1OptionThree,
+    weekTwentyQ1OptionFour,
+    weekTwentyQ1OptionFive,
+    weekTwentyQ5OptionOne,
+    weekTwentyQ5OptionTwo,
+    weekTwentyQ5OptionThree,
+    weekTwentyQ5OptionFour,
+    weekTwentyQ5OptionFive,
+    weekTwentyOneQ1OptionOne,
+    weekTwentyOneQ1OptionTwo,
+    weekTwentyOneQ1OptionThree,
+    weekTwentyOneQ1OptionFour,
+    weekTwentyOneQ1OptionFive,
+    recommendationOne,
+    recommendationTwo,
+    recommendationThree,
+    recommendationFour,
+  };
+
+  return getChapterFiveHtmlTemplate(params);
+};
