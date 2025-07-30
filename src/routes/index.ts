@@ -17,11 +17,16 @@ import adminRouter from "../modules/admin/routes";
 // MIDDLEWARE IMPORTS
 // ============================================================================
 import { pendingMiddleware } from "../core/middleware/pending.middleware";
+import { jwtAuthMiddleware } from "../core/middleware/jwt.middleware";
 
 // ============================================================================
 // ROUTER SETUP
 // ============================================================================
 const router = express.Router();
+
+// Apply JWT authentication middleware to all routes
+// This will ensure that all routes are protected unless specified otherwise
+router.use(jwtAuthMiddleware);
 
 // Basic routes
 router.get("/", homeController);
