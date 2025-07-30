@@ -1,7 +1,9 @@
 import os from "os";
 
 export const appConfig = {
+  // Environment settings
   node_env: process.env.NODE_ENV || "development",
+
   // Server settings
   server: {
     port: process.env.PORT || 8003,
@@ -14,6 +16,11 @@ export const appConfig = {
   // Cluster settings
   cluster: {
     enabled: process.env.NODE_ENV === "production",
-    workerCount: process.env.NODE__ENV === "production" ? os.cpus().length : 1,
+    workerCount: process.env.NODE_ENV === "production" ? os.cpus().length : 1,
+  },
+
+  // JWT settings
+  jwt: {
+    secret: process.env.JWT_SECRET || "super_secret",
   },
 };
