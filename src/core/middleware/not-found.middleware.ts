@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { StatusCodes } from "http-status-codes";
 
 // ============================================================================
 // UTILS IMPORTS
@@ -19,5 +20,5 @@ export const notFoundHandler = (req: Request, res: Response): void => {
     requestId: req.headers["x-request-id"] as string | undefined,
   });
 
-  res.status(404).json(errorResponse);
+  res.status(StatusCodes.NOT_FOUND).json(errorResponse);
 };
