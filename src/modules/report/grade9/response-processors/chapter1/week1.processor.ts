@@ -3,38 +3,57 @@
 // ============================================================================
 import { ISurveyResponse } from "../../../../../shared/types";
 
+// ============================================================================
+// UTILS IMPORTS
+// ============================================================================
+import { processSurveyQuestion } from "../../../utils/survey-question-processor.util";
+
+const SURVEY_QUESTIONS = {
+  question1: {
+    field: "Question 1 Response" as keyof ISurveyResponse,
+    options: [
+      "a) 0 - 2 Not feeling confident",
+      "b) 3 - 4 A little confident",
+      "c) 5 - 7 Average confident",
+      "d) 8 & 9 Very confident",
+      "e) 10  feeling really confident",
+    ],
+  },
+  question5: {
+    field: "Question 5 Response" as keyof ISurveyResponse,
+    options: [
+      "a) Not happy with it",
+      "b) Somewhat disappointed",
+      "c) Neutral/indifferent",
+      "d) The experience met my expectations",
+      "e) The experience exceeded my expectation",
+    ],
+  },
+};
 /**
  * Processes responses for Week 1, Question 1 of the survey.
- * This function counts the number of responses for each confidence level option
+ * This function counts the number of responses for each option
  * and returns an array of tuples containing the option and its corresponding count.
+ *
  * @param responses - Array of survey responses for Week 1
  * @returns Array of tuples where each tuple contains the option string and the count of responses
  */
 export const week1Question1Responses = (responses: ISurveyResponse[]): [string, number][] => {
-  const options = [
-    "a) 0 - 2 Not feeling confident",
-    "b) 3 - 4 A little confident",
-    "c) 5 - 7 Average confident",
-    "d) 8 & 9 Very confident",
-    "e) 10  feeling really confident",
-  ];
+  const config = SURVEY_QUESTIONS.question1;
+  return processSurveyQuestion(responses, config.field, config.options, "counts");
+};
 
-  const counts: { [key: string]: number } = {};
-
-  // Initialize counts to zero
-  options.forEach((option) => {
-    counts[option] = 0;
-  });
-
-  // Count the responses
-  responses.forEach((response) => {
-    const answer = response["Question 1 Response"];
-    if (counts[answer] !== undefined) {
-      counts[answer]++;
-    }
-  });
-
-  return Object.entries(counts) as [string, number][];
+/**
+ * Processes responses for Week 1, Question 5 of the survey.
+ * This function counts the number of responses for each option
+ * and returns an array of tuples containing the option and its corresponding percentage.
+ *
+ * @param responses - Array of survey responses for Week 1
+ * @returns Array of tuples where each tuple contains the option string and its percentage of total responses
+ */
+export const week1Question5Responses = (responses: ISurveyResponse[]): [string, number][] => {
+  const config = SURVEY_QUESTIONS.question5;
+  return processSurveyQuestion(responses, config.field, config.options);
 };
 
 /**
@@ -63,46 +82,6 @@ export const calculateAverageConfidence = (optionsAndCounts: [string, number][])
 
   // Return the average confidence value
   return roundedValue;
-};
-
-/**
- * Processes responses for Week 1, Question 5 of the survey.
- * This function counts the number of responses for each satisfaction level option
- * and returns an array of tuples containing the option and its corresponding percentage.
- * @param responses - Array of survey responses for Week 1
- * @returns Array of tuples where each tuple contains the option string and its percentage of total responses
- */
-export const week1Question5Responses = (responses: ISurveyResponse[]): [string, number][] => {
-  const options = [
-    "a) Not happy with it",
-    "b) Somewhat disappointed",
-    "c) Neutral/indifferent",
-    "d) The experience met my expectations",
-    "e) The experience exceeded my expectation",
-  ];
-
-  const counts: { [key: string]: number } = {};
-
-  // Initialize counts to zero for each option
-  options.forEach((option) => (counts[option] = 0));
-
-  // Count the responses for Question 5
-  responses.forEach((response) => {
-    const answer = response["Question 5 Response"];
-    if (answer && counts.hasOwnProperty(answer)) {
-      counts[answer]++;
-    }
-  });
-
-  // Total number of responses
-  const totalResponses = Object.values(counts).reduce((sum, count) => sum + count, 0);
-
-  // Convert counts to an array of key-value pairs with percentages
-  return options.map((option) => {
-    const count = counts[option];
-    const percentage = totalResponses > 0 ? (count / totalResponses) * 100 : 0;
-    return [option, Math.round(percentage * 100) / 100]; // Rounds to 2 decimal places
-  });
 };
 
 /**
