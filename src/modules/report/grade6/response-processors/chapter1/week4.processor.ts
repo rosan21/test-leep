@@ -6,7 +6,7 @@ import { ISurveyResponse } from "../../../../../shared/types";
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { processSurveyQuestion } from "../../utils/survey-question-processor.util";
+import { processSurveyQuestion } from "../../../utils/survey-question-processor.util";
 
 // ============================================================================
 // CONFIGURATION
