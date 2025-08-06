@@ -17,26 +17,25 @@ import adminRouter from "../modules/admin/routes";
 // MIDDLEWARE IMPORTS
 // ============================================================================
 import { pendingMiddleware } from "../core/middleware/pending.middleware";
-import { jwtAuthMiddleware } from "../core/middleware/jwt.middleware";
+import { authAndRequireAdmin, authAndRequireTeacher } from "../core/middleware/jwt.middleware";
+import { rateLimiter } from "../core/middleware";
 
 // ============================================================================
 // ROUTER SETUP
 // ============================================================================
 const router = express.Router();
 
-// Apply JWT authentication middleware to all routes
-// This will ensure that all routes are protected unless specified otherwise
-router.use(jwtAuthMiddleware);
+// Public routes (no authentication required)
+router.get("/", rateLimiter, homeController);
+router.get("/health", rateLimiter, healthController);
 
-// Basic routes
-router.get("/", homeController);
-router.get("/health", healthController);
+// Admin and teacher routes
+router.use("/report", authAndRequireTeacher, pendingMiddleware, reportRouter);
+router.use("/accumulate", authAndRequireTeacher, accumulateRouter);
+router.use("/nine-box", authAndRequireTeacher, nineBoxRouter);
 
-// Registering sub-routers
-router.use("/report", pendingMiddleware, reportRouter);
-router.use("/accumulate", accumulateRouter);
-router.use("/nine-box", nineBoxRouter);
-router.use("/admin", adminRouter);
+// Admin-only routes
+router.use("/admin", authAndRequireAdmin, adminRouter);
 
 // ============================================================================
 // EXPORTS
