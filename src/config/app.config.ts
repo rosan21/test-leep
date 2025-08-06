@@ -1,4 +1,22 @@
 import os from "os";
+import fs from "fs";
+import path from "path";
+import jwt from "jsonwebtoken";
+
+/**
+ * Loads the public key for JWT verification from a specified path.
+ * @returns The public key used for JWT verification
+ */
+const loadPublicKey = (): string => {
+  try {
+    const keyPath = path.resolve(process.cwd(), "src/config/keys/public.key");
+    return fs.readFileSync(keyPath, "utf8");
+  } catch (error) {
+    throw new Error(
+      `JWT public key file could not be loaded. Check JWT_PUBLIC_KEY_PATH environment variable.`,
+    );
+  }
+};
 
 export const appConfig = {
   // Environment settings
@@ -21,6 +39,8 @@ export const appConfig = {
 
   // JWT settings
   jwt: {
-    secret: process.env.JWT_SECRET || "super_secret",
+    publicKey: loadPublicKey(),
+    algorithm: process.env.JWT_ALGORITHM || "RS256",
+    allowedAlgorithms: [process.env.JWT_ALGORITHM || "RS256"] as jwt.Algorithm[],
   },
 };
