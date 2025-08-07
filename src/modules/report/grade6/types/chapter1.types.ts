@@ -151,6 +151,7 @@ export interface IFinalResponseChapter1 {
   weekTwoQ1OptionTwo: number | string;
   weekTwoQ1OptionThree: number | string;
   weekTwoQ1OptionFour: number | string;
+  weekTwoQ1OptionFive: number | string;
 
   // Week 2 Question 3 responses
   weekTwoQ3OptionOne: number | string;

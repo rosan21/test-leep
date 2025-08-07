@@ -431,6 +431,7 @@ export const buildFinalResponseObject = (
     weekTwoQ1OptionTwo: analysisResults.week2.weekTwoQ1OptionTwo,
     weekTwoQ1OptionThree: analysisResults.week2.weekTwoQ1OptionThree,
     weekTwoQ1OptionFour: analysisResults.week2.weekTwoQ1OptionFour,
+    weekTwoQ1OptionFive: analysisResults.week2.weekTwoQ1OptionFive,
 
     // Week 2 Question 3 responses
     weekTwoQ3OptionOne: analysisResults.week2.weekTwoQ3OptionOne,
