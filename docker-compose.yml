@@ -12,3 +12,5 @@ services:
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
     env_file:
       - .env
+    volumes:
+      - ./src/config/keys:/app/src/config/keys:ro
