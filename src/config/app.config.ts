@@ -13,7 +13,7 @@ const loadPublicKey = (): string => {
     return fs.readFileSync(keyPath, "utf8");
   } catch (error) {
     throw new Error(
-      `JWT public key file could not be loaded. Check JWT_PUBLIC_KEY_PATH environment variable.`,
+      `Failed to load public key for JWT verification: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
 };

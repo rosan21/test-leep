@@ -1,45 +1,58 @@
 # =====================
 # Build Stage
 # =====================
-ARG NODE_VERSION=18
+ARG NODE_VERSION=20
 FROM node:${NODE_VERSION}-alpine AS builder
 
 WORKDIR /app
 
 # Install build dependencies
-RUN apk add --no-cache chromium build-base python3
+RUN apk add --no-cache build-base python3
 
-# Copy only what's needed to install and build
+# Copy package files for dependency installation
 COPY package*.json tsconfig.json ./
-RUN npm ci
 
-# Copy the rest of the code and build
+# Install ALL dependencies (including devDependencies for build)
+RUN npm ci --include=dev
+
+# Copy source code and build
 COPY . .
 RUN npm run build
 
 # =====================
-# Production Stage
+# Production Stage - Clean Install
 # =====================
 FROM node:${NODE_VERSION}-alpine AS production
 
-# Only copy the built app and required files
+# Install runtime dependencies
+RUN apk add --no-cache chromium && \
+    rm -rf /var/cache/apk/*
+
 WORKDIR /app
 
-# Install Chromium for Puppeteer
-RUN apk add --no-cache chromium
+# Create non-root user
+RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001
 
+# Copy built application and package files
+COPY --from=builder --chown=nodejs:nodejs /app/dist ./dist
+COPY --from=builder --chown=nodejs:nodejs /app/package*.json ./
+
+# Fresh install of ONLY production dependencies
+RUN npm ci --omit=dev --ignore-scripts && \
+    npm cache clean --force && \
+    rm -rf ~/.npm
+
+# Set environment variables
 ENV NODE_ENV=production
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
-# Copy only the required output and minimal package.json
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/package*.json ./
+# Switch to non-root user
+USER nodejs
 
-# Install only production dependencies
-RUN npm ci --only=production
+EXPOSE 3000
 
-# Use non-root user
-USER node
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD node -e "require('http').get('http://localhost:3000/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })" || exit 1
 
-EXPOSE 9001
 CMD ["node", "dist/server.js"]
