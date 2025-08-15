@@ -16,6 +16,7 @@ import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util"
 // SWAGGER IMPORTS
 // ===========================================
 import { Swagger } from "../../../core/swagger/decorators";
+import { SwaggerHelpers } from "../../../core/swagger/helpers";
 
 /**
  * Controller for managing admin operations.
@@ -24,6 +25,11 @@ import { Swagger } from "../../../core/swagger/decorators";
 export class AdminController {
   /**
    * Approve a pending request and execute it
+   *
+   * @param req - Express request object
+   * @param res - Express response object
+   * @param next - Express next function for error handling
+   * @returns Standardized JSON response with the result of the approval or error details
    */
   @Swagger({
     path: "/api/admin/approve/:requestId",
@@ -31,6 +37,11 @@ export class AdminController {
     summary: "Approve a pending request",
     description: "Approves a pending request and processes it.",
     tags: ["Admin"],
+    parameters: [
+      SwaggerHelpers.pathParam("requestId", "string", "ID of the request to approve", {
+        example: "12345",
+      }),
+    ],
   })
   static async approveRequest(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -64,6 +75,11 @@ export class AdminController {
 
   /**
    * Reject a pending request
+   *
+   * @param req - Express request object
+   * @param res - Express response object
+   * @param next - Express next function for error handling
+   * @returns Standardized JSON response with the result of the rejection or error details
    */
   @Swagger({
     path: "/api/admin/reject/:requestId",
@@ -71,6 +87,11 @@ export class AdminController {
     summary: "Reject a pending request",
     description: "Rejects a pending request.",
     tags: ["Admin"],
+    parameters: [
+      SwaggerHelpers.pathParam("requestId", "string", "ID of the request to reject", {
+        example: "12345",
+      }),
+    ],
   })
   static async rejectRequest(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -101,6 +122,11 @@ export class AdminController {
 
   /**
    * List all pending requests
+   *
+   * @param req - Express request object
+   * @param res - Express response object
+   * @param next - Express next function for error handling
+   * @returns Standardized JSON response with the list of pending requests or error details
    */
   @Swagger({
     path: "/api/admin/pending-requests",
@@ -108,6 +134,11 @@ export class AdminController {
     summary: "List all pending requests",
     description: "Retrieves all pending requests with pagination support.",
     tags: ["Admin"],
+    parameters: [
+      SwaggerHelpers.queryParam("page", "integer", false, "Page number for pagination"),
+      SwaggerHelpers.queryParam("limit", "integer", false, "Number of items per page"),
+      SwaggerHelpers.queryParam("status", "string", false, "Status of the requests to filter"),
+    ],
   })
   static async listPendingRequests(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
