@@ -49,6 +49,7 @@ export class PostStatsController {
     description:
       "Returns post statistics grouped by month and user type for a given school and date range.",
     tags: ["Accumulate"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.queryParam("school_id", "string", true, "ID of the school to filter stats", {
         example: "9",

@@ -58,6 +58,7 @@ export class Chapter5ReportController {
     summary: "Generate Grade 9 Chapter 5 Report",
     description: "Generates a comprehensive report for Grade 9 Chapter 5 survey data",
     tags: ["Grade 9"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.queryParam("school_id", "number", true, "ID of the school to filter data", {
         example: 1,

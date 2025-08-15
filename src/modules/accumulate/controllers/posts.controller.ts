@@ -47,6 +47,7 @@ export class PostController {
     summary: "Get accumulated posts data",
     description: "Retrieves posts data for a given school and date range.",
     tags: ["Accumulate"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.queryParam("school_id", "string", true, "ID of the school to filter data", {
         example: "9",

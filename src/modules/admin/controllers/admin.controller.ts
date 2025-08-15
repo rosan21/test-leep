@@ -37,6 +37,7 @@ export class AdminController {
     summary: "Approve a pending request",
     description: "Approves a pending request and processes it.",
     tags: ["Admin"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.pathParam("requestId", "string", "ID of the request to approve", {
         example: "94428682-fe25-44d3-a500-cacc82903004",
@@ -87,6 +88,7 @@ export class AdminController {
     summary: "Reject a pending request",
     description: "Rejects a pending request.",
     tags: ["Admin"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.pathParam("requestId", "string", "ID of the request to reject", {
         example: "94428682-fe25-44d3-a500-cacc82903004",
@@ -134,6 +136,7 @@ export class AdminController {
     summary: "List all pending requests",
     description: "Retrieves all pending requests with pagination support.",
     tags: ["Admin"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.queryParam("page", "integer", false, "Page number for pagination", {
         example: "1",

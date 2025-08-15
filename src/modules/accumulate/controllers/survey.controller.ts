@@ -48,6 +48,7 @@ export class SurveyController {
     summary: "Get accumulated survey data",
     description: "Retrieves survey data based on school ID, grade, and form ID.",
     tags: ["Accumulate"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.queryParam("school_id", "string", true, "ID of the school to filter data", {
         example: "1",

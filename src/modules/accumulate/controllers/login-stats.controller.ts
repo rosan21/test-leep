@@ -48,6 +48,7 @@ export class LoginStatsController {
     description:
       "Returns login statistics grouped by month and user type for a given school and date range.",
     tags: ["Accumulate"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.queryParam("startDate", "string", false, "Start date in YYYY-MM-DD format", {
         example: "2024-09-01",

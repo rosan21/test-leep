@@ -29,6 +29,7 @@ class HandlerController {
     summary: "Home Endpoint",
     description: "Returns a welcome message and API version",
     tags: ["Home"],
+    requiresAuth: false,
     responses: [
       SwaggerHelpers.response(200, "Success", {
         schema: SwaggerHelpers.objectSchema({
@@ -76,6 +77,7 @@ class HandlerController {
     summary: "Health Check Endpoint",
     description: "Returns the health status of the API",
     tags: ["Health"],
+    requiresAuth: false,
     responses: [
       SwaggerHelpers.response(200, "API is healthy", {
         schema: SwaggerHelpers.objectSchema({

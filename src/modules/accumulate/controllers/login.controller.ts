@@ -48,6 +48,7 @@ export class LoginController {
     description:
       "Retrieves login records based on optional filters such as school_id, grade, and section.",
     tags: ["Accumulate"],
+    requiresAuth: true,
     parameters: [
       SwaggerHelpers.queryParam("school_id", "string", false, "ID of the school to filter logins", {
         example: "1",
