@@ -9,9 +9,9 @@ import { appConfig } from "../../config";
 import { SwaggerGenerator } from "./generator";
 
 /**
- * Enhanced swagger options with auto-generated documentation
+ * Enhanced swagger options with auto-generated documentation and Bearer token authentication
  * This configuration includes the OpenAPI version, API title, version, description,
- * and server URL. It also merges auto-generated documentation from SwaggerGenerator.
+ * server URL, and security schemes for Bearer token authentication.
  */
 export const swaggerOptions = {
   definition: {
@@ -24,6 +24,23 @@ export const swaggerOptions = {
     servers: [
       {
         url: `http://localhost:${appConfig.server.port}`,
+      },
+    ],
+    // Security schemes definition
+    components: {
+      securitySchemes: {
+        BearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+          description: "Enter your bearer token in the format: Bearer <token>",
+        },
+      },
+    },
+    // Global security requirement (applies to all endpoints by default)
+    security: [
+      {
+        BearerAuth: [],
       },
     ],
     // Merge auto-generated docs

@@ -24,6 +24,13 @@ export interface ISwaggerResponse {
   example?: any;
 }
 
+/**
+ * Security requirement object
+ */
+export interface ISwaggerSecurity {
+  [securitySchemeName: string]: string[];
+}
+
 export interface ISwaggerEndpointConfig {
   path: string;
   method: "get" | "post" | "put" | "delete" | "patch";
@@ -33,6 +40,8 @@ export interface ISwaggerEndpointConfig {
   parameters?: ISwaggerParameter[];
   responses?: ISwaggerResponse[];
   operationId?: string;
+  security?: ISwaggerSecurity[]; // Security requirements for this endpoint
+  requiresAuth?: boolean; // Simple flag to indicate if authentication is required
 }
 
 export interface ISwaggerDecoratorConfig {
@@ -44,4 +53,6 @@ export interface ISwaggerDecoratorConfig {
   parameters?: ISwaggerParameter[];
   responses?: ISwaggerResponse[];
   operationId?: string;
+  security?: ISwaggerSecurity[]; // Security requirements for this endpoint
+  requiresAuth?: boolean; // Simple flag to indicate if authentication is required
 }

@@ -50,6 +50,18 @@ export class SwaggerGenerator {
       operationId: config.operationId,
     };
 
+    // Add security requirements
+    if (config.security) {
+      doc.security = config.security;
+    } else if (config.requiresAuth === true) {
+      // Use default BearerAuth if requiresAuth is true but no specific security is defined
+      doc.security = [{ BearerAuth: [] }];
+    } else if (config.requiresAuth === false) {
+      // Override global security with empty array for public endpoints
+      doc.security = [];
+    }
+    // If neither is specified, inherit from global security
+
     // Add parameters
     if (config.parameters && config.parameters.length > 0) {
       doc.parameters = config.parameters.map((param) => this.generateParameterDoc(param));
@@ -62,10 +74,12 @@ export class SwaggerGenerator {
         doc.responses[response.statusCode] = this.generateResponseDoc(response);
       });
     } else {
-      // Minimal default responses
+      // Enhanced default responses including auth-related responses
       doc.responses = {
         200: { description: "Success" },
         400: { description: "Bad Request" },
+        401: { description: "Unauthorized - Invalid or missing authentication token" },
+        403: { description: "Forbidden - Valid token but insufficient permissions" },
         500: { description: "Internal Server Error" },
       };
     }

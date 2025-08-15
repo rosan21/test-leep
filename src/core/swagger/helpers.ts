@@ -1,11 +1,11 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { ISwaggerParameter, ISwaggerResponse } from "./types";
+import { ISwaggerParameter, ISwaggerResponse, ISwaggerSecurity } from "./types";
 
 /**
  * SwaggerHelpers class for creating common Swagger definitions
- * such as query parameters, path parameters, responses, and schemas.
+ * such as query parameters, path parameters, responses, schemas, and security configurations.
  */
 export class SwaggerHelpers {
   /**
@@ -89,6 +89,41 @@ export class SwaggerHelpers {
   }
 
   /**
+   * Create standard authentication responses
+   * @returns Array of common authentication-related responses
+   */
+  static authResponses(): ISwaggerResponse[] {
+    return [
+      this.response(401, "Unauthorized - Invalid or missing authentication token"),
+      this.response(403, "Forbidden - Valid token but insufficient permissions"),
+    ];
+  }
+
+  /**
+   * Create a Bearer token security requirement
+   * @returns Security object for Bearer token authentication
+   */
+  static bearerAuth(): ISwaggerSecurity {
+    return { BearerAuth: [] };
+  }
+
+  /**
+   * Create security array with Bearer token requirement
+   * @returns Array containing Bearer token security requirement
+   */
+  static requiresBearerAuth(): ISwaggerSecurity[] {
+    return [this.bearerAuth()];
+  }
+
+  /**
+   * Create empty security array for public endpoints
+   * @returns Empty security array to override global authentication
+   */
+  static publicEndpoint(): ISwaggerSecurity[] {
+    return [];
+  }
+
+  /**
    * Create an array schema
    * @param itemSchema - Schema for the items in the array
    * @return Array schema definition
@@ -112,5 +147,48 @@ export class SwaggerHelpers {
       properties,
       ...(required && { required }),
     };
+  }
+
+  /**
+   * Create common error response schema
+   * @return Error response schema
+   */
+  static errorSchema() {
+    return this.objectSchema(
+      {
+        error: {
+          type: "string",
+          description: "Error message",
+        },
+        message: {
+          type: "string",
+          description: "Detailed error description",
+        },
+        statusCode: {
+          type: "integer",
+          description: "HTTP status code",
+        },
+      },
+      ["error", "statusCode"],
+    );
+  }
+
+  /**
+   * Create success response with data
+   * @param dataSchema - Schema for the data property
+   * @return Success response schema
+   */
+  static successWithDataSchema(dataSchema: any) {
+    return this.objectSchema({
+      success: {
+        type: "boolean",
+        description: "Indicates if the request was successful",
+      },
+      data: dataSchema,
+      message: {
+        type: "string",
+        description: "Success message",
+      },
+    });
   }
 }
