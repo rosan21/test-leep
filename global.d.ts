@@ -3,12 +3,37 @@ import { RequestUser } from "./src/shared/types";
 declare global {
   namespace NodeJS {
     interface ProcessEnv {
-      PORT?: string;
+      // Application Configuration
+      PORT: number;
+      NODE_ENV: "development" | "production" | "test";
+      // Mail Server Configuration
+      MAIL_SERVER_URL: string;
+      // JWT Configuration
+      JWT_ALGORITHM: string;
+      // Database Configuration
       DATABASE_HOST: string;
-      DATABASE_PORT: string;
       DATABASE_USERNAME: string;
       DATABASE_PASSWORD: string;
       DATABASE_NAME: string;
+      // AWS S3 Configuration
+      AWS_BUCKET_NAME: string;
+      AWS_BUCKET_REGION: string;
+      AWS_BUCKET_ACCESS_ID: string;
+      AWS_BUCKET_SECRET_ACCESS_KEY: string;
+      AWS_BUCKET_BASE_URL: string;
+      AWS_BUCKET_ASSET_BASE_URL: string;
+      // AWS CloudWatch Configuration
+      AWS_CLOUD_LOG_ACCESS_KEY: string;
+      AWS_CLOUD_LOG_SECRET_KEY: string;
+      AWS_CLOUD_LOG_GROUP_NAME: string;
+      AWS_CLOUD_LOG_STREAM_NAME: string;
+      // Local Logging Configuration
+      LOG_CONSOLE_ENABLED: "true" | "false";
+      LOG_CONSOLE_LEVEL: "debug" | "info" | "warn" | "error";
+      LOG_CONSOLE_FORMAT: "json" | "simple";
+      LOG_FILE_LEVEL: "debug" | "info" | "warn" | "error";
+      LOG_FILE_NAME: string;
+      LOG_DEFAULT_LEVEL: "info" | "debug" | "warn" | "error";
     }
   }
 }
