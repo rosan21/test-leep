@@ -30,7 +30,7 @@ export class AdminController {
     method: "post",
     summary: "Approve a pending request",
     description: "Approves a pending request and processes it.",
-    tags: ["Admin", "Pending Requests"],
+    tags: ["Admin"],
   })
   static async approveRequest(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -70,7 +70,7 @@ export class AdminController {
     method: "post",
     summary: "Reject a pending request",
     description: "Rejects a pending request.",
-    tags: ["Admin", "Pending Requests"],
+    tags: ["Admin"],
   })
   static async rejectRequest(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -107,7 +107,7 @@ export class AdminController {
     method: "get",
     summary: "List all pending requests",
     description: "Retrieves all pending requests with pagination support.",
-    tags: ["Admin", "Pending Requests"],
+    tags: ["Admin"],
   })
   static async listPendingRequests(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
