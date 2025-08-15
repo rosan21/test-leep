@@ -39,7 +39,7 @@ export class AdminController {
     tags: ["Admin"],
     parameters: [
       SwaggerHelpers.pathParam("requestId", "string", "ID of the request to approve", {
-        example: "12345",
+        example: "94428682-fe25-44d3-a500-cacc82903004",
       }),
     ],
   })
@@ -89,7 +89,7 @@ export class AdminController {
     tags: ["Admin"],
     parameters: [
       SwaggerHelpers.pathParam("requestId", "string", "ID of the request to reject", {
-        example: "12345",
+        example: "94428682-fe25-44d3-a500-cacc82903004",
       }),
     ],
   })
@@ -135,9 +135,16 @@ export class AdminController {
     description: "Retrieves all pending requests with pagination support.",
     tags: ["Admin"],
     parameters: [
-      SwaggerHelpers.queryParam("page", "integer", false, "Page number for pagination"),
-      SwaggerHelpers.queryParam("limit", "integer", false, "Number of items per page"),
-      SwaggerHelpers.queryParam("status", "string", false, "Status of the requests to filter"),
+      SwaggerHelpers.queryParam("page", "integer", false, "Page number for pagination", {
+        example: "1",
+      }),
+      SwaggerHelpers.queryParam("limit", "integer", false, "Number of items per page", {
+        example: "10",
+      }),
+      SwaggerHelpers.queryParam("status", "string", false, "Status of the requests to filter", {
+        example: "PENDING",
+        enum: ["PENDING", "APPROVED", "REJECTED"],
+      }),
     ],
   })
   static async listPendingRequests(req: Request, res: Response, next: NextFunction): Promise<void> {
