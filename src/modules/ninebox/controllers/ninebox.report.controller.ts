@@ -55,7 +55,7 @@ export class NineBoxReportController {
     method: "get",
     summary: "Generate Chapter 1 Nine-Box Report",
     description: "Generates a nine-box report for Chapter 1 based on school data.",
-    tags: ["NineBox", "Report"],
+    tags: ["NineBox"],
   })
   static async createNineBoxReport(req: Request, res: Response, next: NextFunction): Promise<void> {
     const startTime = Date.now();

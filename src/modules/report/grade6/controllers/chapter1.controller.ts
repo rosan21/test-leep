@@ -95,7 +95,7 @@ export class Chapter1ReportController {
     method: "get",
     summary: "Generate Grade 6 Chapter 1 Report",
     description: "Generates a comprehensive report for Grade 6 Chapter 1 survey data",
-    tags: ["Report", "Grade 6", "Chapter 1"],
+    tags: ["Grade 6"],
     parameters: [
       SwaggerHelpers.queryParam("school_id", "number", true, "ID of the school to filter data", {
         example: 1,
