@@ -48,32 +48,6 @@ export class PendingRequestService {
   }
 
   /**
-   * Notify admin about new pending request
-   */
-  static async notifyAdmin(requestId: string): Promise<void> {
-    try {
-      logger.info(`📋 ADMIN NOTIFICATION: New pending request ${requestId} requires approval`);
-
-      // TODO: Implement actual notification logic here
-      // - Send email to admin
-      // - Send Slack notification
-      // - Push notification to admin dashboard
-      // - SMS notification for urgent requests
-
-      // For now, just log it prominently
-      logger.info(`
-      🚨 NEW PENDING REQUEST ALERT 🚨
-      Request ID: ${requestId}
-      Time: ${new Date().toISOString()}
-      Action Required: Admin approval needed
-      Dashboard: /api/admin/pending-requests
-      `);
-    } catch (error) {
-      logger.error(`Failed to notify admin about request ${requestId}:`, error);
-    }
-  }
-
-  /**
    * Approve a pending request and execute it
    * This method updates the request status to 'APPROVED' and returns the updated request data.
    *
@@ -93,7 +67,7 @@ export class PendingRequestService {
       throw new Error("Request not found or already processed");
     }
 
-    logger.info(`✅ Request ${requestId} approved successfully`);
+    // logger.info(`Request ${requestId} approved successfully`);
     return this.getPendingRequestById(requestId);
   }
 
@@ -117,7 +91,7 @@ export class PendingRequestService {
       throw new Error("Request not found or already processed");
     }
 
-    logger.info(`❌ Request ${requestId} rejected`);
+    // logger.info(`Request ${requestId} rejected`);
     return this.getPendingRequestById(requestId);
   }
 
