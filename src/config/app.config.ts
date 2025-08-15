@@ -43,4 +43,9 @@ export const appConfig = {
     algorithm: process.env.JWT_ALGORITHM || "RS256",
     allowedAlgorithms: [process.env.JWT_ALGORITHM || "RS256"] as jwt.Algorithm[],
   },
+
+  // Mail server settings
+  mail_server: {
+    url: process.env.MAIL_SERVER_URL || "http://localhost:8005",
+  },
 };

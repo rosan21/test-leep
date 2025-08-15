@@ -95,7 +95,24 @@ export class Chapter1ReportController {
     method: "get",
     summary: "Generate Grade 6 Chapter 1 Report",
     description: "Generates a comprehensive report for Grade 6 Chapter 1 survey data",
-    tags: ["Report", "Grade 6", "Chapter 1"],
+    tags: ["Grade 6"],
+    parameters: [
+      SwaggerHelpers.queryParam("school_id", "number", true, "ID of the school to filter data", {
+        example: 1,
+      }),
+      SwaggerHelpers.queryParam("section", "string", false, "Section to filter data", {
+        example: "A",
+      }),
+      SwaggerHelpers.queryParam(
+        "teacher_name",
+        "string",
+        false,
+        "Name of the teacher to filter data",
+        {
+          example: "John Doe",
+        },
+      ),
+    ],
   })
   static async generateChapter1ReportController(
     req: Request,

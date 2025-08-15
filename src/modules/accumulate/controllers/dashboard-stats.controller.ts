@@ -46,7 +46,7 @@ export class DashboardController {
     method: "get",
     summary: "Get dashboard statistics",
     description: "Returns overall stats or stats for a specific school if school_id is provided.",
-    tags: ["Dashboard", "Statistics", "Accumulate"],
+    tags: ["Accumulate"],
     parameters: [
       SwaggerHelpers.queryParam("school_id", "string", false, "ID of the school to filter stats", {
         example: "1",

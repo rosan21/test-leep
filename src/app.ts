@@ -50,7 +50,7 @@ export const createApp = (): Application => {
   // Swagger documentation
   if (appConfig.node_env != "production") {
     const specs = swaggerJsdoc(swaggerOptions);
-    app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
+    app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(specs));
   }
 
   // API routes

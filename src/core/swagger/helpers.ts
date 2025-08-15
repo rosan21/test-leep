@@ -53,6 +53,7 @@ export class SwaggerHelpers {
     options?: {
       format?: ISwaggerParameter["format"];
       example?: any;
+      enum?: string[];
     },
   ): ISwaggerParameter {
     return {
