@@ -3,12 +3,11 @@ export const dashboardStats = {
     return `
         SELECT 
           COUNT(wl.id) AS total_logins
-        FROM wp_wflogins wl
+        FROM wp_user_logins wl
         LEFT JOIN wp_usermeta sm 
-          ON wl.userID = sm.user_id 
+          ON wl.user_id = sm.user_id 
           AND sm.meta_key = 'school_id'
-        WHERE wl.action = 'loginOK'
-          AND (? IS NULL OR sm.meta_value = ?)
+        WHERE (? IS NULL OR sm.meta_value = ?)
       `;
   },
   totalPosts: () => {
