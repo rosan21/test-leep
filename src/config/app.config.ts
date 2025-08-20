@@ -1,22 +1,5 @@
 import os from "os";
-import fs from "fs";
-import path from "path";
 import jwt from "jsonwebtoken";
-
-/**
- * Loads the public key for JWT verification from a specified path.
- * @returns The public key used for JWT verification
- */
-const loadPublicKey = (): string => {
-  try {
-    const keyPath = path.resolve(process.cwd(), "src/config/keys/public.key");
-    return fs.readFileSync(keyPath, "utf8");
-  } catch (error) {
-    throw new Error(
-      `Failed to load public key for JWT verification: ${error instanceof Error ? error.message : String(error)}`,
-    );
-  }
-};
 
 export const appConfig = {
   // Environment settings
@@ -39,9 +22,10 @@ export const appConfig = {
 
   // JWT settings
   jwt: {
-    publicKey: loadPublicKey(),
     algorithm: process.env.JWT_ALGORITHM || "RS256",
     allowedAlgorithms: [process.env.JWT_ALGORITHM || "RS256"] as jwt.Algorithm[],
+    private_key: process.env.JWT_PRIVATE_KEY || "",
+    public_key: process.env.JWT_PUBLIC_KEY || "",
   },
 
   // Mail server settings

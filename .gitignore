@@ -132,7 +132,7 @@ src/lib/resources/chapter3/images/
 src/lib/resources/chapter4/images/
 src/lib/resources/chapter1/__MACOSXt/
 
-src/config/keys/
+# Key files
 *.key
 *.pem
 *.crt
