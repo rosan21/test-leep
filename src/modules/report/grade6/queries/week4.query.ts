@@ -20,7 +20,7 @@ const week4Config = {
     grades: "grades",
     schoolName: "school_name",
   },
-  gradeValue: '"grade-9"',
+  gradeValue: "grade-6",
 };
 
 export const week4 = `
@@ -45,9 +45,9 @@ export const week4 = `
         MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question2} THEN fm.meta_value END) AS "Question 2 Response",
         MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question3} THEN fm.meta_value END) AS "Question 3 Response",
         MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question4} THEN fm.meta_value END) AS "Question 4 Response",
-        MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question5} THEN fm.meta_value END) AS "Question 5 Response"
+        MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question5} THEN fm.meta_value END) AS "Question 5 Response",
         MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question6} THEN fm.meta_value END) AS "Question 6 Response",
-        MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question7} THEN
+        MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.question7} THEN fm.meta_value END) AS "Question 7 Response"
     FROM
         ${week4Config.tables.items} i
     JOIN
