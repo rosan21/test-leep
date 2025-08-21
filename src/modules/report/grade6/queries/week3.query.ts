@@ -21,7 +21,7 @@ const week3Config = {
     grades: "grades",
     schoolName: "school_name",
   },
-  gradeValue: '"grade-9"',
+  gradeValue: "grade-6",
 };
 
 export const week3 = `
@@ -45,7 +45,7 @@ export const week3 = `
         MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question1} THEN fm.meta_value END) AS "Question 1 Response",
         MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question2} THEN fm.meta_value END) AS "Question 2 Response",
         MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question3} THEN fm.meta_value END) AS "Question 3 Response",
-        MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question4} THEN fm.meta_value END) AS "Question 4 Response"
+        MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question4} THEN fm.meta_value END) AS "Question 4 Response",
         MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question5} THEN fm.meta_value END) AS "Question 5 Response",
         MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question6} THEN fm.meta_value END) AS "Question 6 Response",
         MAX(CASE WHEN fm.field_id = ${week3Config.fieldIds.question7} THEN fm.meta_value END) AS "Question 7 Response",
