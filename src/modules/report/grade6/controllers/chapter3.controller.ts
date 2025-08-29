@@ -24,6 +24,7 @@
 // // ============================================================================
 // import { runQuery } from "../../../../core/database/query";
 // import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
+// import getSchoolName from "../../../../shared/utils/get_school_name.util";
 
 // // ============================================================================
 // // SERVICE IMPORTS
@@ -95,7 +96,7 @@
 //       // This parallel execution reduces total response time significantly
 //       const [week2Query] = await Promise.all([runQuery(week2, [school_id, section, section])]);
 
-//       const schoolName = week2Query.length > 0 ? week2Query[0]["School Name"] : "Unknown";
+//       const schoolName = await getSchoolName(school_id);
 
 //       // Build final response object for PDF generation
 //       const finalResponseData: IFinalResponseChapter3 = buildFinalResponseObject(

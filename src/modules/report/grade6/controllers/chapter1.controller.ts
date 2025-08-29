@@ -37,6 +37,7 @@ import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.s
 // ============================================================================
 import { runQuery } from "../../../../core/database/query";
 import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
+import getSchoolName from "../../../../shared/utils/get_school_name.util";
 
 // ============================================================================
 // SERVICE IMPORTS
@@ -147,7 +148,7 @@ export class Chapter1ReportController {
         runQuery(week4, [school_id, section, section]),
       ]);
 
-      const schoolName = week2Query.length > 0 ? week2Query[0]["School Name"] : "Unknown";
+      const schoolName = await getSchoolName(school_id);
 
       // Process Week 1 comprehensive analysis
       const week1Analysis = processWeek1Analysis({
