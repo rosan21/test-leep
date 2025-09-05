@@ -4,7 +4,7 @@ import cluster from "cluster";
 // CONFIG IMPORTS
 // ===========================================
 import { appConfig } from "./config";
-import { createApp } from "./app";
+import { createApp, closeApp } from "./app";
 
 // ==========================================
 // UTILS IMPORTS
@@ -53,10 +53,13 @@ if (cluster.isPrimary && appConfig.node_env === "production") {
 } else {
   const startServer = async () => {
     try {
+      // Connect to database first
       await connectDB();
-      const app = createApp();
 
-      const server = app.listen(appConfig.server.port, () => {
+      // Create app with Redis connection
+      const app = await createApp();
+
+      const server = app.listen(appConfig.server.port, async () => {
         logger.info(
           `Worker ${process.pid} started in ${appConfig.node_env} mode on port ${appConfig.server.port}`,
         );
@@ -66,16 +69,22 @@ if (cluster.isPrimary && appConfig.node_env === "production") {
       const shutdown = async () => {
         logger.info(`Worker ${process.pid} shutting down gracefully...`);
         server.close(async () => {
-          await closePool();
-          logger.info(`Worker ${process.pid} terminated`);
-          process.exit(0);
+          try {
+            await closePool();
+            await closeApp(); // This closes Redis connection
+            logger.info(`Worker ${process.pid} terminated`);
+            process.exit(0);
+          } catch (error) {
+            logger.error("Error during shutdown:", error);
+            process.exit(1);
+          }
         });
 
         // Force shutdown after timeout
         setTimeout(() => {
           logger.error(`Worker ${process.pid} shutdown timeout - forcing exit`);
           process.exit(1);
-        }, 10000);
+        }, 15000); // Increased timeout for Redis cleanup
       };
 
       process.on("SIGTERM", shutdown);
@@ -88,7 +97,10 @@ if (cluster.isPrimary && appConfig.node_env === "production") {
 
       process.on("uncaughtException", (err: Error) => {
         logger.error(`Uncaught Exception in worker ${process.pid}:`, err.stack || err.message);
-        server.close(() => process.exit(1));
+        server.close(async () => {
+          await closeApp();
+          process.exit(1);
+        });
       });
     } catch (err) {
       logger.error(

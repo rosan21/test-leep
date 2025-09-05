@@ -21,13 +21,32 @@ import { swaggerOptions } from "./core/swagger/config";
 // =================================================
 import { errorHandler, notFoundHandler, requestLogger } from "./core/middleware";
 
+// =================================================
+// CACHE IMPORTS
+// =================================================
+import { redisConnection } from "./core/cache/redis.connection";
+
+// ==========================================
+// UTILS IMPORTS
+// ===========================================
+import { logger } from "./core/logger/logger.service";
+
 /**
  * Creates and configures the Express application.
  *
  * @returns {Application} The configured Express application instance.
  */
-export const createApp = (): Application => {
+export const createApp = async (): Promise<Application> => {
   const app: Application = express();
+
+  // Initialize Redis connection
+  try {
+    await redisConnection.connect();
+    logger.info("Redis connection established successfully");
+  } catch (error) {
+    logger.error("Failed to connect to Redis:", error);
+    logger.warn("Application will continue without caching functionality");
+  }
 
   // Security middleware
   app.use(helmet());
@@ -54,4 +73,16 @@ export const createApp = (): Application => {
   app.use(errorHandler);
 
   return app;
+};
+
+/**
+ * Gracefully closes the application
+ */
+export const closeApp = async (): Promise<void> => {
+  try {
+    await redisConnection.disconnect();
+    logger.info("Application closed gracefully");
+  } catch (error) {
+    logger.error("Error during application shutdown:", error);
+  }
 };
