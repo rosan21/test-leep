@@ -1,26 +1,14 @@
 import { createClient, RedisClientType } from "redis";
 
 // ============================================================================
-// TYPES IMPORTS
-// ============================================================================
-import { RedisConfig } from "./types";
-
-// ============================================================================
 // UTILS IMPORTS
 // ============================================================================
 import { logger } from "../logger/logger.service";
 
-export const redisConfig: RedisConfig = {
-  host: process.env.REDIS_HOST || "localhost",
-  port: parseInt(process.env.REDIS_PORT || "6379"),
-  password: process.env.REDIS_PASSWORD,
-  db: parseInt(process.env.REDIS_DB || "0"),
-  maxRetriesPerRequest: 3,
-  retryDelayOnFailover: 100,
-  enableOfflineQueue: false,
-  connectTimeout: 10000,
-  commandTimeout: 5000,
-};
+// ============================================================================
+// UTILS IMPORTS
+// ============================================================================
+import { redisConfig } from "../../config";
 
 class RedisConnection {
   private static instance: RedisConnection;

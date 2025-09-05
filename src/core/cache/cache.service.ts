@@ -1,6 +1,6 @@
 import { logger } from "../logger/logger.service";
 
-import { redisConnection } from "./redis.config";
+import { redisConnection } from "./redis.connection";
 import { CacheKeyOptions, CacheOptions } from "./types";
 
 export class CacheService {
