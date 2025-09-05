@@ -56,16 +56,32 @@ export class DashboardController {
     responses: [
       SwaggerHelpers.response(200, "Dashboard statistics retrieved successfully", {
         schema: SwaggerHelpers.objectSchema({
-          totalLogins: { type: "integer", example: 33 },
-          totalPosts: { type: "integer", example: 45 },
-          totalStudents: { type: "integer", example: 128 },
-          totalSections: { type: "integer", example: 6 },
+          success: { type: "boolean", example: true },
+          message: { type: "string", example: "Dashboard statistics retrieved successfully" },
+          data: SwaggerHelpers.objectSchema({
+            totalLogins: { type: "integer", example: 33 },
+            totalPosts: { type: "integer", example: 45 },
+            totalStudents: { type: "integer", example: 128 },
+            totalSections: { type: "integer", example: 6 },
+          }),
+          metadata: SwaggerHelpers.objectSchema({
+            processingTime: { type: "number", example: 45.2 },
+          }),
         }),
         example: {
-          totalLogins: 33,
-          totalPosts: 45,
-          totalStudents: 128,
-          totalSections: 6,
+          success: true,
+          message: "Dashboard statistics retrieved successfully",
+          data: {
+            totalLogins: 33,
+            totalPosts: 45,
+            totalStudents: 128,
+            totalSections: 6,
+          },
+          metadata: {
+            processingTime: 45.2,
+            cached: true,
+            cacheAge: "120s",
+          },
         },
       }),
       SwaggerHelpers.response(400, "Invalid request or parameters"),

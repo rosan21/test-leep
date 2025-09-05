@@ -10,7 +10,7 @@ export interface IChartDataset {
  * Interface for the Chart.js formatted response
  */
 export interface IChartJsFormat {
-  school_id: string;
+  school_id: number;
   school_name: string;
   chart: string;
   labels: string[];

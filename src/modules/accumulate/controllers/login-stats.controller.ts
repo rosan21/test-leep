@@ -14,6 +14,7 @@ import { LoginStatsService } from "../services/login-stats.service";
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
+import getSchoolName from "../../../shared/utils/get_school_name.util";
 import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
 
 // ============================================================================
@@ -60,6 +61,40 @@ export class LoginStatsController {
         example: "1",
       }),
     ],
+    responses: [
+      SwaggerHelpers.response(200, "Login statistics retrieved successfully", {
+        schema: SwaggerHelpers.objectSchema({
+          success: { type: "boolean", example: true },
+          message: { type: "string", example: "Login statistics retrieved successfully" },
+          data: SwaggerHelpers.arraySchema({
+            items: SwaggerHelpers.objectSchema({
+              month_key: { type: "string", example: "2024-09" },
+              month_label: { type: "string", example: "September 2024" },
+              user_type: { type: "string", example: "student" },
+              total_logins: { type: "number", example: 100 },
+            }),
+          }),
+          metadata: SwaggerHelpers.objectSchema({
+            processingTime: { type: "number", example: 45.2 },
+          }),
+        }),
+        example: {
+          success: true,
+          message: "Login statistics retrieved successfully",
+          data: [
+            {
+              month_key: "2024-09",
+              month_label: "September 2024",
+              user_type: "student",
+              total_logins: 100,
+            },
+          ],
+          metadata: {
+            processingTime: 45.2,
+          },
+        },
+      }),
+    ],
   })
   static async getLoginStats(
     req: Request<unknown, unknown, unknown, ILoginStatsQueryParams>,
@@ -83,9 +118,11 @@ export class LoginStatsController {
         );
       }
 
-      // TODO: Extract school info from filters.school_id or request context
-      const schoolId = filters.school_id || "1";
-      const schoolName = "ABC High School"; // This should come from school lookup
+      if (!filters.school_id) {
+        throw new Error("Missing required parameter: school_id");
+      }
+      const schoolId = Number(filters.school_id);
+      const schoolName = await getSchoolName(schoolId);
 
       // Delegate to service layer
       const chartData = await LoginStatsService.getLoginStatsChart(filters, schoolId, schoolName);
