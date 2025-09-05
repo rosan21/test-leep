@@ -19,10 +19,18 @@ import { loginStats } from "../queries";
 // ============================================================================
 import { runQuery } from "../../../core/database/query";
 
+// ============================================================================
+// CACHING IMPORTS
+// ============================================================================
+import { CacheService } from "../../../core/cache/cache.service";
+
 /**
  * Service class for handling login statistics business logic
  */
 export class LoginStatsService {
+  private static readonly CACHE_TTL = 600; // 10 minutes
+  private static readonly OPERATION = "login-stats";
+
   /**
    * Retrieves login statistics based on provided filters
    *
@@ -32,23 +40,52 @@ export class LoginStatsService {
    */
   static async getLoginStats(filters: ILoginStatsFilterParams): Promise<IApiLoginData[]> {
     try {
-      // Prepare parameters array for the query
-      // Format: ['2024-09-01', '2025-06-01', '9']
-      const params = [
-        filters.startDate, // For start date filter
-        filters.endDate, // For end date filter
-        filters.school_id, // For school filter
-      ];
+      const cacheKey = CacheService.generateKey({
+        operation: this.OPERATION,
+        filters,
+        version: "v1",
+      });
 
-      // Execute the query with the parameters
-      const loginStatsData = await runQuery(loginStats(), params);
+      const cachedData = await CacheService.get<IApiLoginData[]>(cacheKey);
 
-      return loginStatsData as IApiLoginData[];
+      return cachedData
+        ? cachedData
+        : await (async () => {
+            await CacheService.deleteByPattern(`*:${this.OPERATION}:*`);
+            const loginStats = await this.fetchStatsFromDatabase(filters);
+            await CacheService.set(cacheKey, loginStats, { ttl: this.CACHE_TTL });
+            return loginStats;
+          })();
     } catch (error) {
       throw new Error(
         `Failed to fetch login statistics: ${error instanceof Error ? error.message : "Unknown error"}`,
       );
     }
+  }
+
+  /**
+   * Fetches statistics from database
+   *
+   * @param filters - Filter parameters for login stats query
+   * @returns {Promise<IApiLoginData[]>} - Promise resolving to login statistics data
+   */
+  private static async fetchStatsFromDatabase(
+    filters: ILoginStatsFilterParams,
+  ): Promise<IApiLoginData[]> {
+    // Prepare parameters array for the query
+    // Format: ['2024-09-01', '2025-06-01', '9']
+    const params = [
+      filters.startDate, // For start date filter
+      filters.endDate, // For end date filter
+      filters.school_id, // For school filter
+    ];
+
+    // Execute the query with the parameters
+    const loginStatsData = await runQuery(loginStats(), params, {
+      operation: "login_stats",
+    });
+
+    return loginStatsData as IApiLoginData[];
   }
 
   /**
@@ -91,7 +128,7 @@ export class LoginStatsService {
    */
   static transformApiDataToChartJs(
     apiData: IApiLoginData[],
-    schoolId: string,
+    schoolId: number,
     schoolName?: string,
   ): IChartJsFormat {
     // Extract unique months and user types
@@ -137,7 +174,7 @@ export class LoginStatsService {
    */
   static async getLoginStatsChart(
     filters: ILoginStatsFilterParams,
-    schoolId: string,
+    schoolId: number,
     schoolName?: string,
   ): Promise<IChartJsFormat> {
     try {
