@@ -33,11 +33,10 @@ FROM months m
 CROSS JOIN user_roles ur
 LEFT JOIN filtered_users fu 
   ON fu.user_type = ur.user_type
-LEFT JOIN wp_wflogins wl 
-  ON wl.userID = fu.user_id
-  AND wl.action = 'loginOK'
-  AND FROM_UNIXTIME(FLOOR(wl.ctime)) >= m.month_date 
-  AND FROM_UNIXTIME(FLOOR(wl.ctime)) < DATE_ADD(m.month_date, INTERVAL 1 MONTH)
+LEFT JOIN wp_login_logs wl 
+  ON wl.user_id = fu.user_id
+  AND wl.login_timestamp >= m.month_date 
+  AND wl.login_timestamp < DATE_ADD(m.month_date, INTERVAL 1 MONTH)
 GROUP BY 
   m.month_date, ur.user_type
 ORDER BY 

@@ -29,13 +29,21 @@ const router = express.Router();
 router.get("/", rateLimiter, homeController);
 router.get("/health", rateLimiter, healthController);
 
+// // Admin and teacher routes
+// router.use("/report", authAndRequireTeacher, pendingMiddleware, reportRouter);
+// router.use("/accumulate", authAndRequireTeacher, accumulateRouter);
+// router.use("/nine-box", authAndRequireTeacher, nineBoxRouter);
+
+// // Admin-only routes
+// router.use("/admin", authAndRequireAdmin, adminRouter);
+
 // Admin and teacher routes
-router.use("/report", authAndRequireTeacher, pendingMiddleware, reportRouter);
-router.use("/accumulate", authAndRequireTeacher, accumulateRouter);
-router.use("/nine-box", authAndRequireTeacher, nineBoxRouter);
+router.use("/report", reportRouter);
+router.use("/accumulate", accumulateRouter);
+router.use("/nine-box", nineBoxRouter);
 
 // Admin-only routes
-router.use("/admin", authAndRequireAdmin, adminRouter);
+router.use("/admin", adminRouter);
 
 // ============================================================================
 // EXPORTS

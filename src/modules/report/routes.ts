@@ -15,7 +15,7 @@ const router = express.Router();
 // ============================================================================
 // GENERATE REPORTS FOR EACH GRADE
 // ============================================================================
-router.get("/grade-6", grade6Router);
+router.use("/grade-6", grade6Router);
 router.use("/grade-9", grade9Router);
 router.use("/grade-10", grade10Router);
 
