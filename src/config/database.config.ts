@@ -12,14 +12,14 @@ interface DatabaseConfig {
 }
 
 export const dbConfig: DatabaseConfig = {
-  connectionLimit: parseInt(process.env.DB_POOL_SIZE || "10"),
+  connectionLimit: parseInt(process.env.DB_POOL_SIZE || "50"),
   host: process.env.DATABASE_HOST || "localhost",
   user: process.env.DATABASE_USERNAME || "root",
   password: process.env.DATABASE_PASSWORD || "",
   database: process.env.DATABASE_NAME || "myapp",
   port: parseInt(process.env.DATABASE_PORT || "3306"),
-  acquireTimeout: parseInt(process.env.DB_ACQUIRE_TIMEOUT || "10000"),
-  connectTimeout: parseInt(process.env.DB_CONNECT_TIMEOUT || "10000"),
+  acquireTimeout: parseInt(process.env.DB_ACQUIRE_TIMEOUT || "60000"),
+  connectTimeout: parseInt(process.env.DB_CONNECT_TIMEOUT || "60000"),
   waitForConnections: true,
-  queueLimit: parseInt(process.env.DB_QUEUE_LIMIT || "0"),
+  queueLimit: parseInt(process.env.DB_QUEUE_LIMIT || "50"),
 };

@@ -341,7 +341,7 @@ export const getChapterFourHtmlTemplate = (params: IFinalResponseChapter4): stri
 
                 <div class="image-section">
                     <img 
-                        src="${GRADE_9_CHAPTER_FOUR_IMAGE_PATH}/student_studying_with_time_management_focus.webp"
+                        src="${GRADE_9_CHAPTER_FOUR_IMAGE_PATH}/thinking.webp"
                         alt="Student studying with time management focus" 
                         class="main-image" 
                     />

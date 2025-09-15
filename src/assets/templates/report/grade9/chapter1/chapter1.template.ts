@@ -597,7 +597,7 @@ ${chapterOneStyles}
 <!--Page 10-->
 <div class="tenth-page">
   <img
-    src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_studying.webp"
+    src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/student_studying.webp"
     alt="Students studying" 
     class="tenth-page-background-image"
   />
@@ -656,7 +656,7 @@ ${chapterOneStyles}
         </div>
 
         <img 
-          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_studying.webp"
+          src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/student-studying.webp"
           id="page11Image"
           alt="Students studying"
         />
