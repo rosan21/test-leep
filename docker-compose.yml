@@ -11,11 +11,11 @@ services:
       - redis_data:/data
     environment:
       - REDIS_PASSWORD=${REDIS_PASSWORD:-defaultpassword}
-    # healthcheck:
-    #   test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
-    #   interval: 10s
-    #   timeout: 3s
-    #   retries: 1
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 1
     networks:
       - leep-network
 
