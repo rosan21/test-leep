@@ -270,7 +270,7 @@ export class Chapter3ReportController {
         saveToFile: false,
       });
 
-      const folderName = `reports/school=${school_id}/grade=9${section ? `/section/${section}` : ""}/chapter=3`;
+      const folderName = `reports/school=${school_id}/grade=9${section ? `/section=${section}` : ""}/chapter=3`;
       const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
 
       // Calculate processing time for performance monitoring
