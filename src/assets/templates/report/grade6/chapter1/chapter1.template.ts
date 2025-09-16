@@ -123,10 +123,10 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
     weekFourQ7OptionFive,
 
     // Recommendations
-    // recommendationOne,
-    // recommendationTwo,
-    // recommendationThree,
-    // recommendationFour,
+    recommendationOne,
+    recommendationTwo,
+    recommendationThree,
+    recommendationFour,
   } = params;
 
   // Create an array for week one Q5 percentages
@@ -1180,14 +1180,14 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
                         <div class="slide14-recommendation">
                             <div class="slide14-rec-title">RECOMMENDATION 1</div>
                             <div class="slide14-rec-content">
-                                recommendationOne
+                                ${recommendationOne}
                             </div>
                         </div>
 
                         <div class="slide14-recommendation">
                             <div class="slide14-rec-title">RECOMMENDATION 3</div>
                             <div class="slide14-rec-content">
-                                recommendationTwo
+                                ${recommendationTwo}
                             </div>
                         </div>
                     </div>
@@ -1196,14 +1196,14 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
                         <div class="slide14-recommendation">
                             <div class="slide14-rec-title">RECOMMENDATION 2</div>
                             <div class="slide14-rec-content">
-                                recommendationThree
+                                ${recommendationThree}
                             </div>
                         </div>
 
                         <div class="slide14-recommendation">
                             <div class="slide14-rec-title">RECOMMENDATION 4</div>
                             <div class="slide14-rec-content">
-                                recommendationFour
+                                ${recommendationFour}
                             </div>
                         </div>
                     </div>

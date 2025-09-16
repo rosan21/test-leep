@@ -497,5 +497,9 @@ export const buildFinalResponseObject = (
     weekFourQ7OptionFive: analysisResults.week4.weekFourQ7OptionFive,
 
     // Recommendations
+    recommendationOne: analysisResults.week4.recommendationOne,
+    recommendationTwo: analysisResults.week4.recommendationTwo,
+    recommendationThree: analysisResults.week4.recommendationThree,
+    recommendationFour: analysisResults.week4.recommendationFour,
   };
 };
