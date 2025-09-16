@@ -106,16 +106,20 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEEP Grade 9 Chapter 1 Report</title>
+    <style>
+      ${chapterOneStyles}
+    </style>
 </head>
-<style>
-${chapterOneStyles}
-</style>
+
 <!--Page 1-->
 <div class="page">
   <div class="page_div">
     <!-- Left side - Image -->
     <div class="image_container">
-      <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/school_community_image.webp" alt="School community image" />
+      <img
+        src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/school_community_image.webp"
+        alt="School community image" 
+      />
     </div>
 
     <!-- Right side - Content -->
@@ -139,7 +143,11 @@ ${chapterOneStyles}
   </div>
 
   <div class="logo_container">
-    <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <img
+      src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
+      alt="LEEP Logo" 
+      style="height: 40px; width: auto" 
+    />
     <div class="powered_by">
       <div>POWERED BY</div>
       <div style="font-weight: bold">OPEN MY NETWORK</div>
@@ -151,7 +159,10 @@ ${chapterOneStyles}
 <div class="page">
   <div class="secondPageFlex">
     <div class="image_section">
-      <img src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_with_leep_torch.webp" alt="Students with LEEP torch" />
+      <img
+        src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/students_with_leep_torch.webp"
+        alt="Students with LEEP torch"
+      />
     </div>
     <div class="secondPageData">
       <div class="page_title">
@@ -212,7 +223,11 @@ ${chapterOneStyles}
   </div>
 
   <div class="logo_container">
-    <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <img
+      src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
+      alt="LEEP Logo"
+      style="height: 40px; width: auto" 
+    />
     <div class="powered_by">
       <div>POWERED BY</div>
       <div style="font-weight: bold">OPEN MY NETWORK</div>
@@ -300,7 +315,10 @@ ${chapterOneStyles}
       ${renderSchoolInfo(schoolName, teacherName, section)}
     </div>
     <div class="eighth-page-powered-by">
-      <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
+      <img 
+        src="${FOOTER_IMAGE_PATH}/footer_logo.webp" 
+        alt="LEEP Logo" 
+      />
       <div class="eighth-page-powered-by-text">
         <div class="eighth-page-main-text">POWERED BY</div>
         <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -327,7 +345,7 @@ ${chapterOneStyles}
         <div class="img-placeholder-1" style="width: 200px; height: 180px; border-radius: 50%">
           <img 
             src="${GRADE_9_CHAPTER_ONE_IMAGE_PATH}/leep_school_score_with_students.webp" 
-            alt=
+            alt="Students with LEEP school score"
           />
         </div>
         <div class="title">LEEP SCHOOLS THIS YEAR</div>
@@ -372,7 +390,10 @@ ${chapterOneStyles}
         ${renderSchoolInfo(schoolName, teacherName, section)}
       </div>
       <div class="eighth-page-powered-by">
-        <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
+        <img 
+          src="${FOOTER_IMAGE_PATH}/footer_logo.webp" 
+          alt="LEEP Logo" 
+        />
         <div class="eighth-page-powered-by-text">
           <div class="eighth-page-main-text">POWERED BY</div>
           <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -395,7 +416,11 @@ ${chapterOneStyles}
     </div>
 
     <div class="gauge-container">
-      <img src="${weekOneQuestion5MeterImage}" alt="Student Rating Meter" class="meter-image" />
+      <img 
+        src="${weekOneQuestion5MeterImage}" 
+        alt="Student Rating Meter" 
+        class="meter-image" 
+      />
     </div>
 
     <div class="studentReview">
@@ -425,7 +450,11 @@ ${chapterOneStyles}
   <div class="school-info">${renderSchoolInfo(schoolName, teacherName, section)}</div>
 
   <div class="logo_container">
-    <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <img
+      src="${FOOTER_IMAGE_PATH}/footer_logo.webp" 
+      alt="LEEP Logo" 
+      style="height: 40px; width: auto" 
+    />
     <div class="powered_by">
       <div>POWERED BY</div>
       <div style="font-weight: bold">OPEN MY NETWORK</div>
@@ -799,10 +828,16 @@ ${chapterOneStyles}
     </div>
   </div>
 
-  <div class="school-info">${renderSchoolInfo(schoolName, teacherName, section)}</div>
+  <div class="school-info">
+    ${renderSchoolInfo(schoolName, teacherName, section)}
+  </div>
 
   <div class="logo_container">
-    <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
+    <img 
+      src="${FOOTER_IMAGE_PATH}/footer_logo.webp" 
+      alt="LEEP Logo" 
+      style="height: 40px; width: auto" 
+    />
     <div class="powered_by">
       <div>POWERED BY</div>
       <div style="font-weight: bold">OPEN MY NETWORK</div>
