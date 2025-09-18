@@ -266,7 +266,7 @@ export const chapterOneDocumentGenerator = ({
     recommendationTwo,
     recommendationThree,
     recommendationFour,
-  };
+  } as IFinalResponseChapter1;
 
   return getChapterOneHtmlTemplate(params);
 };

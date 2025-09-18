@@ -33,36 +33,50 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
     teacherName,
     section,
 
+    // Week 5 Question 1 responses
     weekFiveQ1OptionOne,
     weekFiveQ1OptionTwo,
     weekFiveQ1OptionThree,
     weekFiveQ1OptionFour,
     weekFiveQ1OptionFive,
+
+    // Week 5 Question 2 responses
     weekFiveQ2OptionOne,
     weekFiveQ2OptionTwo,
     weekFiveQ2OptionThree,
     weekFiveQ2OptionFour,
     weekFiveQ2OptionFive,
+
+    // Week 6 Question 1 responses
     weekSixQ1MostResponse,
     weekSixQ1MostResponsePercentage,
     weekSixQ2MostResponse,
     weekSixQ2MostResponsePercentage,
+
     uncommitted,
     notSure,
     committed,
+
+    // Week 8 Question 1, 2 & 6 responses
     weekEightQ1TotalPercentage,
     weekEightQ2TotalPercentage,
     weekEightQ6TotalPercentage,
+
+    // Week 9 Question 2 responses
     weekNineQ2OptionOne,
     weekNineQ2OptionTwo,
     weekNineQ2OptionThree,
     weekNineQ2OptionFour,
     weekNineQ2OptionFive,
+
+    // Week 9 Question 7 responses
     weekNineQ7OptionOne,
     weekNineQ7OptionTwo,
     weekNineQ7OptionThree,
     weekNineQ7OptionFour,
     weekNineQ7OptionFive,
+
+    // Recommendations
     recommendationOne,
     recommendationTwo,
     recommendationThree,
@@ -81,17 +95,16 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
   return `
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PPT to PDF</title>
-</head>
-<style>
+  </head>
+  <style>
     ${chapterTwoStyles}
-</style>
+  </style>
 
-<body>
+  <body>
     <!--Page 1-->
     <div class="page">
       <div class="page_div">
@@ -119,7 +132,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           <!-- School name at bottom -->
           <div class="data_div_bottom">
             <div class="school_name">
-            ${renderSchoolInfo(schoolName, teacherName, section)}
+              ${renderSchoolInfo(schoolName, teacherName, section)}
             </div>
           </div>
         </div>
@@ -138,7 +151,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
       </div>
     </div>
 
-   <!--Page 2-->
+    <!--Page 2-->
     <div class="page">
       <div class="secondPageFlex">
         <div class="image_section">
@@ -158,9 +171,10 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
               <h3 class="phase_title green">ASSIMILATION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to helps students create a plan to make their transition from middle school
-              to high school smooth and successful, giving them the support and skills they need to
-              start their journey confidence!
+              Designed to helps students create a plan to make their transition
+              from middle school to high school smooth and successful, giving
+              them the support and skills they need to start their journey
+              confidence!
             </div>
           </div>
 
@@ -170,8 +184,9 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
               <h3 class="phase_title orange">EXPLORATION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to introduce, teach, and explore different types of post-secondary options
-              for students, helping them discover the best paths for their future after high school.
+              Designed to introduce, teach, and explore different types of
+              post-secondary options for students, helping them discover the
+              best paths for their future after high school.
             </div>
           </div>
 
@@ -181,9 +196,10 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
               <h3 class="phase_title green">INTERACTION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to boost students' preparation, engagement, and confidence when interacting
-              with colleges and employers, ensuring they feel ready and self-assured as they explore
-              future opportunities.
+              Designed to boost students' preparation, engagement, and
+              confidence when interacting with colleges and employers, ensuring
+              they feel ready and self-assured as they explore future
+              opportunities.
             </div>
           </div>
 
@@ -193,9 +209,10 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
               <h3 class="phase_title blue">PREPARATION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to help students create a clear plan of action for a smooth transition from
-              high school to their chosen post-secondary options, ensuring they are well-prepared
-              for the next chapter of their journey.
+              Designed to help students create a clear plan of action for a
+              smooth transition from high school to their chosen post-secondary
+              options, ensuring they are well-prepared for the next chapter of
+              their journey.
             </div>
           </div>
         </div>
@@ -251,7 +268,9 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
                   <div class="workshop-icon-page3"></div>
                   <span class="workshop-number-page3">WORKSHOP 06 + 07</span>
                 </div>
-                <div class="workshop-title-page3">Freshman Year – How to Plug in?</div>
+                <div class="workshop-title-page3">
+                  Freshman Year – How to Plug in?
+                </div>
                 <div class="workshop-description-page3">DESCRIPTION:</div>
               </div>
 
@@ -260,7 +279,9 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
                   <div class="workshop-icon-page3"></div>
                   <span class="workshop-number-page3">WORKSHOP 08</span>
                 </div>
-                <div class="workshop-title-page3">High School LEEP Portfolio</div>
+                <div class="workshop-title-page3">
+                  High School LEEP Portfolio
+                </div>
                 <div class="workshop-description-page3">DESCRIPTION:</div>
               </div>
             </div>
@@ -272,7 +293,9 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
                   <div class="workshop-icon-page3"></div>
                   <span class="workshop-number-page3">WORKSHOP 09</span>
                 </div>
-                <div class="workshop-title-page3">My High School Community Who Do I Have? </div>
+                <div class="workshop-title-page3">
+                  My High School Community Who Do I Have? 
+                </div>
                 <div class="workshop-description-page3">DESCRIPTION:</div>
               </div>
             </div>
@@ -286,10 +309,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -306,9 +326,12 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
         class="tenth-page-background-image"
       />
       <div class="tenth-page-content">
-        <h1 class="tenth-page-main-title">GROWTH VS. FIXED MINDSET FOR STUDETNS</h1>
+        <h1 class="tenth-page-main-title">
+          GROWTH VS. FIXED MINDSET FOR STUDETNS
+        </h1>
         <p class="tenth-page-subtitle">
-          Student shared how they plan to spend most their time to be successful in high school
+          Student shared how they plan to spend most their time to be successful
+          in high school
         </p>
       </div>
     </div>
@@ -320,7 +343,9 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           <div class="chapter2-page5-text-section">
             <p class="chapter2-page5-definition-paragraph">
               Students explored the key differences<br />
-              between a <span class="chapter2-page5-growth-term">growth mindset</span> and a
+              between a
+              <span class="chapter2-page5-growth-term">growth mindset</span> and
+              a
               <span class="chapter2-page5-fixed-term"
                 >fixed<br />
                 mindset</span
@@ -328,15 +353,18 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
             </p>
 
             <p class="chapter2-page5-definition-paragraph">
-              A <span class="chapter2-page5-growth-term">growth mindset</span> is the belief that<br />
+              A
+              <span class="chapter2-page5-growth-term">growth mindset</span> is
+              the belief that<br />
               abilities and intelligence can develop<br />
               through hard work, learning, and<br />
               persistence.
             </p>
 
             <p class="chapter2-page5-definition-paragraph">
-              In contrast, a <span class="chapter2-page5-fixed-term">fixed mindset</span> is the
-              belief<br />
+              In contrast, a
+              <span class="chapter2-page5-fixed-term">fixed mindset</span> is
+              the belief<br />
               that talents and intelligence are static,<br />
               meaning they cannot change much.
             </p>
@@ -356,8 +384,8 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
     <!--Page 6-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        ON A SCALE OF 1 TO 5, HOW MUCH DO YOUR STUDENTS BELIEVE THEY CAN IMPROVE THEIR ABILITIES AND
-        INTELLIGENCE THROUGH EFFORT?
+        ON A SCALE OF 1 TO 5, HOW MUCH DO YOUR STUDENTS BELIEVE THEY CAN IMPROVE
+        THEIR ABILITIES AND INTELLIGENCE THROUGH EFFORT?
       </div>
 
       <div class="ch2p6-content-flex">
@@ -412,10 +440,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -427,30 +452,25 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
     <!--Page 7-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        HOW DO YOUR STUDENTS FEEL ABOUT FACING SETBACKS AND FAILURES IN THEIR ACADEMIC OR PERSONAL LIFE?
+        HOW DO YOUR STUDENTS FEEL ABOUT FACING SETBACKS AND FAILURES IN THEIR
+        ACADEMIC OR PERSONAL LIFE?
       </div>
 
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/giveup.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/giveup.webp" />
           <div class="ch2p6-option-label">GIVE UP</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionOne}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/demotivated.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/demotivated.webp" />
           <div class="ch2p6-option-label">DEMOTIVATED</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionTwo}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-three">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/indifferent_.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/indifferent_.webp" />
           <div class="ch2p6-option-label">INDIFFERENT</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionThree}%</div>
         </div>
@@ -464,9 +484,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-five">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/learn_and_grow.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/learn_and_grow.webp" />
           <div class="ch2p6-option-label">LEARN AND GROW</div>
           <div class="ch2p6-percentage">${weekFiveQ2OptionFive}%</div>
         </div>
@@ -477,10 +495,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -497,7 +512,9 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
         class="tenth-page-background-image"
       />
       <div class="tenth-page-content">
-        <h1 class="tenth-page-main-title">How are your students planning to get involved?</h1>
+        <h1 class="tenth-page-main-title">
+          How are your students planning to get involved?
+        </h1>
       </div>
     </div>
 
@@ -506,7 +523,8 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
       <div class="ch2p9-page">
         <div class="ch2p9-container">
           <h1 class="ch2p9-main-title">
-            HERE'S WHAT YOUR STUDENTS ARE SAYING ABOUT HOW THEY PLAN TO GET INVOLVED IN THEIR NEW HIGH SCHOOL
+            HERE'S WHAT YOUR STUDENTS ARE SAYING ABOUT HOW THEY PLAN TO GET
+            INVOLVED IN THEIR NEW HIGH SCHOOL
           </h1>
 
           <div class="ch2p9-content-wrapper">
@@ -520,10 +538,12 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
             <div class="ch2p9-content-container">
               <div class="ch2p9-question-block">
                 <div class="ch2p9-question-text">
-                  Which activities are you most worried about plugging into high school?
+                  Which activities are you most worried about plugging into high
+                  school?
                 </div>
                 <div class="ch2p9-answer-highlight">
-                  ${weekSixQ1MostResponse} WITH ${weekSixQ1MostResponsePercentage}%
+                  ${weekSixQ1MostResponse} WITH
+                  ${weekSixQ1MostResponsePercentage}%
                 </div>
               </div>
 
@@ -532,17 +552,19 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
                   Which activities are you most excited to get involved in?
                 </div>
                 <div class="ch2p9-answer-highlight">
-                  ${weekSixQ2MostResponse} WITH ${weekSixQ2MostResponsePercentage}%
+                  ${weekSixQ2MostResponse} WITH
+                  ${weekSixQ2MostResponsePercentage}%
                 </div>
               </div>
 
               <div class="ch2p9-question-block">
                 <div class="ch2p9-question-text">
-                  How determined are you to finish high school and earn your diploma?
+                  How determined are you to finish high school and earn your
+                  diploma?
                 </div>
                 <div class="ch2p9-answer-highlight">
-                  Uncommitted: ${uncommitted}%<br>
-                  Not Sure How Committed: ${notSure}%<br>
+                  Uncommitted: ${uncommitted}%<br />
+                  Not Sure How Committed: ${notSure}%<br />
                   Committed: ${committed}%
                 </div>
               </div>
@@ -588,15 +610,18 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           <div class="chapter2-page5-text-section">
             <h1 style="font-size: 3.5rem">The Goal</h1>
             <p class="chapter2-page5-definition-paragraph">
-              Build a dynamic High School Portfolio starting in 9th grade, showcasing achievements,
-              skills, and experiences that set your students up for success in college, career, and
-              beyond
+              Build a dynamic High School Portfolio starting in 9th grade,
+              showcasing achievements, skills, and experiences that set your
+              students up for success in college, career, and beyond
             </p>
 
             <p class="chapter2-page5-definition-paragraph">
-              <span style="color: rgb(129, 188, 208)">First Milestone 9th Grade</span><br />
-              Set the foundation by exploring interests, setting academic and personal goals, and
-              starting to document achievements, projects, and extracurricular activities.
+              <span style="color: rgb(129, 188, 208)"
+                >First Milestone 9th Grade</span
+              ><br />
+              Set the foundation by exploring interests, setting academic and
+              personal goals, and starting to document achievements, projects,
+              and extracurricular activities.
             </p>
           </div>
 
@@ -622,9 +647,12 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
             <div class="chapter2-page12-question-content">
               <div class="chapter2-page12-question-title">QUESTION 1</div>
               <p class="chapter2-page12-question-text">
-                Percentage <strong>${weekEightQ1TotalPercentage}</strong> of students who have better understanding of
-                importance of high school portfolio
-                <span class="chapter2-page12-highlight">(total from C – E)</span>
+                Percentage <strong>${weekEightQ1TotalPercentage}</strong> of
+                students who have better understanding of importance of high
+                school portfolio
+                <span class="chapter2-page12-highlight"
+                  >(total from C – E)</span
+                >
               </p>
             </div>
           </div>
@@ -634,9 +662,12 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
             <div class="chapter2-page12-question-content">
               <div class="chapter2-page12-question-title">QUESTION 2</div>
               <p class="chapter2-page12-question-text">
-                Percentage <strong>${weekEightQ2TotalPercentage}</strong> of students who feel better prepared in creating a
-                high school portfolio
-                <span class="chapter2-page12-highlight">(total from C – E)</span>
+                Percentage <strong>${weekEightQ2TotalPercentage}</strong> of
+                students who feel better prepared in creating a high school
+                portfolio
+                <span class="chapter2-page12-highlight"
+                  >(total from C – E)</span
+                >
               </p>
             </div>
           </div>
@@ -646,9 +677,12 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
             <div class="chapter2-page12-question-content">
               <div class="chapter2-page12-question-title">QUESTION 6</div>
               <p class="chapter2-page12-question-text">
-                Percentage <strong>${weekEightQ6TotalPercentage}</strong> of students who would like more time and guidance
-                building their Portfolio?
-                <span class="chapter2-page12-highlight">(total from A – C)</span>
+                Percentage <strong>${weekEightQ6TotalPercentage}</strong> of
+                students who would like more time and guidance building their
+                Portfolio?
+                <span class="chapter2-page12-highlight"
+                  >(total from A – C)</span
+                >
               </p>
             </div>
           </div>
@@ -667,10 +701,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -694,30 +725,25 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
     <!--Page 14-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        ARE YOUR STUDENTS AWARE OF THE RESOURCES AT YOUR SCHOOL TO SUPPORT THEIR STUDENT JOURNEY
+        ARE YOUR STUDENTS AWARE OF THE RESOURCES AT YOUR SCHOOL TO SUPPORT THEIR
+        STUDENT JOURNEY
       </div>
 
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/giveup.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/giveup.webp" />
           <div class="ch2p6-option-label">NO, NOT REALLY</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionOne}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/demotivated.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/demotivated.webp" />
           <div class="ch2p6-option-label">BELOW AVERAGE</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionTwo}%</div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-three">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/indifferent_.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/indifferent_.webp" />
           <div class="ch2p6-option-label">AVERAGE</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionThree}%</div>
         </div>
@@ -731,9 +757,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-five">
-          <img
-            src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/learn_and_grow.webp"
-          />
+          <img src="${GRADE_9_CHAPTER_TWO_IMAGE_PATH}/learn_and_grow.webp" />
           <div class="ch2p6-option-label">DEFINITELY CLEAR</div>
           <div class="ch2p6-percentage">${weekNineQ2OptionFive}%</div>
         </div>
@@ -744,10 +768,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -760,8 +781,8 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
     <div class="page">
       <div class="fifthPageFlex">
         <div class="page-title">
-          Here's how your students rate their overall experience within their first 60 days in high
-          school:
+          Here's how your students rate their overall experience within their
+          first 60 days in high school:
         </div>
         <div class="gauge-container">
           <img
@@ -825,25 +846,19 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
             <div class="slide14-left-column">
               <div class="slide14-recommendation">
                 <div class="slide14-rec-title">RECOMMENDATION 1</div>
-                <div class="slide14-rec-content">
-                  ${recommendationOne}
-                </div>
+                <div class="slide14-rec-content">${recommendationOne}</div>
               </div>
 
               <div class="slide14-recommendation">
                 <div class="slide14-rec-title">RECOMMENDATION 3</div>
-                <div class="slide14-rec-content">
-                  ${recommendationThree}
-                </div>
+                <div class="slide14-rec-content">${recommendationThree}</div>
               </div>
             </div>
 
             <div class="slide14-right-column">
               <div class="slide14-recommendation">
                 <div class="slide14-rec-title">RECOMMENDATION 2</div>
-                <div class="slide14-rec-content">
-                  ${recommendationTwo}
-                </div>
+                <div class="slide14-rec-content">${recommendationTwo}</div>
               </div>
             </div>
           </div>
@@ -859,13 +874,10 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
 
         <div class="ninth-page-footer">
           <div class="ninth-page-school-info">
-          ${renderSchoolInfo(schoolName, teacherName, section)}
+            ${renderSchoolInfo(schoolName, teacherName, section)}
           </div>
           <div class="ninth-page-powered-by">
-            <img
-              src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-              alt="LEEP Logo"
-            />
+            <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
             <div class="ninth-page-powered-by-text">
               <div class="ninth-page-main-text">POWERED BY</div>
               <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -874,7 +886,7 @@ export const getChapterTwoHtmlTemplate = (params: IFinalResponseChapter2): strin
         </div>
       </div>
     </div>
-</body>
+  </body>
 </html>
-`;
+  `;
 };

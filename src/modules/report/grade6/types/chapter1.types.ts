@@ -109,6 +109,11 @@ export interface IWeek4QuestionResponse {
   weekFourQ7OptionThree: number | string;
   weekFourQ7OptionFour: number | string;
   weekFourQ7OptionFive: number | string;
+  // recommendations
+  recommendationOne?: string;
+  recommendationTwo?: string;
+  recommendationThree?: string;
+  recommendationFour?: string;
 }
 
 export interface IAnalysisResult {
@@ -217,8 +222,8 @@ export interface IFinalResponseChapter1 {
   weekFourQ7OptionFive: number | string;
 
   // Recommendations
-  // recommendationOne: string;
-  // recommendationTwo: string;
-  // recommendationThree: string;
-  // recommendationFour: string;
+  recommendationOne?: string;
+  recommendationTwo?: string;
+  recommendationThree?: string;
+  recommendationFour?: string;
 }
