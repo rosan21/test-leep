@@ -39,11 +39,11 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
     totalStudentsPercentage,
 
     // Week 1 Question 1 responses
-    weekOneQ1OptionOne,
-    weekOneQ1OptionTwo,
-    weekOneQ1OptionThree,
-    weekOneQ1OptionFour,
-    weekOneQ1OptionFive,
+    // weekOneQ1OptionOne,
+    // weekOneQ1OptionTwo,
+    // weekOneQ1OptionThree,
+    // weekOneQ1OptionFour,
+    // weekOneQ1OptionFive,
 
     // Week 1 Question 5 responses
     weekOneQ5OptionOne,
@@ -140,7 +140,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
   const weekOneQuestion5MeterImage = meterImage(weekOneQuestion5);
   return `
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -148,7 +148,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LEEP 6th Grade Chapter 1 Report</title>
     <style>
-       ${chapterOneStyles}
+        ${chapterOneStyles}
     </style>
 </head>
 
@@ -158,13 +158,14 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
     <div class="g6-c1-s1-page">
         <div class="g6-c1-s1-container">
             <div class="g6-c1-s1-left-section">
-                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/leep_student_data.webp" class="g6-c1-s1-image-placeholder" />
+                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/leep_student_data.webp"
+                    class="g6-c1-s1-image-placeholder" />
             </div>
 
             <div class="g6-c1-s1-right-section">
                 <div class="g6-c1-s1-header">
                     <div class="g6-c1-s1-school-name">${schoolName}</div><br>
-                    <div class="g6-c1-s1-school-year">SCHOOL YEAR  ${year} | ${year + 1}</div>
+                    <div class="g6-c1-s1-school-year">SCHOOL YEAR ${year} | ${year + 1}</div>
                 </div>
 
                 <div class="g6-c1-s1-main-content">
@@ -233,7 +234,8 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
                     </div>
                 </div>
                 <div class="g6-c1-p2-logo-container">
-                    <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" style="height: 40px; width: auto" />
+                    <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo"
+                        style="height: 40px; width: auto" />
                     <div class="g6-c1-p2-powered-by">
                         <div>POWERED BY</div>
                         <div style="font-weight: bold">OPEN MY NETWORK</div>
@@ -242,10 +244,9 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
             </div>
 
-
-
             <div class="g6-c1-p2-image-section">
-                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/three_students_blue.webp" alt="Students working on academic resume">
+                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/three_students_blue.webp"
+                    alt="Students working on academic resume">
             </div>
         </div>
     </div>
@@ -262,7 +263,8 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
         <div class="content-page3">
             <!-- Left side illustration -->
             <div class="illustration-page3">
-                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/educational_illustration_with_various_learning_icons.webp" alt="Educational illustration with various learning icons" />
+                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/educational_illustration_with_various_learning_icons.webp"
+                    alt="Educational illustration with various learning icons" />
             </div>
 
             <!-- Right side workshops -->
@@ -381,7 +383,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
                     </div>
                     <div class="title">PERCENTAGE OF STUDENTS</div>
                     <div class="percentage-text">
-                        At your school, <span class="percentage-highlight">X%</span> of
+                        At your school, <span class="percentage-highlight">${totalStudentsPercentage}%</span> of
                         students took part in the survey, giving us great insight into how
                         they're feeling about the move to high school.
                     </div>
@@ -742,7 +744,8 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
             </div>
 
             <div class="c5-slide5-image-section">
-                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/four_student(2).webp" alt="Students working on academic resume">
+                <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/four_student(2).webp"
+                    alt="Students working on academic resume">
             </div>
         </div>
     </div>
@@ -935,7 +938,8 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
     <!--Page 17-->
     <div class="tenth-page">
-        <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/clock.webp" alt="Students studying" class="tenth-page-background-image">
+        <img src="${GRADE_6_CHAPTER_ONE_IMAGE_PATH}/clock.webp" alt="Students studying"
+            class="tenth-page-background-image">
         <div class="tenth-page-content">
             <h1 class="tenth-page-main-title">
                 Workshop #4
