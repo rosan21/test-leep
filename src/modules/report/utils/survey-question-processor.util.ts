@@ -46,3 +46,46 @@ export const processSurveyQuestion = (
     return [option, Math.round(percentage * 100) / 100]; // Rounds to 2 decimal places
   });
 };
+
+// ============================================================================
+// UTILITY FUNCTION
+// ============================================================================
+/**
+ * Generic function to process survey responses for questions with recommendations.
+ * Counts responses for each option and returns tuples containing the option,
+ * its corresponding recommendation, and the percentage.
+ * @param responses - Array of survey responses
+ * @param questionField - The field name in the response object
+ * @param optionRecommendationPairs - Array of objects containing option-recommendation pairs
+ * @returns Array of tuples where each tuple contains [option, recommendation, percentage]
+ */
+export const processSurveyQuestionWithRecommendations = (
+  responses: ISurveyResponse[],
+  questionField: keyof ISurveyResponse,
+  optionRecommendationPairs: { option: string; recommendation: string }[],
+): [string, string, number][] => {
+  // Extract just the options for counting
+  const options = optionRecommendationPairs.map((pair) => pair.option);
+
+  // Initialize counts to zero for each option
+  const counts: { [key: string]: number } = {};
+  options.forEach((option) => (counts[option] = 0));
+
+  // Count the responses
+  responses.forEach((response) => {
+    const answer = response[questionField];
+    if (answer && typeof answer === "string" && counts.hasOwnProperty(answer)) {
+      counts[answer]++;
+    }
+  });
+
+  // Calculate total responses for percentage calculation
+  const totalResponses = Object.values(counts).reduce((sum, count) => sum + count, 0);
+
+  // Convert counts to an array of tuples with option, recommendation, and percentage
+  return optionRecommendationPairs.map(({ option, recommendation }) => {
+    const count = counts[option];
+    const percentage = totalResponses > 0 ? (count / totalResponses) * 100 : 0;
+    return [option, recommendation, Math.round(percentage * 100) / 100];
+  });
+};

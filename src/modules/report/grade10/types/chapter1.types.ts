@@ -133,6 +133,11 @@ export interface IWeek4QuestionResponse {
   weekFourQ10OptionThree: number | string;
   weekFourQ10OptionFour: number | string;
   weekFourQ10OptionFive: number | string;
+  // recommendations
+  recommendationOne?: string;
+  recommendationTwo?: string;
+  recommendationThree?: string;
+  recommendationFour?: string;
 }
 
 export interface IAnalysisResult {
@@ -140,12 +145,6 @@ export interface IAnalysisResult {
   week2: IWeek2QuestionResponse;
   week3: IWeek3QuestionResponse;
   week4: IWeek4QuestionResponse;
-  recommendations: {
-    recommendationOne: string;
-    recommendationTwo: string;
-    recommendationThree: string;
-    recommendationFour: string;
-  };
 }
 
 /**
@@ -275,8 +274,8 @@ export interface IFinalResponseChapter1 {
   weekFourQ10OptionFive: number | string;
 
   // Recommendations
-  recommendationOne: string;
-  recommendationTwo: string;
-  recommendationThree: string;
-  recommendationFour: string;
+  recommendationOne?: string;
+  recommendationTwo?: string;
+  recommendationThree?: string;
+  recommendationFour?: string;
 }

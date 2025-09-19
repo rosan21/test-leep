@@ -837,7 +837,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
         <div class="g6-c1-s14-responses">
           <div class="g6-c1-s14-response-item">
             <div class="g6-c1-s14-percentage">
-              ${weekThreeQ6OptionOne}$ of Students
+              ${weekThreeQ6OptionOne}% of Students
             </div>
             <div class="g6-c1-s14-response-text">
               When I feel safe and respected
@@ -846,7 +846,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
           <div class="g6-c1-s14-response-item">
             <div class="g6-c1-s14-percentage">
-              ${weekThreeQ6OptionTwo}$ of Students
+              ${weekThreeQ6OptionTwo}% of Students
             </div>
             <div class="g6-c1-s14-response-text">
               When I know the person well
@@ -855,7 +855,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
           <div class="g6-c1-s14-response-item">
             <div class="g6-c1-s14-percentage">
-              ${weekThreeQ6OptionThree}$ of Students
+              ${weekThreeQ6OptionThree}% of Students
             </div>
             <div class="g6-c1-s14-response-text">
               When the topic is something, I care about
@@ -864,7 +864,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
           <div class="g6-c1-s14-response-item">
             <div class="g6-c1-s14-percentage">
-              ${weekThreeQ6OptionFour}$ of Students
+              ${weekThreeQ6OptionFour}% of Students
             </div>
             <div class="g6-c1-s14-response-text">
               When I'm given time to think
@@ -873,7 +873,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
           <div class="g6-c1-s14-response-item">
             <div class="g6-c1-s14-percentage">
-              ${weekThreeQ6OptionFive}$ of Students
+              ${weekThreeQ6OptionFive}% of Students
             </div>
             <div class="g6-c1-s14-response-text">
               I'm still learning how to communicate better
@@ -1373,15 +1373,15 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
           </div>
         </div>
 
-        <div class="ninth-page-footer">
-          <div class="ninth-page-school-info">
+       <div class="ninth-page-footer-to">
+          <div class="ninth-page-school-info-to">
             ${renderSchoolInfo(schoolName, teacherName, section)}
           </div>
-          <div class="ninth-page-powered-by">
+          <div class="ninth-page-powered-by-to">
             <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
-            <div class="ninth-page-powered-by-text">
-              <div class="ninth-page-main-text">POWERED BY</div>
-              <div class="ninth-page-main-text">OPEN MY NETWORK</div>
+            <div class="ninth-page-powered-by-text-to">
+              <div class="ninth-page-main-text-to">POWERED BY</div>
+              <div class="ninth-page-main-text-to">OPEN MY NETWORK</div>
             </div>
           </div>
         </div>

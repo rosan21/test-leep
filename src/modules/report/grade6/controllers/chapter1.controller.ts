@@ -60,6 +60,10 @@ import {
   processWeek4Question5Responses,
   processWeek4Question6Responses,
   processWeek4Question7Responses,
+  processWeek4Question1Analysis,
+  processWeek4Question2Analysis,
+  processWeek4Question3Analysis,
+  processWeek4Question4Analysis,
 } from "../services/chapter1.service";
 
 // ============================================================================
@@ -173,6 +177,10 @@ export class Chapter1ReportController {
       const week4Q5Analysis = processWeek4Question5Responses(week4Query);
       const week4Q6Analysis = processWeek4Question6Responses(week4Query);
       const week4Q7Analysis = processWeek4Question7Responses(week4Query);
+      const week4Q1Analysis = processWeek4Question1Analysis(week4Query);
+      const week4Q2Analysis = processWeek4Question2Analysis(week4Query);
+      const week4Q3Analysis = processWeek4Question3Analysis(week4Query);
+      const week4Q4Analysis = processWeek4Question4Analysis(week4Query);
 
       // Consolidate all analysis results into structured format
       const consolidatedAnalysis: IAnalysisResult = {
@@ -192,6 +200,10 @@ export class Chapter1ReportController {
           ...week4Q5Analysis,
           ...week4Q6Analysis,
           ...week4Q7Analysis,
+          ...week4Q1Analysis,
+          ...week4Q2Analysis,
+          ...week4Q3Analysis,
+          ...week4Q4Analysis,
         } as IWeek4QuestionResponse,
       };
 
