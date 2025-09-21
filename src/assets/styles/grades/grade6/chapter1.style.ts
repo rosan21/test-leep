@@ -1327,4 +1327,44 @@ max-width: 900px; */
     width: 55%;
 }
 
+.ninth-page-footer-to {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 2rem;
+  }
+
+  .ninth-page-school-info-to {
+    background: #ffd700;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    color: #000;
+    font-size: 0.9rem;
+  }
+
+  .ninth-page-powered-by-to {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ninth-page-powered-by-to img {
+    height: 40px;
+  }
+
+  .ninth-page-powered-by-text-to {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.2;
+  }
+
+  .ninth-page-powered-by-text-to .ninth-page-main-text-to {
+    font-weight: bold;
+    color: #333;
+  }
+
 `;

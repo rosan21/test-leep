@@ -41,7 +41,7 @@ export const week1All = `
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question4} THEN fm.meta_value END) AS 'Question 4 Response',
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question5} THEN fm.meta_value END) AS 'Question 5 Response',
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question6} THEN fm.meta_value END) AS 'Question 6 Response',
-        MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question7} THEN fm.meta_value END) AS 'Question 7 Response'
+        MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question7} THEN fm.meta_value END) AS 'Question 7 Response',
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question8} THEN fm.meta_value END) AS 'Question 8 Response',
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question9} THEN fm.meta_value END) AS 'Question 9 Response'
     FROM 
@@ -77,7 +77,7 @@ export const week1Filter = `
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question4} THEN fm.meta_value END) AS "Question 4 Response",
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question5} THEN fm.meta_value END) AS "Question 5 Response",
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question6} THEN fm.meta_value END) AS "Question 6 Response",
-        MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question7} THEN fm.meta_value END) AS "Question 7 Response"
+        MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question7} THEN fm.meta_value END) AS "Question 7 Response",
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question8} THEN fm.meta_value END) AS "Question 8 Response",
         MAX(CASE WHEN fm.field_id = ${week1Config.fieldIds.question9} THEN fm.meta_value END) AS "Question 9 Response"
     FROM 

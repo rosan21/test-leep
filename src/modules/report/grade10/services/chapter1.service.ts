@@ -34,6 +34,9 @@ import {
   week3Question6Responses,
   // Week 4 processors
   week4Question1Responses,
+  week4Question2Responses,
+  week4Question3Responses,
+  week4Question4Responses,
   week4Question8Responses,
   week4Question9Responses,
   week4Question10Responses,
@@ -350,17 +353,52 @@ export const processWeek3Question6Responses = (
  * @param week4Query - Raw Week 4 survey data
  * @returns Complete response count breakdown for all five options
  */
-export const processWeek4Question1Responses = (
+// export const processWeek4Question1Responses = (
+//   week4Query: any[],
+// ): Partial<IWeek4QuestionResponse> => {
+//   const week4Q1Responses = week4Question1Responses(week4Query);
+
+//   // Safely extract response counts with fallback values
+//   const [, weekFourQ1OptionOne = 0] = week4Q1Responses[0] || [];
+//   const [, weekFourQ1OptionTwo = 0] = week4Q1Responses[1] || [];
+//   const [, weekFourQ1OptionThree = 0] = week4Q1Responses[2] || [];
+//   const [, weekFourQ1OptionFour = 0] = week4Q1Responses[3] || [];
+//   const [, weekFourQ1OptionFive = 0] = week4Q1Responses[4] || [];
+
+//   return {
+//     weekFourQ1OptionOne,
+//     weekFourQ1OptionTwo,
+//     weekFourQ1OptionThree,
+//     weekFourQ1OptionFour,
+//     weekFourQ1OptionFive,
+//   };
+// };
+
+const OPTION_PERCENTAGE_INDEX = 2;
+
+export const processWeek4Question1Analysis = (
   week4Query: any[],
 ): Partial<IWeek4QuestionResponse> => {
   const week4Q1Responses = week4Question1Responses(week4Query);
 
-  // Safely extract response counts with fallback values
-  const [, weekFourQ1OptionOne = 0] = week4Q1Responses[0] || [];
-  const [, weekFourQ1OptionTwo = 0] = week4Q1Responses[1] || [];
-  const [, weekFourQ1OptionThree = 0] = week4Q1Responses[2] || [];
-  const [, weekFourQ1OptionFour = 0] = week4Q1Responses[3] || [];
-  const [, weekFourQ1OptionFive = 0] = week4Q1Responses[4] || [];
+  // Extract response counts using consistent destructuring pattern
+  const responseDistribution = week4Q1Responses.map(
+    (response) => response[OPTION_PERCENTAGE_INDEX] || 0,
+  );
+  const [
+    weekFourQ1OptionOne,
+    weekFourQ1OptionTwo,
+    weekFourQ1OptionThree,
+    weekFourQ1OptionFour,
+    weekFourQ1OptionFive,
+  ] = responseDistribution;
+
+  // Identify top recommendation by sorting responses by percentage
+  const sortedResponses = [...week4Q1Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationOne = sortedResponses[0]?.[1] || "";
 
   return {
     weekFourQ1OptionOne,
@@ -368,7 +406,50 @@ export const processWeek4Question1Responses = (
     weekFourQ1OptionThree,
     weekFourQ1OptionFour,
     weekFourQ1OptionFive,
+    recommendationOne,
   };
+};
+
+export const processWeek4Question2Analysis = (
+  week4Query: any[],
+): Partial<IWeek4QuestionResponse> => {
+  const week4Q2Responses = week4Question2Responses(week4Query);
+
+  const sortedResponses = [...week4Q2Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationTwo = sortedResponses[0]?.[1] || "";
+
+  return { recommendationTwo };
+};
+
+export const processWeek4Question3Analysis = (
+  week4Query: any[],
+): Partial<IWeek4QuestionResponse> => {
+  const week4Q3Responses = week4Question3Responses(week4Query);
+
+  const sortedResponses = [...week4Q3Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationThree = sortedResponses[0]?.[1] || "";
+
+  return { recommendationThree };
+};
+
+export const processWeek4Question4Analysis = (
+  week4Query: any[],
+): Partial<IWeek4QuestionResponse> => {
+  const week4Q4Responses = week4Question4Responses(week4Query);
+
+  const sortedResponses = [...week4Q4Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationFour = sortedResponses[0]?.[1] || "";
+
+  return { recommendationFour };
 };
 
 /**
@@ -594,9 +675,9 @@ export const buildFinalResponseObject = (
     weekFourQ10OptionFive: analysisResults.week4.weekFourQ10OptionFive,
 
     // Recommendations
-    recommendationOne: analysisResults.recommendations.recommendationOne,
-    recommendationTwo: analysisResults.recommendations.recommendationTwo,
-    recommendationThree: analysisResults.recommendations.recommendationThree,
-    recommendationFour: analysisResults.recommendations.recommendationFour,
+    recommendationOne: analysisResults.week4.recommendationOne,
+    recommendationTwo: analysisResults.week4.recommendationTwo,
+    recommendationThree: analysisResults.week4.recommendationThree,
+    recommendationFour: analysisResults.week4.recommendationFour,
   };
 };

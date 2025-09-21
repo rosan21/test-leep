@@ -64,6 +64,7 @@ export const chapterOneDocumentGenerator = ({
   weekTwoQ2OptionTwo,
   weekTwoQ2OptionThree,
   weekTwoQ2OptionFour,
+  weekTwoQ2OptionFive,
 
   // Week 2 Question 5 responses
   weekTwoQ5OptionOne,
@@ -91,6 +92,7 @@ export const chapterOneDocumentGenerator = ({
   weekThreeQ2OptionTwo,
   weekThreeQ2OptionThree,
   weekThreeQ2OptionFour,
+  weekThreeQ2OptionFive,
 
   // Week 3 Question 5 responses
   weekThreeQ5OptionOne,
@@ -191,6 +193,7 @@ export const chapterOneDocumentGenerator = ({
     weekTwoQ2OptionTwo,
     weekTwoQ2OptionThree,
     weekTwoQ2OptionFour,
+    weekTwoQ2OptionFive,
 
     // Week 2 Question 5 responses
     weekTwoQ5OptionOne,
@@ -218,6 +221,7 @@ export const chapterOneDocumentGenerator = ({
     weekThreeQ2OptionTwo,
     weekThreeQ2OptionThree,
     weekThreeQ2OptionFour,
+    weekThreeQ2OptionFive,
 
     // Week 3 Question 5 responses
     weekThreeQ5OptionOne,

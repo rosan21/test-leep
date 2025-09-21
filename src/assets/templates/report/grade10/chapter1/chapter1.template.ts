@@ -837,7 +837,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
         <div class="c5-slide5-image-section">
           <img
-            src="${GRADE_10_CHAPTER_ONE_IMAGE_PATH}/leep-books.webp"
+            src="${GRADE_10_CHAPTER_ONE_IMAGE_PATH}/discover.webp"
             alt="Students working on academic resume"
           />
         </div>
@@ -1215,7 +1215,7 @@ export const getChapterOneHtmlTemplate = (params: IFinalResponseChapter1): strin
 
         <div class="c5-slide5-image-section">
           <img
-            src="${GRADE_10_CHAPTER_ONE_IMAGE_PATH}/leep-books.webp"
+            src="${GRADE_10_CHAPTER_ONE_IMAGE_PATH}/forward.webp"
             alt="Students working on academic resume"
           />
         </div>

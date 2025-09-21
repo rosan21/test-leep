@@ -32,6 +32,10 @@ import {
   week4Question5Responses,
   week4Question6Responses,
   week4Question7Responses,
+  week4Question1Responses,
+  week4Question2Responses,
+  week4Question3Responses,
+  week4Question4Responses,
 } from "../response-processors/chapter1";
 import { IAnalysisResult } from "../types/chapter1.types";
 
@@ -301,6 +305,68 @@ export const processWeek3Question8Responses = (
 // ============================================================================
 // WEEK 4 ANALYSIS FUNCTIONS
 // ============================================================================
+
+/**
+ * Extracts the primary recommendation from Week 4 Question 3
+ */
+
+const OPTION_PERCENTAGE_INDEX = 2;
+
+export const processWeek4Question1Analysis = (
+  week4Query: any[],
+): Partial<IWeek4QuestionResponse> => {
+  const week4Q1Responses = week4Question1Responses(week4Query);
+
+  const sortedResponses = [...week4Q1Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationOne = sortedResponses[0]?.[1] || "";
+
+  return { recommendationOne };
+};
+
+export const processWeek4Question2Analysis = (
+  week4Query: any[],
+): Partial<IWeek4QuestionResponse> => {
+  const week4Q2Responses = week4Question2Responses(week4Query);
+
+  const sortedResponses = [...week4Q2Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationTwo = sortedResponses[0]?.[1] || "";
+
+  return { recommendationTwo };
+};
+
+export const processWeek4Question3Analysis = (
+  week4Query: any[],
+): Partial<IWeek4QuestionResponse> => {
+  const week4Q3Responses = week4Question3Responses(week4Query);
+
+  const sortedResponses = [...week4Q3Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationThree = sortedResponses[0]?.[1] || "";
+
+  return { recommendationThree };
+};
+
+export const processWeek4Question4Analysis = (
+  week4Query: any[],
+): Partial<IWeek4QuestionResponse> => {
+  const week4Q4Responses = week4Question4Responses(week4Query);
+
+  const sortedResponses = [...week4Q4Responses].sort(
+    (a, b) => (b[OPTION_PERCENTAGE_INDEX] || 0) - (a[OPTION_PERCENTAGE_INDEX] || 0),
+  );
+
+  const recommendationFour = sortedResponses[0]?.[1] || "";
+
+  return { recommendationFour };
+};
 
 /**
  * Processes Week 4 Question 5 response distribution

@@ -34,7 +34,7 @@ export const week2 = `
          FROM ${week2Config.tables.userMeta} um
          WHERE um.user_id = i.user_id
            AND um.meta_key = "${week2Config.metaKeys.grades}"
-           AND um.meta_value LIKE CONCAT("%", ${week2Config.gradeValue}, "%")) AS "Survey Grade",
+           AND um.meta_value LIKE CONCAT("%", '${week2Config.gradeValue}', "%")) AS "Survey Grade",
        (SELECT s.sch_name FROM ${week2Config.tables.school} s 
         WHERE s.id = (
             SELECT um.meta_value FROM ${week2Config.tables.userMeta} um 
@@ -67,7 +67,7 @@ export const week2 = `
             FROM ${week2Config.tables.userMeta} um
             WHERE um.user_id = i.user_id
               AND um.meta_key = "${week2Config.metaKeys.grades}"
-              AND um.meta_value LIKE CONCAT("%", ${week2Config.gradeValue}, "%")
+              AND um.meta_value LIKE CONCAT("%", '${week2Config.gradeValue}', "%")
         )
         AND (? IS NULL OR EXISTS (
             SELECT 1

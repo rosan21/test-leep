@@ -32,11 +32,11 @@ export const week4 = `
         i.user_id AS "User ID",
         i.name AS "Name",
         MAX(CASE WHEN fm.field_id = ${week4Config.fieldIds.email} THEN fm.meta_value END) AS "Email",
-        (SELECT ${week4Config.gradeValue}
+        (SELECT '${week4Config.gradeValue}'
          FROM ${week4Config.tables.userMeta} um
          WHERE um.user_id = i.user_id
            AND um.meta_key = "${week4Config.metaKeys.grades}"
-           AND um.meta_value LIKE CONCAT("%", ${week4Config.gradeValue}, "%")) AS "Survey Grade",
+           AND um.meta_value LIKE CONCAT("%", '${week4Config.gradeValue}', "%")) AS "Survey Grade",
         (SELECT s.sch_name FROM ${week4Config.tables.school} s 
         WHERE s.id = (
             SELECT um.meta_value FROM ${week4Config.tables.userMeta} um 
@@ -71,7 +71,7 @@ export const week4 = `
             FROM ${week4Config.tables.userMeta} um
             WHERE um.user_id = i.user_id
               AND um.meta_key = "${week4Config.metaKeys.grades}"
-              AND um.meta_value LIKE CONCAT("%", ${week4Config.gradeValue}, "%")
+              AND um.meta_value LIKE CONCAT("%", '${week4Config.gradeValue}', "%")
         )
         AND (? IS NULL OR EXISTS (
           SELECT 1

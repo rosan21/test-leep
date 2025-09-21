@@ -34,4 +34,8 @@ export {
   week4Question5Responses,
   week4Question6Responses,
   week4Question7Responses,
+  week4Question1Responses,
+  week4Question2Responses,
+  week4Question3Responses,
+  week4Question4Responses,
 } from "./week4.processor";

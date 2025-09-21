@@ -35,6 +35,9 @@ export {
 // ============================================================================
 export {
   week4Question1Responses,
+  week4Question2Responses,
+  week4Question3Responses,
+  week4Question4Responses,
   week4Question8Responses,
   week4Question9Responses,
   week4Question10Responses,

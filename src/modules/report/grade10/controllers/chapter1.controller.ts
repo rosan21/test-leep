@@ -59,8 +59,11 @@ import {
   processWeek3Question5Responses,
   processWeek3Question6Responses,
   // week 4 specific
+  processWeek4Question1Analysis,
+  processWeek4Question2Analysis,
+  processWeek4Question3Analysis,
+  processWeek4Question4Analysis,
   processWeek4Question10Responses,
-  processWeek4Question1Responses,
   processWeek4Question8Responses,
   processWeek4Question9Responses,
 } from "../services/chapter1.service";
@@ -170,7 +173,11 @@ export class Chapter1ReportController {
       const week3Q6Analysis = processWeek3Question6Responses(week3Query);
 
       // Process Week 4 comprehensive analyses - time management and recommendations
-      const week4Q1Analysis = processWeek4Question1Responses(week4Query);
+      const week4Q1Analysis = processWeek4Question1Analysis(week4Query);
+      const week4Q2Analysis = processWeek4Question2Analysis(week4Query);
+      const week4Q3Analysis = processWeek4Question3Analysis(week4Query);
+      const week4Q4Analysis = processWeek4Question4Analysis(week4Query);
+
       const week4Q8Analysis = processWeek4Question8Responses(week4Query);
       const week4Q9Analysis = processWeek4Question9Responses(week4Query);
       const week4Q10Analysis = processWeek4Question10Responses(week4Query);
@@ -191,16 +198,13 @@ export class Chapter1ReportController {
         } as IWeek3QuestionResponse,
         week4: {
           ...week4Q1Analysis,
+          ...week4Q2Analysis,
+          ...week4Q3Analysis,
+          ...week4Q4Analysis,
           ...week4Q8Analysis,
           ...week4Q9Analysis,
           ...week4Q10Analysis,
         } as IWeek4QuestionResponse,
-        recommendations: {
-          recommendationOne: "",
-          recommendationTwo: "",
-          recommendationThree: "",
-          recommendationFour: "",
-        },
       };
 
       // Build final response object for PDF generation
