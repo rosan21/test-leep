@@ -9,7 +9,6 @@ import { AdminService } from "../services/admin.service";
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { logger } from "../../../core/logger/logger.service";
 import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
 
 // ==========================================
@@ -57,19 +56,6 @@ export class AdminController {
         }),
       );
     } catch (error: any) {
-      logger.error("Error approving request:", error);
-
-      if (error.statusCode) {
-        res.status(error.statusCode).json(
-          ApiResponseBuilder.error("Request approval failed", {
-            code: error.statusCode,
-            details: error.message,
-            requestId: req.params.requestId,
-          }),
-        );
-        return;
-      }
-
       next(error);
     }
   }
@@ -105,19 +91,6 @@ export class AdminController {
         .status(StatusCodes.OK)
         .json(ApiResponseBuilder.success("Request rejected successfully", result));
     } catch (error: any) {
-      logger.error("Error rejecting request:", error);
-
-      if (error.statusCode) {
-        res.status(error.statusCode).json(
-          ApiResponseBuilder.error("Request rejection failed", {
-            code: error.statusCode,
-            details: error.message,
-            requestId: req.params.requestId,
-          }),
-        );
-        return;
-      }
-
       next(error);
     }
   }
@@ -162,7 +135,6 @@ export class AdminController {
         .status(StatusCodes.OK)
         .json(ApiResponseBuilder.success("Pending requests retrieved successfully", result));
     } catch (error) {
-      logger.error("Error listing pending requests:", error);
       next(error);
     }
   }
