@@ -3,17 +3,17 @@ import { StatusCodes } from "http-status-codes";
 
 // ==========================================
 // SERVICES IMPORTS
-// ===========================================
+// ==========================================
 import { AdminService } from "../services/admin.service";
 
 // ==========================================
 // UTILS IMPORTS
-// ===========================================
+// ==========================================
 import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
 
 // ==========================================
 // SWAGGER IMPORTS
-// ===========================================
+// ==========================================
 import { Swagger } from "../../../core/swagger/decorators";
 import { SwaggerHelpers } from "../../../core/swagger/helpers";
 
@@ -22,6 +22,40 @@ import { SwaggerHelpers } from "../../../core/swagger/helpers";
  * Handles HTTP requests and delegates business logic to AdminService.
  */
 export class AdminController {
+  /**
+   * List a specific request by its ID
+   * @param req - Express request object
+   * @param res - Express response object
+   * @param next - Express next function for error handling
+   * @returns Standardized JSON response with the request details or error information
+   */
+  @Swagger({
+    path: "/api/admin/requests/:requestId",
+    method: "get",
+    summary: "Get request by ID",
+    description: "Retrieves a specific request by its ID.",
+    tags: ["Admin"],
+    requiresAuth: true,
+    parameters: [
+      SwaggerHelpers.pathParam("requestId", "string", "ID of the request to retrieve", {
+        example: "94428682-fe25-44d3-a500-cacc82903004",
+      }),
+    ],
+  })
+  static async listRequestById(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { requestId } = req.params;
+      const result = await AdminService.getRequestById(requestId);
+      res.status(result.statusCode).json(
+        ApiResponseBuilder.success("Request retrieved successfully", {
+          responseData: result.responseData,
+        }),
+      );
+    } catch (error: any) {
+      next(error);
+    }
+  }
+
   /**
    * Approve a pending request and execute it
    *
