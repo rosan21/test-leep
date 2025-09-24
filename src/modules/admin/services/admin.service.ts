@@ -34,6 +34,21 @@ interface PendingRequestsResult {
  */
 export class AdminService {
   /**
+   * Get a specific request by its ID
+   * @param requestId - The ID of the request to retrieve.
+   * @returns The request object if found.
+   */
+  static async getRequestById(requestId: string): Promise<any> {
+    const request = await PendingRequestService.getPendingRequestById(requestId);
+
+    if (!request) {
+      throw new Error("Request not found");
+    }
+
+    return request;
+  }
+
+  /**
    * Approve a pending request and execute it
    *
    * @param requestId - ID of the pending request to approve
