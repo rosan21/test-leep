@@ -13,6 +13,7 @@ const router = express.Router();
 // ============================================================================
 // ADMIN ROUTES
 // ============================================================================
+router.get("/request/:requestId", AdminController.listRequestById);
 router.get("/pending-requests", AdminController.listPendingRequests);
 router.post("/approve/:requestId", AdminController.approveRequest);
 router.post("/reject/:requestId", AdminController.rejectRequest);

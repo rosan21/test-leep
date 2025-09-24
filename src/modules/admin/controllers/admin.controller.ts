@@ -30,7 +30,7 @@ export class AdminController {
    * @returns Standardized JSON response with the request details or error information
    */
   @Swagger({
-    path: "/api/admin/requests/:requestId",
+    path: "/api/admin/request/:requestId",
     method: "get",
     summary: "Get request by ID",
     description: "Retrieves a specific request by its ID.",
