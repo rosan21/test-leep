@@ -1,10 +1,22 @@
 import { v4 as uuidv4 } from "uuid";
 
+// ============================================================================
+// QUERY IMPORTS
+// ============================================================================
+import {
+  createPendingRequestQuery,
+  approveRequestQuery,
+  rejectRequestQuery,
+  getPendingRequestByIdQuery,
+  countQuery,
+  listPendingRequestsQuery,
+  requestStatisticsQuery,
+} from "../queries";
+
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
 import { runQuery } from "../../../core/database/query";
-import { logger } from "../../../core/logger/logger.service";
 
 // ==========================================
 // TYPES IMPORTS
@@ -25,12 +37,6 @@ export class PendingRequestService {
   static async createPendingRequest(data: PendingRequestData): Promise<string> {
     const id = uuidv4();
 
-    const query = `
-      INSERT INTO pending_requests 
-        (id, method, path, params, query, body, headers, ip, original_url, status)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
-    `;
-
     const params = [
       id,
       data.method,
@@ -43,7 +49,7 @@ export class PendingRequestService {
       data.original_url,
     ];
 
-    await runQuery(query, params);
+    await runQuery(createPendingRequestQuery(), params);
     return id;
   }
 
@@ -55,13 +61,8 @@ export class PendingRequestService {
    * @returns {Promise<PendingRequestData>} - Returns the approved request data.
    */
   static async approveRequest(requestId: string): Promise<PendingRequestData> {
-    const query = `
-      UPDATE pending_requests 
-      SET status = 'APPROVED', updated_at = CURRENT_TIMESTAMP 
-      WHERE id = ? AND status = 'PENDING'
-    `;
-
-    const result = await runQuery(query, [requestId]);
+    const params = [requestId];
+    const result = await runQuery(approveRequestQuery(), params);
 
     if (result.affectedRows === 0) {
       throw new Error("Request not found or already processed");
@@ -79,13 +80,8 @@ export class PendingRequestService {
    * @returns {Promise<PendingRequestData>} - Returns the rejected request data.
    */
   static async rejectRequest(requestId: string): Promise<PendingRequestData> {
-    const query = `
-      UPDATE pending_requests 
-      SET status = 'REJECTED', updated_at = CURRENT_TIMESTAMP
-      WHERE id = ? AND status = 'PENDING'
-    `;
-
-    const result = await runQuery(query, [requestId]);
+    const params = [requestId];
+    const result = await runQuery(rejectRequestQuery(), params);
 
     if (result.affectedRows === 0) {
       throw new Error("Request not found or already processed");
@@ -102,8 +98,8 @@ export class PendingRequestService {
    * @returns {Promise<PendingRequestData>} - Returns the pending request data.
    */
   static async getPendingRequestById(requestId: string): Promise<PendingRequestData> {
-    const query = `SELECT * FROM pending_requests WHERE id = ?`;
-    const results = await runQuery(query, [requestId]);
+    const params = [requestId];
+    const results = await runQuery(getPendingRequestByIdQuery(), params);
 
     if (results.length === 0) {
       throw new Error(`Pending request with ID ${requestId} not found`);
@@ -129,23 +125,14 @@ export class PendingRequestService {
     const offset = (page - 1) * limit;
 
     // Get total count
-    const countQuery = `
-      SELECT COUNT(*) as total 
-      FROM pending_requests 
-      WHERE status = ?
-    `;
-    const countResult = await runQuery(countQuery, [status]);
+    const countParams = [status];
+    const countResult = await runQuery(countQuery(), countParams);
     const total = countResult[0].total;
 
     // Get paginated results
-    const query = `
-      SELECT * FROM pending_requests 
-      WHERE status = ?
-      ORDER BY created_at DESC
-      LIMIT ? OFFSET ?
-    `;
+    const listPendingRequestsQueryParams = [status, limit, offset];
 
-    const requests = await runQuery(query, [status, limit, offset]);
+    const requests = await runQuery(listPendingRequestsQuery(), listPendingRequestsQueryParams);
 
     return { requests, total };
   }
@@ -157,17 +144,6 @@ export class PendingRequestService {
    * @returns {Promise<any>} - Returns an object containing request statistics.
    */
   static async getRequestStatistics(): Promise<any> {
-    const query = `
-      SELECT 
-        status,
-        COUNT(*) as count,
-        DATE(created_at) as date
-      FROM pending_requests 
-      WHERE created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
-      GROUP BY status, DATE(created_at)
-      ORDER BY date DESC
-    `;
-
-    return await runQuery(query, []);
+    return await runQuery(requestStatisticsQuery(), []);
   }
 }

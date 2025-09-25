@@ -6,27 +6,9 @@ import axios from "axios";
 import { PendingRequestService } from "./pending.service";
 
 // ==========================================
-// TYPES
+// TYPES IMPORTS
 // ===========================================
-interface ApprovalResult {
-  statusCode: number;
-  responseData: any;
-}
-
-interface RejectionResult {
-  requestId: string;
-  rejectedAt: string;
-}
-
-interface PendingRequestsResult {
-  requests: any[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
-}
+import { ApprovalResult, RejectionResult, PendingRequestsResult } from "../types";
 
 /**
  * Service for handling admin operations.
