@@ -1,0 +1,30 @@
+export const grades = {
+  "grade-6": {
+    "45": "G6 - Week 1 - Workshop - Introduction (Questions)",
+    "46": "G6 - Week 2 Workshop - Building Friendship (Questions)",
+    "47": "G6 - Week 3 -Workshop - Effective Communication",
+    "48": "G6 - Week 4 - Workshop - Time Management",
+  },
+  "grade-9": {
+    "4": "Week 1 - Workshop - Introduction (Questions)",
+    "5": "Week 2 - Workshop - Cheers & Fears (Questions)",
+    "6": "Week 3 - Workshop - Freshman Journey PT 1",
+    "7": "Week 4 - Workshop - Freshman Journey PT 2",
+    "8": "Week 5 - GROWTH MINDSET",
+    "9": "Week 6 - Workshop - How to Plug in? (Questions)",
+    "10": "Week 8 - Workshop - High School Portfolio",
+    "11": "Week 9 - Workshop - My High school community?",
+    "12": "Week 10 & 11 - Workshop - Change Management",
+    "13": "Week 12 Workshop - GRIT (Questions)",
+    "14": "Week 13 & 14 - Time Management",
+    "15": "Week 15 - Workshop - Project Management Part 1",
+    "16": "Week 16 Workshop - Project Management Part 2",
+    "17": "Week 17 - Project Management Stages Part 1",
+  },
+  "grade-10": {
+    "41": "G10 - Week 1 - Workshop - Introduction (Questions)",
+    "42": "G10 - Week 2 -Workshop - Finding Your Why",
+    "43": "G10 - Week 3 Workshop - Failing Forward (Questions)",
+    "44": "G10 - Week 4 - Workshop - Growth Mindset",
+  },
+};
