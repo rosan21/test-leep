@@ -1,6 +1,6 @@
 # Report Flow
 
-## Grade 6
+## Example: Grade 6
 
 1. First the user (admin/teacher) accesses the report by navigating to <http://localhost:3000/api/report/grade-6/chapter-1>.
     - Add query params as per required. (school_id, section, teacher_name)
@@ -73,7 +73,7 @@
     }
     ```
 
-4. Admin reviews the request by clicking individually by id (<>).
+4. Admin reviews the request by clicking individually by id (<http://localhost:3000/api/admin/request/{{REPORT_REQUEST_ID}}>).
 
 5. Admin can approve or reject the request.
     - Approve API: POST: <http://localhost:3000/api/admin/approve/{{REPORT_REQUEST_ID}}>

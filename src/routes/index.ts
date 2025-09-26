@@ -12,6 +12,7 @@ import reportRouter from "../modules/report/routes";
 import accumulateRouter from "../modules/accumulate/routes";
 import nineBoxRouter from "../modules/ninebox/routes";
 import adminRouter from "../modules/admin/routes";
+import gradeRouter from "../modules/grades/routes";
 
 // ============================================================================
 // MIDDLEWARE IMPORTS
@@ -33,6 +34,7 @@ router.get("/health", rateLimiter, healthController);
 router.use("/report", authAndRequireTeacher, pendingMiddleware, reportRouter);
 router.use("/accumulate", authAndRequireTeacher, accumulateRouter);
 router.use("/nine-box", authAndRequireTeacher, nineBoxRouter);
+router.use("/grades", authAndRequireTeacher, gradeRouter);
 
 // Admin-only routes
 router.use("/admin", authAndRequireAdmin, adminRouter);
