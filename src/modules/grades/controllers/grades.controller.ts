@@ -45,11 +45,8 @@ export class GradesController {
   static async listAllGrades(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const result = await GradesService.getAllGrades();
-      res.status(StatusCodes.OK).json(
-        ApiResponseBuilder.success("Grades retrieved successfully", {
-          responseData: result,
-        }),
-      );
+      const responseData = ApiResponseBuilder.success("Grades retrieved successfully", result);
+      res.status(StatusCodes.OK).json(responseData);
     } catch (error: any) {
       next(error);
     }
@@ -79,11 +76,11 @@ export class GradesController {
     try {
       const { grade } = req.params;
       const result = await GradesService.getGradeDetails(grade as GradeKey);
-      res.status(StatusCodes.OK).json(
-        ApiResponseBuilder.success("Grade details retrieved successfully", {
-          responseData: result,
-        }),
+      const responseData = ApiResponseBuilder.success(
+        "Grade details retrieved successfully",
+        result,
       );
+      res.status(StatusCodes.OK).json(responseData);
     } catch (error: any) {
       next(error);
     }

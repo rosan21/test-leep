@@ -13,7 +13,7 @@ const router = express.Router();
 // ============================================================================
 // GRADES ROUTES
 // ============================================================================
-router.get("/grades", GradesController.listAllGrades);
-router.get("/grades/:grade", GradesController.getGradeDetails);
+router.get("/", GradesController.listAllGrades);
+router.get("/:grade", GradesController.getGradeDetails);
 
 export default router;
