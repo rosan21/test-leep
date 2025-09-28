@@ -38,19 +38,20 @@ export class AdminController {
     requiresAuth: true,
     parameters: [
       SwaggerHelpers.pathParam("requestId", "string", "ID of the request to retrieve", {
-        example: "94428682-fe25-44d3-a500-cacc82903004",
+        example: "cd82114d-6153-4ec8-ba8c-14d1c59a279c",
       }),
     ],
   })
   static async listRequestById(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
+      const startTime = Date.now();
       const { requestId } = req.params;
       const result = await AdminService.getRequestById(requestId);
-      res.status(result.statusCode).json(
-        ApiResponseBuilder.success("Request retrieved successfully", {
-          responseData: result.responseData,
-        }),
-      );
+      const processingTime = Date.now() - startTime;
+      const responseData = ApiResponseBuilder.success("Request retrieved successfully", result, {
+        processingTime,
+      });
+      res.status(StatusCodes.OK).json(responseData);
     } catch (error: any) {
       next(error);
     }
