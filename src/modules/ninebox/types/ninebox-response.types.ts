@@ -40,3 +40,54 @@ export type UserResponse = {
 export type CoordinatesMap = {
   [key: string]: { userId: number; email: string; name: string }[];
 };
+
+/**
+ * Represents the data structure for a specific week in the Nine Box survey system.
+ */
+export type WeekData = {
+  formId: number;
+  fields: {
+    question3: number;
+    question4: number;
+  };
+};
+
+/**
+ * Represents the data structure for a specific chapter in the Nine Box survey system.
+ */
+export type ChapterData = {
+  forms: {
+    [weekKey: string]: WeekData;
+  };
+};
+
+/**
+ * Represents the data structure for the Nine Box survey configuration.
+ */
+export type NineBoxConfig = {
+  tables: {
+    items: string;
+    itemMetas: string;
+    userMeta: string;
+    users: string;
+  };
+  chapters: {
+    [chapterNumber: number]: ChapterData;
+  };
+  metaKeys: {
+    grades: string;
+    schoolName: string;
+  };
+  gradeValue: string;
+};
+
+export interface ChapterDataResult {
+  allForms: number[];
+  allQuestion3Fields: number[];
+  allQuestion4Fields: number[];
+  weekColumns: {
+    week: string;
+    q3Select: string;
+    q4Select: string;
+  }[];
+}
