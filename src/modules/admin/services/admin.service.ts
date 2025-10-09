@@ -31,7 +31,7 @@ export class AdminService {
   }
 
   /**
-   * Approve a pending request and execute it
+   * Approve a pending request and execute it transactionally
    *
    * @param requestId - ID of the pending request to approve
    * @param baseUrl - Base URL of the application for constructing full request URLs
@@ -41,16 +41,26 @@ export class AdminService {
     requestId: string,
     baseUrl: string,
   ): Promise<ApprovalResult> {
-    // 1. Validate and get the pending request
-    const pendingRequest = await this.validatePendingRequest(requestId);
+    try {
+      // 1. Validate and get the pending request
+      const pendingRequest = await this.validatePendingRequest(requestId);
 
-    // 2. Approve the request
-    await PendingRequestService.approveRequest(requestId);
+      // 2. Execute the original request first
+      let result: ApprovalResult;
+      try {
+        result = await this.executeOriginalRequest(pendingRequest, baseUrl);
+      } catch (error) {
+        // Do not approve if execution fails
+        throw error;
+      }
 
-    // 3. Execute the original request
-    const result = await this.executeOriginalRequest(pendingRequest, baseUrl);
+      // 3. Approve the request only if execution succeeds
+      await PendingRequestService.approveRequest(requestId);
 
-    return result;
+      return result;
+    } catch (error: any) {
+      throw new Error(`Failed to approve and execute request: ${error.message}`);
+    }
   }
 
   /**
