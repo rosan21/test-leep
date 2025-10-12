@@ -24,8 +24,8 @@ export const appConfig = {
   jwt: {
     algorithm: process.env.JWT_ALGORITHM || "RS256",
     allowedAlgorithms: [process.env.JWT_ALGORITHM || "RS256"] as jwt.Algorithm[],
-    private_key: process.env.JWT_PRIVATE_KEY || "",
-    public_key: process.env.JWT_PUBLIC_KEY || "",
+    private_key: process.env.JWT_PRIVATE_KEY?.replace(/\\n/g, "\n") || "",
+    public_key: process.env.JWT_PUBLIC_KEY?.replace(/\\n/g, "\n") || "",
   },
 
   // Mail server settings
