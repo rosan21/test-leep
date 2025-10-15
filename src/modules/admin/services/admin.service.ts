@@ -49,7 +49,7 @@ export class AdminService {
       let result: ApprovalResult;
       try {
         result = await this.executeOriginalRequest(pendingRequest, baseUrl);
-      } catch (error) {
+      } catch (error: any) {
         // Do not approve if execution fails
         throw error;
       }
@@ -152,13 +152,16 @@ export class AdminService {
     pendingRequest: any,
     baseUrl: string,
   ): Promise<ApprovalResult> {
-    const fullUrl = `${baseUrl}${pendingRequest.original_url}`;
+    const originalUrl: string = pendingRequest.original_url || "";
+    const urlWithoutQuery = originalUrl.split("?")[0];
+    const fullUrl = `${baseUrl}${urlWithoutQuery}`;
+    const parsedQuery = this.safeJsonParse(pendingRequest.query);
 
     try {
       const axiosResponse = await axios({
         method: pendingRequest.method.toLowerCase(),
         url: fullUrl,
-        params: this.safeJsonParse(pendingRequest.query),
+        params: parsedQuery,
         data: this.safeJsonParse(pendingRequest.body),
         headers: {
           ...this.safeJsonParse(pendingRequest.headers),
@@ -171,7 +174,7 @@ export class AdminService {
         statusCode: axiosResponse.status,
         responseData: axiosResponse.data,
       };
-    } catch (error) {
+    } catch (error: any) {
       throw new Error("Failed to execute original request");
     }
   }
