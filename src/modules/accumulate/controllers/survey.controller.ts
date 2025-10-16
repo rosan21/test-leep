@@ -130,11 +130,21 @@ export class SurveyController {
 
       const processingTime = Date.now() - startTime;
 
-      const responseData = ApiResponseBuilder.success(
-        "Survey data fetched and transformed successfully",
-        transformedData,
-        { processingTime, totalRecords: surveyData.length },
-      );
+      const hasSubmissions = surveyData.length > 0;
+      const message = hasSubmissions
+        ? "Survey data fetched and transformed successfully"
+        : "No submissions found for the selected school and grade for this survey.";
+
+      const responseData = ApiResponseBuilder.success(message, transformedData, {
+        processingTime,
+        totalRecords: surveyData.length,
+        filters: {
+          school_id: filters.school_id,
+          grade: filters.grade,
+          form_id: filters.form_id,
+        },
+        hasSubmissions,
+      });
 
       res.status(StatusCodes.OK).json(responseData);
     } catch (error) {
@@ -179,11 +189,20 @@ export class SurveyController {
 
       const processingTime = Date.now() - startTime;
 
-      const responseData = ApiResponseBuilder.success(
-        "Survey data with metadata fetched successfully",
-        result,
-        { processingTime },
-      );
+      const hasSubmissions = result.data.length > 0;
+      const message = hasSubmissions
+        ? "Survey data with metadata fetched successfully"
+        : "No submissions found for the selected school and grade for this survey. Returning empty result set.";
+
+      const responseData = ApiResponseBuilder.success(message, result, {
+        processingTime,
+        filters: {
+          school_id: filters.school_id,
+          grade: filters.grade,
+          form_id: filters.form_id,
+        },
+        hasSubmissions,
+      });
 
       res.status(StatusCodes.OK).json(responseData);
     } catch (error) {
