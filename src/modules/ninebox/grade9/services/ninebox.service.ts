@@ -1,316 +1,45 @@
-import { nineBoxConfig } from "../../utils/constants";
-import { getChapterData, validateChapters } from "../../utils/helpers";
+// ============================================================================
+// TYPES IMPORTS
+// ============================================================================
+import { UserResponse, CoordinatesMap } from "../../types";
 
 /**
- * Generates a dynamic SQL query for the Nine Box report based on selected chapters.
- * @param chapters - Array of consecutive chapter numbers to include in the report (e.g., [1, 2, 3])
- * @returns SQL query string
+ * Service class for processing nine-box responses.
  */
-export function generateNineBoxQuery(chapters: number[]): string {
-  // Validate chapters first
-  validateChapters(chapters);
-  const chapterData = getChapterData(chapters);
-  const { allForms, allQuestion3Fields, allQuestion4Fields, weekColumns } = chapterData;
+export class NineBoxService {
+  /**
+   * Processes the user response to organize users by their coordinates.
+   * @param response - Array of user responses containing user details and their coordinates.
+   * @returns An object mapping coordinates to arrays of user details.
+   * @description
+   * This function takes an array of user responses, extracts the user ID, email, name,
+   * and coordinates from each response, and organizes them into a structured object.
+   * Each coordinate (e.g., "A0", "A1", etc.) is a key in the resulting object,
+   * with each key containing an array of user details for that coordinate.
+   * The function initializes the result object with predefined coordinate keys,
+   * ensuring that even if no users are assigned to a coordinate, it will still be present
+   * in the result with an empty array.
+   */
+  static async processCoordinates(response: UserResponse[]): Promise<CoordinatesMap> {
+    // Define the coordinate keys we expect
+    const coordinates = ["A0", "A1", "A2", "B0", "B1", "B2", "C0", "C1", "C2"];
 
-  // Generate week column selections
-  const weekSelections = weekColumns
-    .map(
-      (col) =>
-        `        ${col.q3Select} AS "${col.week} Question 3 Response",\n        ${col.q4Select} AS "${col.week} Question 4 Response"`,
-    )
-    .join(",\n");
+    // Initialize the result object with empty arrays for each coordinate
+    const result: CoordinatesMap = coordinates.reduce((acc, coord) => {
+      acc[coord] = [];
+      return acc;
+    }, {} as CoordinatesMap);
 
-  // Generate form and field lists for conditions
-  const formIdList = allForms.join(", ");
-  const q3FieldList = allQuestion3Fields.join(", ");
-  const q4FieldList = allQuestion4Fields.join(", ");
+    // Iterate through the response to populate the result object
+    for (const user of response) {
+      const { "User ID": userId, Email: email, Name: name, Coordinates: coord } = user;
 
-  return `
-SELECT 
-    i.user_id AS "User ID",
-    i.name AS "Name",
-    u.user_email AS "Email", 
+      // Check if the coordinate exists in our predefined keys
+      if (result[coord]) {
+        result[coord].push({ userId, email, name });
+      }
+    }
 
-    -- Week responses for selected chapters
-${weekSelections},
-    
-    -- Total counts for Question 3 responses across ALL SELECTED CHAPTERS (DYNAMIC)
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q3FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'a' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q3_Count_a",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q3FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'b' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q3_Count_b",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q3FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'c' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q3_Count_c",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q3FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'd' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q3_Count_d",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q3FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'e' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q3_Count_e",
-
-    -- Total counts for Question 4 responses across ALL SELECTED CHAPTERS (DYNAMIC)
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q4FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'a' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q4_Count_a",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q4FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'b' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q4_Count_b",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q4FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'c' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q4_Count_c",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q4FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'd' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q4_Count_d",
-    SUM(CASE 
-            WHEN i.form_id IN (${formIdList}) 
-                 AND fm.field_id IN (${q4FieldList}) 
-                 AND LEFT(fm.meta_value, 1) = 'e' 
-            THEN 1 
-            ELSE 0 
-        END) AS "Q4_Count_e",
-
-    -- School Engagement logic across ALL SELECTED CHAPTERS (DYNAMIC)
-    CASE 
-        WHEN SUM(CASE 
-                    WHEN i.form_id IN (${formIdList}) 
-                         AND fm.field_id IN (${q3FieldList}) 
-                         AND LEFT(fm.meta_value, 1) = 'e' 
-                    THEN 1 
-                    ELSE 0 
-                END) > 
-             GREATEST(
-                 SUM(CASE 
-                         WHEN i.form_id IN (${formIdList}) 
-                              AND fm.field_id IN (${q3FieldList}) 
-                              AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                         THEN 1 
-                         ELSE 0 
-                     END),
-                 SUM(CASE 
-                         WHEN i.form_id IN (${formIdList}) 
-                              AND fm.field_id IN (${q3FieldList}) 
-                              AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                         THEN 1 
-                         ELSE 0 
-                     END)
-             ) 
-        THEN 'A'
-        WHEN SUM(CASE 
-                    WHEN i.form_id IN (${formIdList}) 
-                         AND fm.field_id IN (${q3FieldList}) 
-                         AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                    THEN 1 
-                    ELSE 0 
-                END) >= 
-             SUM(CASE 
-                    WHEN i.form_id IN (${formIdList}) 
-                         AND fm.field_id IN (${q3FieldList}) 
-                         AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                    THEN 1 
-                    ELSE 0 
-                END) 
-        THEN 'B'
-        ELSE 'C'
-    END AS "School Engagement",
-
-    -- Social-Emotional Learning logic across ALL SELECTED CHAPTERS (DYNAMIC)
-    CASE 
-        WHEN SUM(CASE 
-                    WHEN i.form_id IN (${formIdList}) 
-                         AND fm.field_id IN (${q4FieldList}) 
-                         AND LEFT(fm.meta_value, 1) = 'e' 
-                    THEN 1 
-                    ELSE 0 
-                END) > 
-             GREATEST(
-                 SUM(CASE 
-                         WHEN i.form_id IN (${formIdList}) 
-                              AND fm.field_id IN (${q4FieldList}) 
-                              AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                         THEN 1 
-                         ELSE 0 
-                     END),
-                 SUM(CASE 
-                         WHEN i.form_id IN (${formIdList}) 
-                              AND fm.field_id IN (${q4FieldList}) 
-                              AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                         THEN 1 
-                         ELSE 0 
-                     END)
-             ) 
-        THEN 2
-        WHEN SUM(CASE 
-                    WHEN i.form_id IN (${formIdList}) 
-                         AND fm.field_id IN (${q4FieldList}) 
-                         AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                    THEN 1 
-                    ELSE 0 
-                END) >= 
-             SUM(CASE 
-                    WHEN i.form_id IN (${formIdList}) 
-                         AND fm.field_id IN (${q4FieldList}) 
-                         AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                    THEN 1 
-                    ELSE 0 
-                END) 
-        THEN 1
-        ELSE 0
-    END AS "Social-Emotional Learning",
-
-    -- Coordinates column (DYNAMIC - uses the same logic as above)
-    CONCAT(
-        CASE 
-            WHEN SUM(CASE 
-                        WHEN i.form_id IN (${formIdList}) 
-                             AND fm.field_id IN (${q3FieldList}) 
-                             AND LEFT(fm.meta_value, 1) = 'e' 
-                        THEN 1 
-                        ELSE 0 
-                    END) > 
-                 GREATEST(
-                     SUM(CASE 
-                             WHEN i.form_id IN (${formIdList}) 
-                                  AND fm.field_id IN (${q3FieldList}) 
-                                  AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                             THEN 1 
-                             ELSE 0 
-                         END),
-                     SUM(CASE 
-                             WHEN i.form_id IN (${formIdList}) 
-                                  AND fm.field_id IN (${q3FieldList}) 
-                                  AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                             THEN 1 
-                             ELSE 0 
-                         END)
-                 ) 
-            THEN 'A'
-            WHEN SUM(CASE 
-                        WHEN i.form_id IN (${formIdList}) 
-                             AND fm.field_id IN (${q3FieldList}) 
-                             AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                        THEN 1 
-                        ELSE 0 
-                    END) >= 
-                 SUM(CASE 
-                        WHEN i.form_id IN (${formIdList}) 
-                             AND fm.field_id IN (${q3FieldList}) 
-                             AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                        THEN 1 
-                        ELSE 0 
-                    END) 
-            THEN 'B'
-            ELSE 'C'
-        END,
-        CASE 
-            WHEN SUM(CASE 
-                        WHEN i.form_id IN (${formIdList}) 
-                             AND fm.field_id IN (${q4FieldList}) 
-                             AND LEFT(fm.meta_value, 1) = 'e' 
-                        THEN 1 
-                        ELSE 0 
-                    END) > 
-                 GREATEST(
-                     SUM(CASE 
-                             WHEN i.form_id IN (${formIdList}) 
-                                  AND fm.field_id IN (${q4FieldList}) 
-                                  AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                             THEN 1 
-                             ELSE 0 
-                         END),
-                     SUM(CASE 
-                             WHEN i.form_id IN (${formIdList}) 
-                                  AND fm.field_id IN (${q4FieldList}) 
-                                  AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                             THEN 1 
-                             ELSE 0 
-                         END)
-                 ) 
-            THEN '2'
-            WHEN SUM(CASE 
-                        WHEN i.form_id IN (${formIdList}) 
-                             AND fm.field_id IN (${q4FieldList}) 
-                             AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
-                        THEN 1 
-                        ELSE 0 
-                    END) >= 
-                 SUM(CASE 
-                        WHEN i.form_id IN (${formIdList}) 
-                             AND fm.field_id IN (${q4FieldList}) 
-                             AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
-                        THEN 1 
-                        ELSE 0 
-                    END) 
-            THEN '1'
-            ELSE '0'
-        END
-    ) AS "Coordinates",
-
-    -- Additional metadata
-    '${chapters.join(",")}' AS "Selected Chapters"
-FROM 
-    ${nineBoxConfig.tables.items} i
-JOIN 
-    ${nineBoxConfig.tables.itemMetas} fm ON i.id = fm.item_id
-JOIN 
-    ${nineBoxConfig.tables.users} u ON i.user_id = u.ID 
-WHERE 
-    i.form_id IN (${formIdList})
-    AND EXISTS (
-        SELECT 1 
-        FROM ${nineBoxConfig.tables.userMeta} um 
-        WHERE um.user_id = i.user_id 
-          AND um.meta_key = "${nineBoxConfig.metaKeys.schoolName}" 
-          AND um.meta_value = ?
-    )
-    AND EXISTS (
-        SELECT 1 
-        FROM ${nineBoxConfig.tables.userMeta} um 
-        WHERE um.user_id = i.user_id 
-          AND um.meta_key = "${nineBoxConfig.metaKeys.grades}" 
-          AND um.meta_value LIKE CONCAT("%", '${nineBoxConfig.gradeValue}', "%")
-    )
-GROUP BY 
-    i.user_id, i.name, u.user_email
-ORDER BY 
-    i.user_id;
-`;
+    return result;
+  }
 }

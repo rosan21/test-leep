@@ -1,5 +1,5 @@
 // Example usage in your controller or service
-import { generateNineBoxQuery } from "../services/ninebox.service";
+import { generateNineBoxQuery } from "../queries/ninebox.query";
 import { Request, Response, NextFunction } from "express";
 
 export const testController = async (req: Request, res: Response, next: NextFunction) => {
