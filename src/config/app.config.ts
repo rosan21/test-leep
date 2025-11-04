@@ -1,13 +1,6 @@
 import os from "os";
 import jwt from "jsonwebtoken";
 
-const getKey = (envVar: string | undefined, keyName: string): string => {
-  if (envVar) {
-    return envVar.replace(/\\n/g, "\n").trim();
-  }
-  throw new Error(`No valid ${keyName} found`);
-};
-
 export const appConfig = {
   // Environment settings
   node_env: process.env.NODE_ENV || "development",
@@ -31,8 +24,8 @@ export const appConfig = {
   jwt: {
     algorithm: process.env.JWT_ALGORITHM || "RS256",
     allowedAlgorithms: [process.env.JWT_ALGORITHM || "RS256"] as jwt.Algorithm[],
-    private_key: getKey(process.env.JWT_PRIVATE_KEY, "private key"),
-    public_key: getKey(process.env.JWT_PUBLIC_KEY, "public key"),
+    private_key: process.env.JWT_PRIVATE_KEY?.replace(/\\n/g, "\n") || "",
+    public_key: process.env.JWT_PUBLIC_KEY?.replace(/\\n/g, "\n") || "",
   },
 
   // Mail server settings

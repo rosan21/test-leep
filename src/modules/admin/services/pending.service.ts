@@ -68,8 +68,8 @@ export class PendingRequestService {
       throw new Error("Request not found or already processed");
     }
 
-    // logger.info(`Request ${requestId} approved successfully`);
-    return this.getPendingRequestById(requestId);
+    const approved = await this.getPendingRequestById(requestId);
+    return approved;
   }
 
   /**

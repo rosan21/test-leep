@@ -85,11 +85,24 @@ export class AdminController {
 
       const result = await AdminService.approveAndExecuteRequest(requestId, baseUrl);
 
-      res.status(result.statusCode).json(
-        ApiResponseBuilder.success("Request approved and processed successfully", {
-          responseData: result.responseData,
-        }),
-      );
+      const successMessage = result.responseData.message;
+      const successData = result.responseData.data;
+
+      const response = ApiResponseBuilder.success(successMessage, successData, {
+        ...result.responseData.meta,
+      });
+
+      res.status(StatusCodes.OK).json(response);
+    } catch (error: any) {
+      next(error);
+    }
+  }
+
+  /**
+   * Reject a pending request
+   *
+   * @param req - Express request object
+   * @param res - Express response object
     } catch (error: any) {
       next(error);
     }
