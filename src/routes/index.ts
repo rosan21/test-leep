@@ -33,7 +33,7 @@ router.get("/health", rateLimiter, healthController);
 // Admin and teacher routes
 router.use("/report", authAndRequireTeacher, pendingMiddleware, reportRouter);
 router.use("/accumulate", authAndRequireTeacher, accumulateRouter);
-router.use("/nine-box", nineBoxRouter);
+router.use("/ninebox", authAndRequireTeacher, nineBoxRouter);
 router.use("/grades", authAndRequireTeacher, gradeRouter);
 
 // Admin-only routes

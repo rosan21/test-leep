@@ -1,5 +1,12 @@
-import { nineBoxConfig } from "./constants";
+// ============================================================================
+// TYPES IMPORTS
+// ============================================================================
 import { ChapterDataResult } from "../types/ninebox-response.types";
+
+// ============================================================================
+// CONSTANTS IMPORTS
+// ============================================================================
+import { nineBoxConfig } from "./constants";
 
 /**
  * Validates that the specified chapters exist in the Nine Box configuration.
