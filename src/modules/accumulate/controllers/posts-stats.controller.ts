@@ -15,6 +15,7 @@ import { PostStatsService } from "../services/posts-stats.service";
 // UTILS IMPORTS
 // ============================================================================
 import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import getSchoolName from "../../../shared/utils/get_school_name.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
@@ -73,26 +74,33 @@ export class PostStatsController {
             total_posts: { type: "integer", example: 20 },
           }),
         ),
-        example: [
-          {
-            month_key: "2024-10",
-            month_label: "Oct 2024",
-            user_type: "Administrators",
-            total_posts: 0,
+        example: {
+          success: true,
+          message: "Post statistics retrieved successfully",
+          data: [
+            {
+              month_key: "2024-10",
+              month_label: "Oct 2024",
+              user_type: "Administrators",
+              total_posts: 0,
+            },
+            {
+              month_key: "2024-10",
+              month_label: "Oct 2024",
+              user_type: "Teachers",
+              total_posts: 0,
+            },
+            {
+              month_key: "2024-10",
+              month_label: "Oct 2024",
+              user_type: "Students",
+              total_posts: 0,
+            },
+          ],
+          metadata: {
+            processingTime: 45.2,
           },
-          {
-            month_key: "2024-10",
-            month_label: "Oct 2024",
-            user_type: "Teachers",
-            total_posts: 0,
-          },
-          {
-            month_key: "2024-10",
-            month_label: "Oct 2024",
-            user_type: "Students",
-            total_posts: 0,
-          },
-        ],
+        },
       }),
       SwaggerHelpers.response(400, "Invalid request or parameters"),
       SwaggerHelpers.response(500, "Internal server error"),
@@ -119,10 +127,11 @@ export class PostStatsController {
         );
       }
 
-      // TODO: Extract school info from filters.school_id or request context
-      // For now using hardcoded values as in original code
-      const schoolId = filters.school_id || "SCH001";
-      const schoolName = "ABC High School"; // This should come from school lookup
+      if (!filters.school_id) {
+        throw new Error("Missing required parameter: school_id");
+      }
+      const schoolId = Number(filters.school_id);
+      const schoolName = await getSchoolName(schoolId);
 
       const chartData = await PostStatsService.getPostStatsChart(filters, schoolId, schoolName);
       const processingTime = Date.now() - startTime;

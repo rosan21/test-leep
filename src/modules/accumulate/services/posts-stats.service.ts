@@ -9,6 +9,11 @@ import { postStats } from "../queries";
 import { runQuery } from "../../../core/database/query";
 
 // ============================================================================
+// CACHING IMPORTS
+// ============================================================================
+import { CacheService } from "../../../core/cache/cache.service";
+
+// ============================================================================
 // TYPES IMPORTS
 // ============================================================================
 import {
@@ -23,6 +28,9 @@ import {
  * Service class for handling post statistics business logic
  */
 export class PostStatsService {
+  private static readonly CACHE_TTL = 600; // 10 minutes
+  private static readonly OPERATION = "posts-stats";
+
   /**
    * Retrieves post statistics based on provided filters
    *
@@ -32,23 +40,49 @@ export class PostStatsService {
    */
   static async getPostStats(filters: IPostStatsFilterParams): Promise<IApiForumData[]> {
     try {
-      // Prepare parameters array for the query
-      // Format: ['2024-09-01', '2025-06-01', '9']
-      const params = [
-        filters.startDate, // For start date filter
-        filters.endDate, // For end date filter
-        filters.school_id, // For school filter
-      ];
+      const cacheKey = CacheService.generateKey({
+        operation: this.OPERATION,
+        filters,
+        version: "v1",
+      });
 
-      // Execute the query with the parameters
-      const postStatsData = await runQuery(postStats(), params);
+      const cachedData = await CacheService.get<IApiForumData[]>(cacheKey);
 
-      return postStatsData as IApiForumData[];
+      return cachedData
+        ? cachedData
+        : await (async () => {
+            await CacheService.deleteByPattern(`*:${this.OPERATION}:*`);
+            const postStats = await this.fetchStatsFromDatabase(filters);
+            await CacheService.set(cacheKey, postStats, { ttl: this.CACHE_TTL });
+            return postStats;
+          })();
     } catch (error) {
       throw new Error(
         `Failed to fetch post statistics: ${error instanceof Error ? error.message : "Unknown error"}`,
       );
     }
+  }
+
+  /**
+   * Fetches statistics from database
+   *
+   * @param filters - Filter parameters for posts stats query
+   * @returns {Promise<IApiForumData[]>} - Promise resolving to posts statistics data
+   */
+  private static async fetchStatsFromDatabase(
+    filters: IPostStatsFilterParams,
+  ): Promise<IApiForumData[]> {
+    // Prepare parameters array for the query
+    // Format: ['2024-09-01', '2025-06-01', '9']
+    const params = [
+      filters.startDate, // For start date filter
+      filters.endDate, // For end date filter
+      filters.school_id, // For school filter
+    ];
+
+    // Execute the query with the parameters
+    const postStatsData = await runQuery(postStats(), params);
+    return postStatsData as IApiForumData[];
   }
 
   /**
@@ -91,8 +125,8 @@ export class PostStatsService {
    */
   static transformForumDataToChartJs(
     apiData: IApiForumData[],
-    schoolId: string,
-    schoolName?: string,
+    schoolId: number,
+    schoolName: string,
   ): IChartJsFormat {
     // Extract unique months and user types
     const uniqueMonths = [...new Set(apiData.map((item) => item.month_key))].sort();
@@ -120,7 +154,7 @@ export class PostStatsService {
     // Return the Chart.js formatted object
     return {
       school_id: schoolId,
-      school_name: schoolName || "Unknown School",
+      school_name: schoolName,
       chart: "forumPosts",
       labels,
       data,
@@ -137,8 +171,8 @@ export class PostStatsService {
    */
   static async getPostStatsChart(
     filters: IPostStatsFilterParams,
-    schoolId: string,
-    schoolName?: string,
+    schoolId: number,
+    schoolName: string,
   ): Promise<IChartJsFormat> {
     try {
       const apiData = await this.getPostStats(filters);

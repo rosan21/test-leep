@@ -23,6 +23,7 @@ import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.s
 // ============================================================================
 import { runQuery } from "../../../../core/database/query";
 import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
+import getSchoolName from "../../../../shared/utils/get_school_name.util";
 
 // ============================================================================
 // SERVICE IMPORTS
@@ -113,8 +114,7 @@ export class Chapter3ReportController {
         runQuery(week13and14, [school_id, section, section]),
       ]);
 
-      const schoolName =
-        week10and11Query.length > 0 ? week10and11Query[0]["School Name"] : "Unknown";
+      const schoolName = await getSchoolName(school_id);
 
       // Process Week 10&11 Analysis
       const {
@@ -270,7 +270,7 @@ export class Chapter3ReportController {
         saveToFile: false,
       });
 
-      const folderName = `reports/school=${school_id}/grade=9${section ? `/section/${section}` : ""}/chapter=3`;
+      const folderName = `reports/school=${school_id}/grade=9${section ? `/section=${section}` : ""}/chapter=3`;
       const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
 
       // Calculate processing time for performance monitoring

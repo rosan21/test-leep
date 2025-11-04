@@ -33,51 +33,70 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     teacherName,
     section,
 
+    // Week 10 & 11 Question 1 responses
     weekTenAndElevenQ1OptionOne,
     weekTenAndElevenQ1OptionTwo,
     weekTenAndElevenQ1OptionThree,
     weekTenAndElevenQ1OptionFour,
     weekTenAndElevenQ1OptionFive,
+
+    // Week 10 & 11 Question 2 responses
     weekTenAndElevenQ2OptionOne,
     weekTenAndElevenQ2OptionTwo,
     weekTenAndElevenQ2OptionThree,
     weekTenAndElevenQ2OptionFour,
     weekTenAndElevenQ2OptionFive,
+
+    // Week 10 & 11 Question 6 responses
     weekTenAndElevenQ6OptionOne,
     weekTenAndElevenQ6OptionTwo,
     weekTenAndElevenQ6OptionThree,
     weekTenAndElevenQ6OptionFour,
     weekTenAndElevenQ6OptionFive,
+
+    // Week 12 Question 1 responses
     weekTwelveQ1OptionOne,
     weekTwelveQ1OptionTwo,
     weekTwelveQ1OptionThree,
     weekTwelveQ1OptionFour,
     weekTwelveQ1OptionFive,
+
+    // Week 12 Question 5 responses
     weekTwelveQ5OptionOne,
     weekTwelveQ5OptionTwo,
     weekTwelveQ5OptionThree,
     weekTwelveQ5OptionFour,
     weekTwelveQ5OptionFive,
+
+    // Week 13 & 14 Question 1 responses
     weekThirteenAndFourteenQ1OptionOne,
     weekThirteenAndFourteenQ1OptionTwo,
     weekThirteenAndFourteenQ1OptionThree,
     weekThirteenAndFourteenQ1OptionFour,
     weekThirteenAndFourteenQ1OptionFive,
+
+    // Week 13 & 14 Question 2 responses
     weekThirteenAndFourteenQ2OptionOne,
     weekThirteenAndFourteenQ2OptionTwo,
     weekThirteenAndFourteenQ2OptionThree,
     weekThirteenAndFourteenQ2OptionFour,
     weekThirteenAndFourteenQ2OptionFive,
+
+    // Week 13 & 14 Question 3 responses
     weekThirteenAndFourteenQ3OptionOne,
     weekThirteenAndFourteenQ3OptionTwo,
     weekThirteenAndFourteenQ3OptionThree,
     weekThirteenAndFourteenQ3OptionFour,
     weekThirteenAndFourteenQ3OptionFive,
+
+    // Week 13 & 14 Question 8 responses
     weekThirteenAndFourteenQ8OptionOne,
     weekThirteenAndFourteenQ8OptionTwo,
     weekThirteenAndFourteenQ8OptionThree,
     weekThirteenAndFourteenQ8OptionFour,
     weekThirteenAndFourteenQ8OptionFive,
+
+    // Recommendations
     recommendationOne,
     recommendationTwo,
     recommendationThree,
@@ -95,7 +114,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
   const weekThirteenAndFourteenQ8meterImage = meterImage(weekThirteenAndFourteenQ8);
 
   return `
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -133,7 +152,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
 
           <!-- School name at bottom -->
           <div class="data_div_bottom">
-            <div class="school_name">${renderSchoolInfo(schoolName, teacherName, section)}</div>
+            <div class="school_name">
+              ${renderSchoolInfo(schoolName, teacherName, section)}
+            </div>
           </div>
         </div>
       </div>
@@ -171,9 +192,10 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <h3 class="phase_title green">ASSIMILATION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to helps students create a plan to make their transition from middle school
-              to high school smooth and successful, giving them the support and skills they need to
-              start their journey confidence!
+              Designed to helps students create a plan to make their transition
+              from middle school to high school smooth and successful, giving
+              them the support and skills they need to start their journey
+              confidence!
             </div>
           </div>
 
@@ -183,8 +205,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <h3 class="phase_title orange">EXPLORATION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to introduce, teach, and explore different types of post-secondary options
-              for students, helping them discover the best paths for their future after high school.
+              Designed to introduce, teach, and explore different types of
+              post-secondary options for students, helping them discover the
+              best paths for their future after high school.
             </div>
           </div>
 
@@ -194,9 +217,10 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <h3 class="phase_title green">INTERACTION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to boost students' preparation, engagement, and confidence when interacting
-              with colleges and employers, ensuring they feel ready and self-assured as they explore
-              future opportunities.
+              Designed to boost students' preparation, engagement, and
+              confidence when interacting with colleges and employers, ensuring
+              they feel ready and self-assured as they explore future
+              opportunities.
             </div>
           </div>
 
@@ -206,9 +230,10 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <h3 class="phase_title blue">PREPARATION PHASE & THEME</h3>
             </div>
             <div class="grade_description">
-              Designed to help students create a clear plan of action for a smooth transition from
-              high school to their chosen post-secondary options, ensuring they are well-prepared
-              for the next chapter of their journey.
+              Designed to help students create a clear plan of action for a
+              smooth transition from high school to their chosen post-secondary
+              options, ensuring they are well-prepared for the next chapter of
+              their journey.
             </div>
           </div>
         </div>
@@ -232,7 +257,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
       <!-- Header -->
       <div class="header-page3">
         <h1>9<sup>TH</sup> GRADE DATA REPORT</h1>
-        <p>Chapter 3 – ESTABLISHING AND MANAGING SUCCESSFUL HABITS FOR SUCCESS</p>
+        <p>
+          Chapter 3 – ESTABLISHING AND MANAGING SUCCESSFUL HABITS FOR SUCCESS
+        </p>
       </div>
 
       <!-- Main Content -->
@@ -255,7 +282,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
                   <div class="workshop-icon-page3"></div>
                   <span class="workshop-number-page3">WORKSHOP 10 + 11</span>
                 </div>
-                <div class="workshop-title-page3">CHANGE MANAGEMENT PART 1 & 2</div>
+                <div class="workshop-title-page3">
+                  CHANGE MANAGEMENT PART 1 & 2
+                </div>
                 <div class="workshop-description-page3">DESCRIPTION:</div>
               </div>
 
@@ -273,7 +302,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
                   <div class="workshop-icon-page3"></div>
                   <span class="workshop-number-page3">WORKSHOP 13 + 14</span>
                 </div>
-                <div class="workshop-title-page3">TIME MANAGEMENT PART 1 & 2</div>
+                <div class="workshop-title-page3">
+                  TIME MANAGEMENT PART 1 & 2
+                </div>
                 <div class="workshop-description-page3">DESCRIPTION:</div>
               </div>
             </div>
@@ -287,10 +318,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -307,7 +335,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
         class="tenth-page-background-image"
       />
       <div class="tenth-page-content">
-        <h1 class="tenth-page-main-title">CHANGE STAGES YOUR STUDENTS ARE GOING THROUGH</h1>
+        <h1 class="tenth-page-main-title">
+          CHANGE STAGES YOUR STUDENTS ARE GOING THROUGH
+        </h1>
       </div>
     </div>
 
@@ -319,24 +349,26 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
             <h1 class="pageTitle">Why Teach the 5 Stages of Change?</h1>
 
             <div class="introText">
-              Teaching the 5 stages of change helps students understand that change is a journey,
-              not an overnight event. By learning about these stages, students:
+              Teaching the 5 stages of change helps students understand that
+              change is a journey, not an overnight event. By learning about
+              these stages, students:
             </div>
 
             <ol class="benefitsList">
               <li>Realize it's okay to start small and take time to decide.</li>
               <li>Learn how to overcome obstacles and setbacks.</li>
               <li>
-                Gain tools to approach challenges like forming healthy habits or improving their
-                mindset.
+                Gain tools to approach challenges like forming healthy habits or
+                improving their mindset.
               </li>
               <li>See that growth is possible for anyone, at any stage.</li>
             </ol>
 
             <div class="conclusionText">
-              Understanding these stages empowers students to take control of their decisions and
-              develop the confidence to change for the better. It's not just about
-              self-improvement—it's about building a life they're proud of!
+              Understanding these stages empowers students to take control of
+              their decisions and develop the confidence to change for the
+              better. It's not just about self-improvement—it's about building a
+              life they're proud of!
             </div>
           </div>
 
@@ -355,45 +387,51 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
       <div class="page page5">
         <div class="pageContent">
           <div class="textContent">
-            <h1 class="pageTitle">The 5 Stages of Change: Understanding and Growing</h1>
+            <h1 class="pageTitle">
+              The 5 Stages of Change: Understanding and Growing
+            </h1>
 
             <div class="stageItem">
-              <div class="stageNumber">1. Pre-Contemplation: "Not Ready Yet"</div>
+              <div class="stageNumber">
+                1. Pre-Contemplation: "Not Ready Yet"
+              </div>
               <div class="stageDescription">
-                This is the stage where people aren't thinking about change. They might not see a
-                problem or feel like there's no need to change yet.
+                This is the stage where people aren't thinking about change.
+                They might not see a problem or feel like there's no need to
+                change yet.
               </div>
             </div>
 
             <div class="stageItem">
               <div class="stageNumber">2. Contemplation: "Maybe I Should"</div>
               <div class="stageDescription">
-                Here, people start thinking about making a change. They're weighing the pros and
-                cons but haven't made a decision yet.
+                Here, people start thinking about making a change. They're
+                weighing the pros and cons but haven't made a decision yet.
               </div>
             </div>
 
             <div class="stageItem">
               <div class="stageNumber">3. Preparation: "I'm Getting Ready"</div>
               <div class="stageDescription">
-                This is the planning stage. People decide to change and start figuring out how to do
-                it. They set goals and create a plan of action.
+                This is the planning stage. People decide to change and start
+                figuring out how to do it. They set goals and create a plan of
+                action.
               </div>
             </div>
 
             <div class="stageItem">
               <div class="stageNumber">4. Action: "I'm Doing It!"</div>
               <div class="stageDescription">
-                This is when people take action toward their goal. They're actively making changes
-                and seeing progress.
+                This is when people take action toward their goal. They're
+                actively making changes and seeing progress.
               </div>
             </div>
 
             <div class="stageItem">
               <div class="stageNumber">5. Maintenance: "I've Got This"</div>
               <div class="stageDescription">
-                At this stage, people work to sustain their changes over time. They focus on
-                avoiding setbacks and staying consistent.
+                At this stage, people work to sustain their changes over time.
+                They focus on avoiding setbacks and staying consistent.
               </div>
             </div>
           </div>
@@ -411,10 +449,11 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <!--Page 7-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        How are your students <span style="color: #3498db">OVERALL</span> handling the change from
-        middle school to high school? We asked them to reflect on where they are in their journey of
-        adjusting to this big transition. Here's what they had to say about which stage they're in
-        right now:
+        How are your students
+        <span style="color: #3498db">OVERALL</span> handling the change from
+        middle school to high school? We asked them to reflect on where they are
+        in their journey of adjusting to this big transition. Here's what they
+        had to say about which stage they're in right now:
       </div>
 
       <div class="ch2p6-content-flex">
@@ -469,10 +508,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -484,9 +520,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <!--Page 8-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        How do you feel when big changes happen — in life or at school? We asked students to
-        reflect, and <span style="color: #3498db">OVERALL</span>, here's what they shared about
-        their feelings toward change:
+        How do you feel when big changes happen — in life or at school? We asked
+        students to reflect, and <span style="color: #3498db">OVERALL</span>,
+        here's what they shared about their feelings toward change:
       </div>
 
       <div class="ch2p6-content-flex">
@@ -541,10 +577,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -556,8 +589,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <!--Page 9-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        How are students managing the changes and challenges of high school so far? We asked them to
-        reflect — <span style="color: #3498db">OVERALL</span>
+        How are students managing the changes and challenges of high school so
+        far? We asked them to reflect —
+        <span style="color: #3498db">OVERALL</span>
         here's what shared about how they're adapting to change:
       </div>
 
@@ -613,10 +647,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -659,18 +690,21 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
 
             <p class="eleventhPageContent">
               <strong
-                >Grit is the ability to persevere through challenges, stay focused on long-term
-                goals, and bounce back from setbacks</strong
-              >—a critical skill for success in both school and life. By teaching students grit, we
-              equip them to handle real-world challenges with confidence and determination,
-              fostering problem-solving skills and resilience. <br /><br />
-              Grit empowers students to see failure as a learning opportunity, manage stress, and
-              develop a mindset of continuous growth. This not only improves their academic
-              performance but also builds the emotional strength and persistence needed to achieve
-              their future aspirations.
+                >Grit is the ability to persevere through challenges, stay
+                focused on long-term goals, and bounce back from
+                setbacks</strong
+              >—a critical skill for success in both school and life. By
+              teaching students grit, we equip them to handle real-world
+              challenges with confidence and determination, fostering
+              problem-solving skills and resilience. <br /><br />
+              Grit empowers students to see failure as a learning opportunity,
+              manage stress, and develop a mindset of continuous growth. This
+              not only improves their academic performance but also builds the
+              emotional strength and persistence needed to achieve their future
+              aspirations.
               <br /><br />
-              Supporting students in learning grit means preparing them to thrive, no matter what
-              life throws their way.
+              Supporting students in learning grit means preparing them to
+              thrive, no matter what life throws their way.
             </p>
           </div>
         </div>
@@ -681,11 +715,13 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <div class="ch3p12-page">
       <div class="ch3p12-header">
         <div class="ch3p12-title">
-          How do your students feel about their ability to face challenges with grit?
+          How do your students feel about their ability to face challenges with
+          grit?
         </div>
         <div class="ch3p12-subtitle">
           We asked them to rate themselves on a scale of 1 to 5 —
-          <span class="ch3p12-overall">OVERALL</span> here's what they had to say!
+          <span class="ch3p12-overall">OVERALL</span> here's what they had to
+          say!
         </div>
       </div>
 
@@ -702,7 +738,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div>Easily</div>
             </div>
             <div class="ch3p12-scale-number ch3p12-scale-1">1</div>
-            <div class="ch2p6-percentage">${weekTwelveQ1OptionOne}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ1OptionOne}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -716,7 +754,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div>things get tough</div>
             </div>
             <div class="ch3p12-scale-number ch3p12-scale-2">2</div>
-            <div class="ch2p6-percentage">${weekTwelveQ1OptionTwo}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ1OptionTwo}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -730,7 +770,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div>persevere</div>
             </div>
             <div class="ch3p12-scale-number ch3p12-scale-3">3</div>
-            <div class="ch2p6-percentage">${weekTwelveQ1OptionThree}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ1OptionThree}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -744,7 +786,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div>and Persistent</div>
             </div>
             <div class="ch3p12-scale-number ch3p12-scale-4">4</div>
-            <div class="ch2p6-percentage">${weekTwelveQ1OptionFour}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ1OptionFour}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -758,7 +802,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div>and keeps going</div>
             </div>
             <div class="ch3p12-scale-number ch3p12-scale-5">5</div>
-            <div class="ch2p6-percentage">${weekTwelveQ1OptionFive}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ1OptionFive}% of Students
+            </div>
           </div>
         </div>
       </div>
@@ -769,10 +815,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -785,8 +828,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <div class="ch3p12-page">
       <div class="ch3p12-header">
         <div class="ch3p12-subtitle" style="font-size: 2rem">
-          How frequently are students feeling stressed or overwhelmed by their schoolwork and
-          activities? – <span class="ch3p12-overall">OVERALL</span>, Here's what they shared
+          How frequently are students feeling stressed or overwhelmed by their
+          schoolwork and activities? –
+          <span class="ch3p12-overall">OVERALL</span>, Here's what they shared
         </div>
       </div>
 
@@ -802,7 +846,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">Almost Always</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekThirteenAndFourteenQ2OptionOne}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekThirteenAndFourteenQ2OptionOne}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -815,7 +861,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">Often</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekThirteenAndFourteenQ2OptionTwo}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekThirteenAndFourteenQ2OptionTwo}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -828,7 +876,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">Sometimes</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekThirteenAndFourteenQ2OptionThree}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekThirteenAndFourteenQ2OptionThree}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -841,7 +891,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">Rarely</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekThirteenAndFourteenQ2OptionFour}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekThirteenAndFourteenQ2OptionFour}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -854,7 +906,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">Never</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekThirteenAndFourteenQ2OptionFive}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekThirteenAndFourteenQ2OptionFive}% of Students
+            </div>
           </div>
         </div>
       </div>
@@ -865,10 +919,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -881,8 +932,10 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <div class="ch3p12-page">
       <div class="ch3p12-header">
         <div class="ch3p12-subtitle" style="font-size: 2rem">
-          How are your 9th graders handling setbacks and challenges so far this year?
-          <span class="ch3p12-overall">OVERALL</span>, Here's what they had to say
+          How are your 9th graders handling setbacks and challenges so far this
+          year?
+          <span class="ch3p12-overall">OVERALL</span>, Here's what they had to
+          say
         </div>
       </div>
 
@@ -899,7 +952,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">& gives up</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekTwelveQ5OptionOne}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ5OptionOne}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -913,7 +968,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">tries again</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekTwelveQ5OptionTwo}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ5OptionTwo}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -927,7 +984,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">from mistakes</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekTwelveQ5OptionThree}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ5OptionThree}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -941,7 +1000,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">work harder</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekTwelveQ5OptionFour}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ5OptionFour}% of Students
+            </div>
           </div>
 
           <div class="ch3p12-grit-item">
@@ -955,7 +1016,9 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
               <div style="color: #3498db">Opportunity</div>
             </div>
 
-            <div class="ch2p6-percentage">${weekTwelveQ5OptionFive}% of Students</div>
+            <div class="ch2p6-percentage">
+              ${weekTwelveQ5OptionFive}% of Students
+            </div>
           </div>
         </div>
       </div>
@@ -966,10 +1029,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -995,13 +1055,15 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
       <div class="page16-content">
         <div class="text-section">
           <p class="main-text">
-            Teaching 9th graders the importance of time management equips them with a skill that
-            shapes their success in school and life. By learning to prioritize, set goals, and avoid
-            procrastination, they gain control, reduce stress, and build habits that foster
-            confidence and discipline. These skills not only improve academic performance but also
-            prepare them for future challenges, helping them turn their time into an investment in
-            their dreams and goals. Time management isn't just about staying on track—it's about
-            creating a foundation for a successful and fulfilling journey.
+            Teaching 9th graders the importance of time management equips them
+            with a skill that shapes their success in school and life. By
+            learning to prioritize, set goals, and avoid procrastination, they
+            gain control, reduce stress, and build habits that foster confidence
+            and discipline. These skills not only improve academic performance
+            but also prepare them for future challenges, helping them turn their
+            time into an investment in their dreams and goals. Time management
+            isn't just about staying on track—it's about creating a foundation
+            for a successful and fulfilling journey.
           </p>
         </div>
 
@@ -1018,45 +1080,58 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <!--Page 17-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        How confident are your students in managing their time? We asked them to rate themselves on
-        a scale of 1 to 5 —
-        <span style="color: #3498db">OVERALL</span>, here's what they had to say.
+        How confident are your students in managing their time? We asked them to
+        rate themselves on a scale of 1 to 5 —
+        <span style="color: #3498db">OVERALL</span>, here's what they had to
+        say.
       </div>
 
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp" />
+          <img
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
+          />
           <div class="ch2p6-option-label">Not at all</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">1</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionOne}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ1OptionOne}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp" />
           <div class="ch2p6-option-label">Somewhat</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">2</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionTwo}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ1OptionTwo}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp" />
           <div class="ch2p6-option-label">Moderately</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">3</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionThree}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ1OptionThree}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp" />
           <div class="ch2p6-option-label">Very Well</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">4</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionFour}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ1OptionFour}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp" />
           <div class="ch2p6-option-label">Exceptionally</div>
           <div class="ch3p12-scale-number ch3p12-scale-3">5</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ1OptionFive}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ1OptionFive}%
+          </div>
         </div>
       </div>
 
@@ -1065,10 +1140,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -1080,40 +1152,52 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <!--Page 18-->
     <div class="ch2p6-page-wrapper">
       <div class="ch2p6-header">
-        When students are juggling multiple tasks, how do they choose what to focus on first? We
-        asked them to reflect on this — <span style="color: #3498db">OVERALL</span>, here's what
-        they told us.
+        When students are juggling multiple tasks, how do they choose what to
+        focus on first? We asked them to reflect on this —
+        <span style="color: #3498db">OVERALL</span>, here's what they told us.
       </div>
 
       <div class="ch2p6-content-flex">
         <div class="ch2p6-option-item ch2p6-option-one">
-          <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp" />
+          <img
+            src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/pre_contemplation.webp"
+          />
           <div class="ch2p6-option-label">I struggle to prioritize</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionOne}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ3OptionOne}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-two">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/contemplation.webp" />
           <div class="ch2p6-option-label">Prioritize based on importance</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionTwo}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ3OptionTwo}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-three">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/preparation.webp" />
           <div class="ch2p6-option-label">Prioritize based on what I enjoy</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionThree}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ3OptionThree}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-four">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/action.webp" />
           <div class="ch2p6-option-label">Prioritize based on my friends</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionFour}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ3OptionFour}%
+          </div>
         </div>
 
         <div class="ch2p6-option-item ch2p6-option-five">
           <img src="${GRADE_9_CHAPTER_THREE_IMAGE_PATH}/maintenance.webp" />
           <div class="ch2p6-option-label">Prioritize based on due dates</div>
-          <div class="ch2p6-percentage">${weekThirteenAndFourteenQ3OptionFive}%</div>
+          <div class="ch2p6-percentage">
+            ${weekThirteenAndFourteenQ3OptionFive}%
+          </div>
         </div>
       </div>
 
@@ -1122,10 +1206,7 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
           ${renderSchoolInfo(schoolName, teacherName, section)}
         </div>
         <div class="eighth-page-powered-by">
-          <img
-            src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-            alt="LEEP Logo"
-          />
+          <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
           <div class="eighth-page-powered-by-text">
             <div class="eighth-page-main-text">POWERED BY</div>
             <div class="eighth-page-main-text">OPEN MY NETWORK</div>
@@ -1138,7 +1219,8 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     <div class="page">
       <div class="fifthPageFlex">
         <div class="page-title">
-          Here's how your students are rating their high school experience after the first 90 days.
+          Here's how your students are rating their high school experience after
+          the first 90 days.
         </div>
         <div class="gauge-container">
           <img
@@ -1202,25 +1284,19 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
             <div class="slide14-left-column">
               <div class="slide14-recommendation">
                 <div class="slide14-rec-title">RECOMMENDATION 1</div>
-                <div class="slide14-rec-content">
-                  ${recommendationOne}
-                </div>
+                <div class="slide14-rec-content">${recommendationOne}</div>
               </div>
 
               <div class="slide14-recommendation">
                 <div class="slide14-rec-title">RECOMMENDATION 3</div>
-                <div class="slide14-rec-content">
-                  ${recommendationThree}
-                </div>
+                <div class="slide14-rec-content">${recommendationThree}</div>
               </div>
             </div>
 
             <div class="slide14-right-column">
               <div class="slide14-recommendation">
                 <div class="slide14-rec-title">RECOMMENDATION 2</div>
-                <div class="slide14-rec-content">
-                  ${recommendationTwo}
-                </div>
+                <div class="slide14-rec-content">${recommendationTwo}</div>
               </div>
             </div>
           </div>
@@ -1236,13 +1312,10 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
 
         <div class="ninth-page-footer">
           <div class="ninth-page-school-info">
-          ${renderSchoolInfo(schoolName, teacherName, section)}
+            ${renderSchoolInfo(schoolName, teacherName, section)}
           </div>
           <div class="ninth-page-powered-by">
-            <img
-              src="${FOOTER_IMAGE_PATH}/footer_logo.webp"
-              alt="LEEP Logo"
-            />
+            <img src="${FOOTER_IMAGE_PATH}/footer_logo.webp" alt="LEEP Logo" />
             <div class="ninth-page-powered-by-text">
               <div class="ninth-page-main-text">POWERED BY</div>
               <div class="ninth-page-main-text">OPEN MY NETWORK</div>
@@ -1253,5 +1326,5 @@ export const getChapterThreeHtmlTemplate = (params: IFinalResponseChapter3): str
     </div>
   </body>
 </html>
- `;
+  `;
 };

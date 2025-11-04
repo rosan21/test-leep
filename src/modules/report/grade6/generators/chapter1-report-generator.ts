@@ -109,10 +109,10 @@ export const chapterOneDocumentGenerator = ({
   weekFourQ7OptionFive,
 
   // Recommendations
-  // recommendationOne,
-  // recommendationTwo,
-  // recommendationThree,
-  // recommendationFour,
+  recommendationOne,
+  recommendationTwo,
+  recommendationThree,
+  recommendationFour,
 }: IFinalResponseChapter1): string => {
   const params = {
     year,
@@ -210,10 +210,10 @@ export const chapterOneDocumentGenerator = ({
     weekFourQ7OptionFive,
 
     // Recommendations
-    // recommendationOne,
-    // recommendationTwo,
-    // recommendationThree,
-    // recommendationFour,
+    recommendationOne,
+    recommendationTwo,
+    recommendationThree,
+    recommendationFour,
   };
 
   return getChapterOneHtmlTemplate(params);

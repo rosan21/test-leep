@@ -46,7 +46,7 @@ const extractAndDecodeToken = (req: Request): JwtPayload => {
   }
 
   // Verify and decode the token
-  const decoded = jwt.verify(token, appConfig.jwt.publicKey, {
+  const decoded = jwt.verify(token, appConfig.jwt.public_key, {
     algorithms: appConfig.jwt.allowedAlgorithms,
   }) as JwtPayload;
 

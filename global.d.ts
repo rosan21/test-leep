@@ -10,6 +10,8 @@ declare global {
       MAIL_SERVER_URL: string;
       // JWT Configuration
       JWT_ALGORITHM: string;
+      JWT_PRIVATE_KEY: string;
+      JWT_PUBLIC_KEY: string;
       // Database Configuration
       DATABASE_HOST: string;
       DATABASE_USERNAME: string;

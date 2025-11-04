@@ -20,7 +20,7 @@ const week2Config = {
     grades: "grades",
     schoolName: "school_name",
   },
-  gradeValue: '"grade-6"',
+  gradeValue: "grade-6",
 };
 
 export const week2 = `
@@ -30,11 +30,11 @@ export const week2 = `
         i.name AS "Name",
         MAX(CASE WHEN fm.field_id = ${week2Config.fieldIds.email} THEN fm.meta_value END) AS "Email",
         -- Ensure dynamic grade selection
-        (SELECT 'grade-9'
+        (SELECT 'grade-6'
          FROM ${week2Config.tables.userMeta} um
          WHERE um.user_id = i.user_id
            AND um.meta_key = "${week2Config.metaKeys.grades}"
-           AND um.meta_value LIKE CONCAT("%", ${week2Config.gradeValue}, "%")) AS "Survey Grade",
+           AND um.meta_value LIKE CONCAT("%", '${week2Config.gradeValue}', "%")) AS "Survey Grade",
        (SELECT s.sch_name FROM ${week2Config.tables.school} s 
         WHERE s.id = (
             SELECT um.meta_value FROM ${week2Config.tables.userMeta} um 
@@ -66,7 +66,7 @@ export const week2 = `
             FROM ${week2Config.tables.userMeta} um
             WHERE um.user_id = i.user_id
               AND um.meta_key = "${week2Config.metaKeys.grades}"
-              AND um.meta_value LIKE CONCAT("%", ${week2Config.gradeValue}, "%")
+              AND um.meta_value LIKE CONCAT("%", '${week2Config.gradeValue}', "%")
         )
         AND (? IS NULL OR EXISTS (
             SELECT 1

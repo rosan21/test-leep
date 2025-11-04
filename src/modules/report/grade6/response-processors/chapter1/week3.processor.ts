@@ -35,11 +35,11 @@ const SURVEY_QUESTIONS = {
   question8: {
     field: "Question 8 Response" as keyof ISurveyResponse,
     options: [
-      "a) I get to see my friends",
-      "b) I like learning new things",
-      "c) I enjoy my teachers and classes",
-      "d) School environment and extracurricular activities",
-      "e) I don't really like school, but I come anyway",
+      "a) Yes – I feel supported and heard",
+      "b) Sometimes – depends on the teacher or situation",
+      "c) Not really – I wish there was more help",
+      "d) No – I usually figure it out on my own",
+      "e) I’m not sure",
     ],
   },
 };

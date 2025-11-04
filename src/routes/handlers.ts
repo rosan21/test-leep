@@ -1,4 +1,10 @@
+import { StatusCodes } from "http-status-codes";
 import { NextFunction, Request, Response } from "express";
+
+// ============================================================================
+// CACHING IMPORTS
+// ============================================================================
+import { CacheService } from "../core/cache/cache.service";
 
 // ============================================================================
 // UTILS IMPORTS
@@ -69,7 +75,7 @@ class HandlerController {
    *
    * @param req - Express request object
    * @param res - Express response object
-   * @returns JSON response indicating the health status of the API
+   * @returns JSON response with health status
    */
   @Swagger({
     path: "/api/health",
@@ -90,16 +96,31 @@ class HandlerController {
       SwaggerHelpers.response(500, "Internal Server Error"),
     ],
   })
-  static getHealth(req: Request, res: Response, next: NextFunction) {
-    const startTime = Date.now();
+  static async getHealth(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const returnData = {
-        status: "OK",
-      };
-      const processingTime = Date.now() - startTime;
+      const startTime = Date.now();
 
-      const response = ApiResponseBuilder.success("API is healthy", returnData, { processingTime });
-      res.status(200).json(response);
+      // Check Redis health
+      const cacheHealth = await CacheService.healthCheck();
+      const cacheStats = await CacheService.getStats();
+
+      const response = ApiResponseBuilder.success("API is healthy", {
+        message: "LEEP Report Stats API is healthy",
+        uptime: process.uptime(),
+        memory: process.memoryUsage(),
+        cache: {
+          connected: cacheHealth,
+          stats: cacheStats
+            ? {
+                keyspace: cacheStats.keyspace?.includes("db0") ? "active" : "empty",
+                memory: cacheStats.memory?.includes("used_memory_human") ? "available" : "unknown",
+              }
+            : null,
+        },
+        responseTime: Date.now() - startTime,
+      });
+
+      res.status(StatusCodes.OK).json(response);
     } catch (error) {
       next(error);
     }

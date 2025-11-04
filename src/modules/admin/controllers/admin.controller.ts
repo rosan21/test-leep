@@ -3,18 +3,17 @@ import { StatusCodes } from "http-status-codes";
 
 // ==========================================
 // SERVICES IMPORTS
-// ===========================================
+// ==========================================
 import { AdminService } from "../services/admin.service";
 
 // ==========================================
 // UTILS IMPORTS
-// ===========================================
-import { logger } from "../../../core/logger/logger.service";
+// ==========================================
 import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
 
 // ==========================================
 // SWAGGER IMPORTS
-// ===========================================
+// ==========================================
 import { Swagger } from "../../../core/swagger/decorators";
 import { SwaggerHelpers } from "../../../core/swagger/helpers";
 
@@ -23,6 +22,41 @@ import { SwaggerHelpers } from "../../../core/swagger/helpers";
  * Handles HTTP requests and delegates business logic to AdminService.
  */
 export class AdminController {
+  /**
+   * List a specific request by its ID
+   * @param req - Express request object
+   * @param res - Express response object
+   * @param next - Express next function for error handling
+   * @returns Standardized JSON response with the request details or error information
+   */
+  @Swagger({
+    path: "/api/admin/request/:requestId",
+    method: "get",
+    summary: "Get request by ID",
+    description: "Retrieves a specific request by its ID.",
+    tags: ["Admin"],
+    requiresAuth: true,
+    parameters: [
+      SwaggerHelpers.pathParam("requestId", "string", "ID of the request to retrieve", {
+        example: "cd82114d-6153-4ec8-ba8c-14d1c59a279c",
+      }),
+    ],
+  })
+  static async listRequestById(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const startTime = Date.now();
+      const { requestId } = req.params;
+      const result = await AdminService.getRequestById(requestId);
+      const processingTime = Date.now() - startTime;
+      const responseData = ApiResponseBuilder.success("Request retrieved successfully", result, {
+        processingTime,
+      });
+      res.status(StatusCodes.OK).json(responseData);
+    } catch (error: any) {
+      next(error);
+    }
+  }
+
   /**
    * Approve a pending request and execute it
    *
@@ -51,25 +85,25 @@ export class AdminController {
 
       const result = await AdminService.approveAndExecuteRequest(requestId, baseUrl);
 
-      res.status(result.statusCode).json(
-        ApiResponseBuilder.success("Request approved and processed successfully", {
-          responseData: result.responseData,
-        }),
-      );
+      const successMessage = result.responseData.message;
+      const successData = result.responseData.data;
+
+      const response = ApiResponseBuilder.success(successMessage, successData, {
+        ...result.responseData.meta,
+      });
+
+      res.status(StatusCodes.OK).json(response);
     } catch (error: any) {
-      logger.error("Error approving request:", error);
+      next(error);
+    }
+  }
 
-      if (error.statusCode) {
-        res.status(error.statusCode).json(
-          ApiResponseBuilder.error("Request approval failed", {
-            code: error.statusCode,
-            details: error.message,
-            requestId: req.params.requestId,
-          }),
-        );
-        return;
-      }
-
+  /**
+   * Reject a pending request
+   *
+   * @param req - Express request object
+   * @param res - Express response object
+    } catch (error: any) {
       next(error);
     }
   }
@@ -105,19 +139,6 @@ export class AdminController {
         .status(StatusCodes.OK)
         .json(ApiResponseBuilder.success("Request rejected successfully", result));
     } catch (error: any) {
-      logger.error("Error rejecting request:", error);
-
-      if (error.statusCode) {
-        res.status(error.statusCode).json(
-          ApiResponseBuilder.error("Request rejection failed", {
-            code: error.statusCode,
-            details: error.message,
-            requestId: req.params.requestId,
-          }),
-        );
-        return;
-      }
-
       next(error);
     }
   }
@@ -162,7 +183,6 @@ export class AdminController {
         .status(StatusCodes.OK)
         .json(ApiResponseBuilder.success("Pending requests retrieved successfully", result));
     } catch (error) {
-      logger.error("Error listing pending requests:", error);
       next(error);
     }
   }

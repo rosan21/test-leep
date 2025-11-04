@@ -73,7 +73,20 @@ export class SurveyService {
     chartType: string = "surveysChart",
   ): ITransformedSurveyData {
     if (!surveyData || surveyData.length === 0) {
-      throw new Error("Survey data array cannot be empty");
+      // Return an empty-but-valid structure for the chart when no submissions exist
+      return {
+        school: "",
+        chart: chartType,
+        grade: "",
+        week: "",
+        labels: [],
+        data: [
+          {
+            label: "Completion %",
+            data: [],
+          },
+        ],
+      };
     }
 
     // Extract common properties from first item (assuming all items have same school, grade, etc.)
