@@ -11,17 +11,17 @@ import {
   countQuery,
   listPendingRequestsQuery,
   requestStatisticsQuery,
-} from "../queries";
+} from "@/modules/admin/queries";
 
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { runQuery } from "../../../core/database/query";
+import { runQuery } from "@/core/database/query";
 
 // ==========================================
 // TYPES IMPORTS
 // ===========================================
-import { PendingRequestData } from "../../../shared/types/pending.types";
+import { PendingRequestData } from "@/shared/types/pending.types";
 
 /**
  * Service for managing pending requests in the admin module.

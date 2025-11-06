@@ -4,23 +4,23 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { ILoginQueryParams, ILoginFilterParams } from "../types/login.types";
+import { ILoginQueryParams, ILoginFilterParams } from "@/modules/accumulate/types/login.types";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { LoginService } from "../services/login.service";
+import { LoginService } from "@/modules/accumulate/services/login.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
-import { Swagger } from "../../../core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
 
 /**
  * Controller for handling login-related HTTP requests

@@ -1,12 +1,12 @@
 // ==========================================
 // TYPES IMPORTS
 // ==========================================
-import { GradeKey, WorkshopItem } from "../types";
+import { GradeKey, WorkshopItem } from "@/modules/grades/types";
 
 // ==========================================
 // UTILS IMPORTS
 // ==========================================
-import { grades } from "../utils/constants.util";
+import { grades } from "@/modules/grades/utils/constants.util";
 
 /**
  * Service for handling grades operations.

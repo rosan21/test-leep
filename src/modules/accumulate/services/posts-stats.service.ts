@@ -1,17 +1,17 @@
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { postStats } from "../queries";
+import { postStats } from "@/modules/accumulate/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../core/database/query";
+import { runQuery } from "@/core/database/query";
 
 // ============================================================================
 // CACHING IMPORTS
 // ============================================================================
-import { CacheService } from "../../../core/cache/cache.service";
+import { CacheService } from "@/core/cache/cache.service";
 
 // ============================================================================
 // TYPES IMPORTS
@@ -22,7 +22,7 @@ import {
   IChartJsFormat,
   IChartDataset,
   IMonthMap,
-} from "../types";
+} from "@/modules/accumulate/types";
 
 /**
  * Service class for handling post statistics business logic

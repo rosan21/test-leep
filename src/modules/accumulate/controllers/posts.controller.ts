@@ -4,23 +4,23 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { IPostQueryParams, IPostFilterParams } from "../types";
+import { IPostQueryParams, IPostFilterParams } from "@/modules/accumulate/types";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { PostService } from "../services/posts.service";
+import { PostService } from "@/modules/accumulate/services/posts.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { Swagger } from "../../../core/swagger/decorators";
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 /**
  * Controller for handling post-related HTTP requests
