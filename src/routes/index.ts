@@ -8,18 +8,18 @@ import { homeController, healthController } from "./handlers";
 // ============================================================================
 // ROUTER IMPORTS
 // ============================================================================
-import reportRouter from "../modules/report/routes";
-import accumulateRouter from "../modules/accumulate/routes";
-import nineBoxRouter from "../modules/ninebox/routes";
-import adminRouter from "../modules/admin/routes";
-import gradeRouter from "../modules/grades/routes";
+import reportRouter from "@/modules/report/routes";
+import accumulateRouter from "@/modules/accumulate/routes";
+import nineBoxRouter from "@/modules/ninebox/routes";
+import adminRouter from "@/modules/admin/routes";
+import gradeRouter from "@/modules/grades/routes";
 
 // ============================================================================
 // MIDDLEWARE IMPORTS
 // ============================================================================
-import { pendingMiddleware } from "../core/middleware/pending.middleware";
-import { authAndRequireAdmin, authAndRequireTeacher } from "../core/middleware/jwt.middleware";
-import { rateLimiter } from "../core/middleware";
+import { pendingMiddleware } from "@/core/middleware/pending.middleware";
+import { authAndRequireAdmin, authAndRequireTeacher } from "@/core/middleware/jwt.middleware";
+import { rateLimiter } from "@/core/middleware";
 
 // ============================================================================
 // ROUTER SETUP

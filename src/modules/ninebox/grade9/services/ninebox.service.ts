@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { UserResponse, CoordinatesMap } from "../../types";
+import { UserResponse, CoordinatesMap } from "@/modules/ninebox/types";
 
 /**
  * Service class for processing nine-box responses.

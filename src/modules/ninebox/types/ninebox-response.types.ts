@@ -91,3 +91,10 @@ export interface ChapterDataResult {
     q4Select: string;
   }[];
 }
+
+export interface IFinalResponseNinebox {
+  year: number;
+  schoolName: string;
+  teacherName: string;
+  section: string;
+}

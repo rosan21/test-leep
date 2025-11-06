@@ -5,7 +5,8 @@ import { Request, Response, NextFunction } from "express";
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { IReportGenerationSuccess } from "../../../report/types";
+import { INineboxGenerationSuccess } from "@/modules/ninebox/types";
+import { UserResponse, CoordinatesMap } from "../../types/ninebox-response.types";
 
 // ============================================================================
 // QUERY IMPORTS
@@ -15,25 +16,25 @@ import { generateNineBoxQuery } from "../queries/ninebox.query";
 // ============================================================================
 // GENERATOR IMPORTS
 // ============================================================================
-import { chapterOneNineBoxGenerator } from "../generators/chapter1-ninebox-generator";
-import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.service";
+import { nineBoxGenerator } from "@/modules/ninebox/grade9/generators/ninebox-generator";
+import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { NineBoxService } from "../services/ninebox.service";
+import { NineBoxService } from "@/modules/ninebox/grade9/services/ninebox.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../../core/database/query";
-import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
-import getSchoolName from "../../../../shared/utils/get_school_name.util";
+import { runQuery } from "@/core/database/query";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
+import getSchoolName from "@/shared/utils/get_school_name.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { Swagger } from "../../../../core/swagger/decorators";
+import { Swagger } from "@/core/swagger/decorators";
 
 /**
  * Controller for generating the nine-box report.
@@ -93,39 +94,53 @@ export class NineBoxReportController {
         }
       }
 
-      const schoolName = (await getSchoolName(school_id)) || "Sunrise High School"; // TODO: remove the constant
+      // Get school name
+      const schoolName = await getSchoolName(school_id);
+
+      // Generate and run nine-box query
       const nineBoxSql = generateNineBoxQuery(chapters);
-      const [nineBoxQuery] = await Promise.all([
-        runQuery(nineBoxSql, [schoolName, section, section]),
+      const nineBoxQuery: UserResponse[] = await runQuery(nineBoxSql, [
+        schoolName,
+        section,
+        section,
       ]);
 
-      const result = await NineBoxService.processCoordinates(nineBoxQuery);
-
-      const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
-        htmlContent: chapterOneNineBoxGenerator({ result }),
-        fileName: "chapter_1_leep_data_report",
-        saveToFile: false,
-      });
-
-      // TODO: need to make it save to the same chapter's pdf
-      const outputFile = fs.readFileSync("output.pdf");
-      res.setHeader("Content-Type", "application/pdf");
-      res.setHeader("Content-Disposition", "attachment; filename=output.pdf");
+      // Process the coordinates from the query result
+      const processedCoordinates: CoordinatesMap =
+        await NineBoxService.processCoordinates(nineBoxQuery);
 
       const processingTime = Date.now() - startTime;
 
-      const successData: IReportGenerationSuccess = {
+      // const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
+      //   htmlContent: nineBoxGenerator({ processedCoordinates }),
+      //   fileName: "grade_9_ninebox_report.pdf",
+      //   saveToFile: false,
+      // });
+
+      // // TODO: need to make it save to the same chapter's pdf
+      // const outputFile = fs.readFileSync("output.pdf");
+      // res.setHeader("Content-Type", "application/pdf");
+      // res.setHeader("Content-Disposition", "attachment; filename=output.pdf");
+
+      const successData: INineboxGenerationSuccess = {
         fileUrl: outputFile.toString("base64"),
-        fileName: "chapter_1_leep_data_report.pdf",
+        fileName: "grade_9_ninebox_report.pdf",
         schoolId: school_id,
         schoolName,
         grade: "9",
         section: section,
-        chapter: "1",
+        selectedChapters: chapters,
         teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
         reportType: "NineBox",
         fileSize,
+
+        //
+        coordinates: processedCoordinates,
+        totalStudents: Object.values(processedCoordinates).reduce(
+          (total, students) => total + students.length,
+          0,
+        ),
       };
 
       const response = ApiResponseBuilder.success(

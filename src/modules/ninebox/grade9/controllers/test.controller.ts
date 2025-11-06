@@ -1,6 +1,6 @@
 // Example usage in your controller or service
-import { generateNineBoxQuery } from "../queries/ninebox.query";
 import { Request, Response, NextFunction } from "express";
+import { generateNineBoxQuery } from "@/modules/ninebox/grade9/queries/ninebox.query";
 
 export const testController = async (req: Request, res: Response, next: NextFunction) => {
   // Generate query for chapters 1-3

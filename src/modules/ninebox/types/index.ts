@@ -4,4 +4,5 @@ export {
   WeekData,
   ChapterData,
   NineBoxConfig,
+  IFinalResponseNinebox,
 } from "./ninebox-response.types";

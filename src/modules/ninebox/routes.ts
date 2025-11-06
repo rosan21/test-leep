@@ -3,8 +3,8 @@ import express from "express";
 // ============================================================================
 // GRADE WISE ROUTES
 // ============================================================================
-// import { nineBoxReportController } from "./grade9/controllers/ninebox.report.controller";
-import { NineBoxResponseController } from "./grade9/controllers/response.controller";
+import { nineBoxReportController } from "./grade9/controllers/ninebox.report.controller";
+
 // ============================================================================
 // ROUTER SETUP
 // ============================================================================
@@ -15,6 +15,6 @@ const router = express.Router();
 // ============================================================================
 // router.get("/grade-9", nineBoxReportController);
 
-router.get("/grade-9", NineBoxResponseController.processNineBoxResponse);
+router.get("/grade-9", nineBoxReportController);
 
 export default router;
