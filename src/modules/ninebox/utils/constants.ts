@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { NineBoxConfig } from "../types/ninebox-response.types";
+import { NineBoxConfig } from "@/modules/ninebox/types/ninebox-response.types";
 
 export const nineBoxConfig: NineBoxConfig = {
   tables: {

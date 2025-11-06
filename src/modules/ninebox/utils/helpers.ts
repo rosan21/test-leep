@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { ChapterDataResult } from "../types/ninebox-response.types";
+import { ChapterDataResult } from "@/modules/ninebox/types/ninebox-response.types";
 
 // ============================================================================
 // CONSTANTS IMPORTS

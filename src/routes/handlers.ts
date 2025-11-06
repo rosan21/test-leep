@@ -4,18 +4,18 @@ import { NextFunction, Request, Response } from "express";
 // ============================================================================
 // CACHING IMPORTS
 // ============================================================================
-import { CacheService } from "../core/cache/cache.service";
+import { CacheService } from "@/core/cache/cache.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { Swagger } from "../core/swagger/decorators";
-import { SwaggerHelpers } from "../core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 /**
  * Controller for handling home and health check endpoints of the LEEP Report Stats API.
