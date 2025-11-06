@@ -1,24 +1,24 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { IFinalResponseChapter1 } from "../../../../../modules/report/grade9/types";
+import { IFinalResponseChapter1 } from "@/modules/report/grade9/types";
 
 // ============================================================================
 // STYLE IMPORTS
 // ============================================================================
-import { chapterOneStyles } from "../../../../styles/grades/grade9/chapter1.style";
+import { chapterOneStyles } from "@/assets/styles/grades/grade9/chapter1.style";
 
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { FOOTER_IMAGE_PATH } from "../../../../../modules/report/utils/constants";
-import { GRADE_9_CHAPTER_ONE_IMAGE_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import { FOOTER_IMAGE_PATH } from "@/modules/report/utils/constants";
+import { GRADE_9_CHAPTER_ONE_IMAGE_PATH } from "@/modules/report/grade9/utils/constants";
 
 // ============================================================================
 //  UTILITY IMPORTS
 // ============================================================================
-import meterImage from "../../../../../shared/utils/meter-image.util";
-import renderSchoolInfo from "../../../../../shared/utils/render-school-info.util";
+import meterImage from "@/shared/utils/meter-image.util";
+import renderSchoolInfo from "@/shared/utils/render-school-info.util";
 
 /**
  * Generates the HTML template for Chapter 1 report
