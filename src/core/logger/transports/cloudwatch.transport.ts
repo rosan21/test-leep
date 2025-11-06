@@ -3,7 +3,7 @@ import WinstonCloudWatch from "winston-cloudwatch";
 // ================================================
 // CONFIG IMPORTS
 // ================================================
-import { awsConfig, loggerConfig } from "../../../config";
+import { awsConfig, loggerConfig } from "@/config";
 
 /**
  * Creates a CloudWatch transport for Winston logger.

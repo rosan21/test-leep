@@ -4,7 +4,7 @@ import { FileTransportInstance } from "winston/lib/winston/transports";
 // ================================================
 // CONFIG IMPORTS
 // ================================================
-import { loggerConfig } from "../../../config";
+import { loggerConfig } from "@/config";
 
 /**
  * Creates a File transport for Winston logger.
