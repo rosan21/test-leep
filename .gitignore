@@ -36,6 +36,7 @@ lerna-debug.log*
 # npm and Yarn lock files
 package-lock.json
 yarn.lock
+.pnpm-lock.yaml
 
 # Coverage and test outputs
 coverage/
