@@ -5,7 +5,7 @@ import puppeteer, { Browser, Page, PDFOptions } from "puppeteer";
 // ============================================================================
 // LOGGER IMPORTS
 // ============================================================================
-import { logger } from "../../core/logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 interface PdfGenerationConfig {
   htmlContent: string;

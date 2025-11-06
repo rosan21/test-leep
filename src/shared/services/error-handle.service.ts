@@ -1,7 +1,7 @@
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { logger } from "../../core/logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 export interface ErrorContext {
   requestId?: string;

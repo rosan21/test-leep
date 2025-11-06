@@ -1,5 +1,5 @@
-import { runQuery } from "../../core/database/query";
-import { querySchoolName } from "../queries/school.query";
+import { runQuery } from "@/core/database/query";
+import { querySchoolName } from "@/shared/queries/school.query";
 
 /**
  * Get the name of a school by its ID.
