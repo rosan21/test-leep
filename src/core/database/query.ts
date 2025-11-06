@@ -1,5 +1,5 @@
 import { pool } from "./pool";
-import { DatabaseErrorHandler } from "../../shared/errors/database.error";
+import { DatabaseErrorHandler } from "@/shared/errors/database.error";
 
 /**
  * Executes a SQL query with the provided parameters and context.
