@@ -4,13 +4,13 @@ import { StatusCodes } from "http-status-codes";
 // ==========================================
 // SERVICES IMPORTS
 // ===========================================
-import { PendingRequestService } from "../../modules/admin/services/pending.service";
+import { PendingRequestService } from "@/modules/admin/services/pending.service";
 
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { logger } from "../logger/logger.service";
-import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
+import { logger } from "@/core/logger/logger.service";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 /**
  * Middleware to handle pending requests.

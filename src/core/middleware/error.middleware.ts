@@ -4,12 +4,12 @@ import { StatusCodes } from "http-status-codes";
 // ============================================
 // UTILS IMPORTS
 // ============================================
-import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================
 // ERROR HANDLER IMPORTS
 // ============================================
-import { CentralizedErrorHandler, CustomError } from "../../shared/services/error-handle.service";
+import { CentralizedErrorHandler, CustomError } from "@/shared/services/error-handle.service";
 
 /**
  * Error handling middleware for Express applications.
