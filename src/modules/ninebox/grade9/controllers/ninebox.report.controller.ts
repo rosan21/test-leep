@@ -1,17 +1,20 @@
-import fs from "fs";
 import { StatusCodes } from "http-status-codes";
 import { Request, Response, NextFunction } from "express";
 
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { INineboxGenerationSuccess } from "@/modules/ninebox/types";
-import { UserResponse, CoordinatesMap } from "../../types/ninebox-response.types";
+import {
+  INineboxGenerationSuccess,
+  UserResponse,
+  CoordinatesMap,
+  IFinalResponseNinebox,
+} from "@/modules/ninebox/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { generateNineBoxQuery } from "../queries/ninebox.query";
+import { generateNineBoxQuery } from "@/modules/ninebox/grade9/queries/ninebox.query";
 
 // ============================================================================
 // GENERATOR IMPORTS
@@ -22,7 +25,11 @@ import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { NineBoxService } from "@/modules/ninebox/grade9/services/ninebox.service";
+import { s3UploadV3 } from "@/shared/services/aws-s3.service";
+import {
+  processCoordinates,
+  buildNineboxFinalResponseObject,
+} from "@/modules/ninebox/grade9/services/ninebox.service";
 
 // ============================================================================
 // UTILS IMPORTS
@@ -106,25 +113,32 @@ export class NineBoxReportController {
       ]);
 
       // Process the coordinates from the query result
-      const processedCoordinates: CoordinatesMap =
-        await NineBoxService.processCoordinates(nineBoxQuery);
+      const processedCoordinates: CoordinatesMap = await processCoordinates(nineBoxQuery);
+
+      const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
+        schoolName,
+        section,
+        teacher_name,
+        processedCoordinates,
+      );
 
       const processingTime = Date.now() - startTime;
 
-      // const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
-      //   htmlContent: nineBoxGenerator({ processedCoordinates }),
-      //   fileName: "grade_9_ninebox_report.pdf",
-      //   saveToFile: false,
-      // });
+      const sectionPart = section ? `section_${section}_` : "";
+      const baseFileName = `grade_9_${sectionPart}${schoolName.replace(/\s+/g, "_")}_${Date.now()}`;
 
-      // // TODO: need to make it save to the same chapter's pdf
-      // const outputFile = fs.readFileSync("output.pdf");
-      // res.setHeader("Content-Type", "application/pdf");
-      // res.setHeader("Content-Disposition", "attachment; filename=output.pdf");
+      const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
+        htmlContent: nineBoxGenerator(finalResponseData),
+        fileName: baseFileName,
+        saveToFile: false,
+      });
+
+      const folderName = `ninebox/school=${school_id}/grade=9`;
+      const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
 
       const successData: INineboxGenerationSuccess = {
-        fileUrl: outputFile.toString("base64"),
-        fileName: "grade_9_ninebox_report.pdf",
+        fileUrl: uploadResponse.fileUrl,
+        fileName: uploadResponse.fileName,
         schoolId: school_id,
         schoolName,
         grade: "9",
@@ -133,7 +147,7 @@ export class NineBoxReportController {
         teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
         reportType: "NineBox",
-        fileSize,
+        fileSize: fileSize,
 
         //
         coordinates: processedCoordinates,
@@ -146,7 +160,10 @@ export class NineBoxReportController {
       const response = ApiResponseBuilder.success(
         "Nine-box report generated successfully",
         successData,
-        { processingTime, pdfGenerationTime: generationTime },
+        {
+          processingTime,
+          pdfGenerationTime: generationTime,
+        },
       );
 
       res.status(StatusCodes.OK).json(response);

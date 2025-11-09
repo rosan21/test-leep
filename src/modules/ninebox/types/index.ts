@@ -5,4 +5,5 @@ export {
   ChapterData,
   NineBoxConfig,
   IFinalResponseNinebox,
+  INineboxGenerationSuccess,
 } from "./ninebox-response.types";

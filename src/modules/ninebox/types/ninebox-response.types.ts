@@ -96,5 +96,23 @@ export interface IFinalResponseNinebox {
   year: number;
   schoolName: string;
   teacherName: string;
-  section: string;
+  section: string | null | undefined;
+  coordinates: CoordinatesMap;
+}
+
+export interface INineboxGenerationSuccess {
+  fileUrl: string;
+  fileName: string;
+  schoolId: number;
+  schoolName: string;
+  grade: string;
+  section: string | null | undefined;
+  selectedChapters: number[];
+  teacherName: string;
+  generatedAt: string;
+  reportType: string;
+  fileSize?: number;
+
+  // and many more any fields
+  [key: string]: any;
 }

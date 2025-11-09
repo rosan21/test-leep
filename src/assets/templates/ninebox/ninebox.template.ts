@@ -24,7 +24,7 @@ import renderSchoolInfo from "@/shared/utils/render-school-info.util";
  * @param {IFinalResponseChapter1} params - The parameters containing chapter data
  * @returns {string} - The complete HTML template as a string
  */
-export const getChapterOneHtmlTemplate = (params: IFinalResponseNinebox): string => {
+export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string => {
   const { year, schoolName, teacherName, section } = params;
 
   return `
