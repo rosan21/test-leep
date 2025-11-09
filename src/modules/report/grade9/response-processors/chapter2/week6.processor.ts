@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { ISurveyResponse } from "../../../../../shared/types";
+import { ISurveyResponse } from "@/shared/types";
 
 /**
  * Processes responses for Week 6, Question 1 of the survey.

@@ -8,7 +8,8 @@ import {
   IWeek3QuestionResponse,
   IWeek4QuestionResponse,
   IFinalResponseChapter1,
-} from "../types";
+  IAnalysisResult,
+} from "@/modules/report/grade6/types";
 
 // ============================================================================
 // PROCESSOR IMPORTS
@@ -36,8 +37,7 @@ import {
   week4Question2Responses,
   week4Question3Responses,
   week4Question4Responses,
-} from "../response-processors/chapter1";
-import { IAnalysisResult } from "../types/chapter1.types";
+} from "@/modules/report/grade6/response-processors/chapter1";
 
 // ============================================================================
 // WEEK 1 ANALYSIS FUNCTIONS

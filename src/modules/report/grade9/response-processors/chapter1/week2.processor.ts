@@ -1,12 +1,12 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { ISurveyResponse } from "../../../../../shared/types";
+import { ISurveyResponse } from "@/shared/types";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { processSurveyQuestion } from "../../../utils/survey-question-processor.util";
+import { processSurveyQuestion } from "@/modules/report/utils/survey-question-processor.util";
 
 const SURVEY_QUESTIONS = {
   question1: {

@@ -1,12 +1,12 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { IFinalResponseChapter1 } from "../types";
+import { IFinalResponseChapter1 } from "@/modules/report/grade6/types";
 
 // ============================================================================
 // TEMPLATE IMPORTS
 // ============================================================================
-import { getChapterOneHtmlTemplate } from "../../../../assets/templates/report/grade6/chapter1/chapter1.template";
+import { getChapterOneHtmlTemplate } from "@/assets/templates/report/grade6/chapter1/chapter1.template";
 
 /**
  * Generates the HTML document for Chapter 1 of the report.

@@ -6,7 +6,7 @@ import { IFinalResponseChapter3 } from "../types";
 // ============================================================================
 // TEMPLATE IMPORTS
 // ============================================================================
-import { getChapterThreeHtmlTemplate } from "../../../../assets/templates/report/grade9/chapter3/chapter3.template";
+import { getChapterThreeHtmlTemplate } from "@/assets/templates/report/grade9/chapter3/chapter3.template";
 
 /**
  * Generates the HTML document for Chapter 3 of the report.
