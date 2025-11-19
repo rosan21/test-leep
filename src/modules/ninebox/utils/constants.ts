@@ -52,7 +52,7 @@ export const nineBoxConfig: NineBoxConfig = {
   },
   metaKeys: {
     grades: "grades",
-    schoolName: "school_name",
+    school_id: "school_id",
   },
   gradeValue: "grade-9",
 } as const;

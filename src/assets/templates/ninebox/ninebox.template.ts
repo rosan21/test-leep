@@ -17,6 +17,7 @@ import { NINEBOX_IMAGES_PATH } from "@/modules/report/utils/constants";
 //  UTILITY IMPORTS
 // ============================================================================
 import renderSchoolInfo from "@/shared/utils/render-school-info.util";
+import { getOrdinal, formatChapters } from "@/modules/ninebox/utils/formatters";
 
 /**
  * Generates the HTML template for Chapter 1 report
@@ -25,7 +26,7 @@ import renderSchoolInfo from "@/shared/utils/render-school-info.util";
  * @returns {string} - The complete HTML template as a string
  */
 export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string => {
-  const { year, schoolName, teacherName, section, coordinates } = params;
+  const { year, schoolName, teacherName, section, chapters, grade, coordinates } = params;
 
   return `
 <!DOCTYPE html>
@@ -55,10 +56,10 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
 
           <div class="g6-c1-s1-main-content">
             <div class="g6-c1-s1-leep-title">
-              LEEP 9 BOX <span class="g6-c1-s1-grade-highlight">9<sup>TH</sup></span> GRADE
+              LEEP 9 BOX <span class="g6-c1-s1-grade-highlight">${getOrdinal(grade)}</span> GRADE
             </div>
             <div class="g6-c1-s1-chapter-title">
-              CHAPTER <span class="g6-c1-s1-chapter-highlight">[1-3]</span> REPORT
+              CHAPTER <span class="g6-c1-s1-chapter-highlight">${formatChapters(chapters)}</span> REPORT
             </div>
           </div>
         </div>

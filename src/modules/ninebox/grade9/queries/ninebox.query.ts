@@ -298,7 +298,7 @@ export function generateNineBoxQuery(chapters: number[]): string {
           SELECT 1 
           FROM ${nineBoxConfig.tables.userMeta} um 
           WHERE um.user_id = i.user_id 
-            AND um.meta_key = "${nineBoxConfig.metaKeys.schoolName}" 
+            AND um.meta_key = "${nineBoxConfig.metaKeys.school_id}" 
             AND um.meta_value = ?
       )
       AND EXISTS (

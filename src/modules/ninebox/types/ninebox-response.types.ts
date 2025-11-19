@@ -76,7 +76,7 @@ export type NineBoxConfig = {
   };
   metaKeys: {
     grades: string;
-    schoolName: string;
+    school_id: string;
   };
   gradeValue: string;
 };
@@ -97,6 +97,8 @@ export interface IFinalResponseNinebox {
   schoolName: string;
   teacherName: string;
   section: string | null | undefined;
+  chapters: number[];
+  grade: string;
   coordinates: CoordinatesMap;
 }
 

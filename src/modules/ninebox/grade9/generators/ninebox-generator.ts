@@ -19,6 +19,8 @@ export const nineBoxGenerator = ({
   year,
   schoolName,
   section,
+  chapters,
+  grade,
   teacherName,
 
   coordinates,
@@ -27,6 +29,8 @@ export const nineBoxGenerator = ({
     year,
     schoolName,
     section,
+    chapters,
+    grade,
     teacherName,
 
     coordinates,

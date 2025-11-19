@@ -103,11 +103,12 @@ export class NineBoxReportController {
 
       // Get school name
       const schoolName = await getSchoolName(school_id);
+      const grade = "9";
 
       // Generate and run nine-box query
       const nineBoxSql = generateNineBoxQuery(chapters);
       const nineBoxQuery: UserResponse[] = await runQuery(nineBoxSql, [
-        schoolName,
+        school_id,
         section,
         section,
       ]);
@@ -123,6 +124,8 @@ export class NineBoxReportController {
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
         schoolName,
         section,
+        chapters,
+        grade,
         teacher_name,
         processedCoordinates,
       );
