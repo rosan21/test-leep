@@ -8,8 +8,7 @@ import { awsConfig } from "@/config";
 // ============================================================================
 const IMAGES_PATH = `${awsConfig.s3.assetBaseUrl}/images`;
 const DATA_REPORT_IMAGES_PATH = `${IMAGES_PATH}/data_report`;
-// const NINEBOX_IMAGES_PATH = `${IMAGES_PATH}/ninebox`;
-const NINEBOX_IMAGES_PATH = `../../../assets/images/ninebox`;
+const NINEBOX_IMAGES_PATH = `${IMAGES_PATH}/ninebox`;
 
 const COMMON_IMAGES_PATH = `${DATA_REPORT_IMAGES_PATH}/common`;
 

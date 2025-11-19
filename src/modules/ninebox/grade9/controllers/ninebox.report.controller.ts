@@ -112,8 +112,13 @@ export class NineBoxReportController {
         section,
       ]);
 
+      console.log("Nine-box query executed successfully.");
+      console.log(`Records: ${JSON.stringify(nineBoxQuery)}`);
+
       // Process the coordinates from the query result
       const processedCoordinates: CoordinatesMap = await processCoordinates(nineBoxQuery);
+      console.log("Processed Coordinates:");
+      console.log(processedCoordinates);
 
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
         schoolName,
@@ -125,7 +130,8 @@ export class NineBoxReportController {
       const processingTime = Date.now() - startTime;
 
       const sectionPart = section ? `section_${section}_` : "";
-      const baseFileName = `grade_9_${sectionPart}${schoolName.replace(/\s+/g, "_")}_${Date.now()}`;
+      const chapterPart = chapters.length > 0 ? `chapters_${chapters.join("_")}_` : "";
+      const baseFileName = `grade_9_${sectionPart}${chapterPart}${schoolName.replace(/\s+/g, "_")}_${Date.now()}`;
 
       const { buffer, fileSize, generationTime } = await PdfGeneratorService.generatePdf({
         htmlContent: nineBoxGenerator(finalResponseData),

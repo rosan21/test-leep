@@ -25,7 +25,7 @@ import renderSchoolInfo from "@/shared/utils/render-school-info.util";
  * @returns {string} - The complete HTML template as a string
  */
 export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string => {
-  const { year, schoolName, teacherName, section } = params;
+  const { year, schoolName, teacherName, section, coordinates } = params;
 
   return `
 <!DOCTYPE html>
@@ -43,7 +43,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
     <div class="g6-c1-s1-page">
       <div class="g6-c1-s1-container">
         <div class="g6-c1-s1-left-section">
-          <img src="../../images/ninebox/9box.webp" class="g6-c1-s1-image-placeholder" />
+          <img src="${NINEBOX_IMAGES_PATH}/9box.webp" class="g6-c1-s1-image-placeholder" />
         </div>
 
         <div class="g6-c1-s1-right-section">
