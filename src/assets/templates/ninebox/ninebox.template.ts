@@ -18,7 +18,11 @@ import { NINEBOX_IMAGES_PATH } from "@/modules/report/utils/constants";
 // ============================================================================
 import renderSchoolInfo from "@/shared/utils/render-school-info.util";
 import { getOrdinal, formatChapters } from "@/modules/ninebox/utils/formatters";
-import { extractCoordinatesCount } from "@/modules/ninebox/utils/coordinates.util";
+import {
+  renderStudentList,
+  ExtractCoordinatesCount,
+  ExtractCoordinatesStudents,
+} from "@/modules/ninebox/utils/coordinates.util";
 
 /**
  * Generates the HTML template for Chapter 1 report
@@ -26,22 +30,35 @@ import { extractCoordinatesCount } from "@/modules/ninebox/utils/coordinates.uti
  * @param {IFinalResponseChapter1} params - The parameters containing chapter data
  * @returns {string} - The complete HTML template as a string
  */
-export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string => {
-  const { year, schoolName, teacherName, section, chapters, grade, coordinates } = params;
-
+export const getNineBoxHtmlTemplate = (
+  params: IFinalResponseNinebox & ExtractCoordinatesCount & ExtractCoordinatesStudents,
+): string => {
   const {
+    year,
+    schoolName,
+    teacherName,
+    section,
+    chapters,
+    grade,
     a0_count,
     a1_count,
     a2_count,
-
     b0_count,
     b1_count,
     b2_count,
-
     c0_count,
     c1_count,
     c2_count,
-  } = extractCoordinatesCount(coordinates);
+    a0Students,
+    a1Students,
+    a2Students,
+    b0Students,
+    b1Students,
+    b2Students,
+    c0Students,
+    c1Students,
+    c2Students,
+  } = params;
 
   return `
 <!DOCTYPE html>
@@ -252,7 +269,8 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
           <div class="x-axis-arrow"></div>
         </div>
 
-        <!-- <div class="summary">
+        <!-- 
+        <div class="summary">
                 <div class="summary-box">Total Summary</div>
                 <div class="equals">=</div>
                 <div class="summary-item">
@@ -266,7 +284,8 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div class="summary-item">
                     <div class="needs-development"><span>Needs Development: 20</span></div>
                 </div>
-            </div> -->
+            </div> 
+          -->
       </div>
     </div>
 
@@ -284,66 +303,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${a1_count} Students</div>
           </div>
           <div class="student-grid">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(a1Students)}
           </div>
         </div>
 
@@ -356,42 +316,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${a2_count} Students</div>
           </div>
           <div class="student-grid a2-grid">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(a2Students)}
           </div>
         </div>
       </div>
@@ -411,66 +336,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${b1_count} Students</div>
           </div>
           <div class="student-grid" style="background: #a5d9d9">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(b1Students)}
           </div>
         </div>
 
@@ -483,43 +349,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${b2_count} Students</div>
           </div>
           <div class="student-grid" style="background: #7fa9a9">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-          </div>
+            ${renderStudentList(b2Students)}
         </div>
       </div>
     </div>
@@ -538,66 +368,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${a0_count} Students</div>
           </div>
           <div class="student-grid" style="background: #ae7777">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(a0Students)}
           </div>
         </div>
 
@@ -610,42 +381,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${b0_count} Students</div>
           </div>
           <div class="student-grid" style="background: #9b6868">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(b0Students)}
           </div>
         </div>
       </div>
@@ -665,66 +401,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${c1_count} Students</div>
           </div>
           <div class="student-grid" style="background: #9f74ab">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(c1Students)}
           </div>
         </div>
 
@@ -737,42 +414,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${c2_count} Students</div>
           </div>
           <div class="student-grid" style="background: #9173a2">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(c2Students)}
           </div>
         </div>
       </div>
@@ -792,66 +434,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="student-count">${c0_count} Students</div>
           </div>
           <div class="student-grid" style="background: #b2ae75">
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
-            <div class="column">
-              <div class="student-name">1. Dave Swift</div>
-              <div class="student-name">2. Dave Swift</div>
-              <div class="student-name">3. Dave Swift</div>
-              <div class="student-name">4. Dave Swift</div>
-              <div class="student-name">5. Dave Swift</div>
-              <div class="student-name">6. Dave Swift</div>
-              <div class="student-name">7. Dave Swift</div>
-              <div class="student-name">8. Dave Swift</div>
-              <div class="student-name">9. Dave Swift</div>
-              <div class="student-name">10. Dave Swift</div>
-            </div>
+            ${renderStudentList(c0Students)}
           </div>
         </div>
       </div>

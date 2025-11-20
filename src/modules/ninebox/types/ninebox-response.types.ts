@@ -81,6 +81,9 @@ export type NineBoxConfig = {
   gradeValue: string;
 };
 
+/**
+ * Represents the result structure when extracting chapter data.
+ */
 export interface ChapterDataResult {
   allForms: number[];
   allQuestion3Fields: number[];
@@ -92,6 +95,9 @@ export interface ChapterDataResult {
   }[];
 }
 
+/**
+ * Final response structure for the Grade 9 Nine-Box report.
+ */
 export interface IFinalResponseNinebox {
   year: number;
   schoolName: string;
@@ -102,6 +108,9 @@ export interface IFinalResponseNinebox {
   coordinates: CoordinatesMap;
 }
 
+/**
+ * Represents the structure of a successful Nine Box report generation response.
+ */
 export interface INineboxGenerationSuccess {
   fileUrl: string;
   fileName: string;
@@ -113,8 +122,5 @@ export interface INineboxGenerationSuccess {
   teacherName: string;
   generatedAt: string;
   reportType: string;
-  fileSize?: number;
-
-  // and many more any fields
-  [key: string]: any;
+  fileSize: number;
 }

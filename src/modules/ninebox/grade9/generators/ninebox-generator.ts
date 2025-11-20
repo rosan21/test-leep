@@ -6,8 +6,15 @@ import { IFinalResponseNinebox } from "@/modules/ninebox/types";
 // ============================================================================
 // TEMPLATE IMPORTS
 // ============================================================================
-
 import { getNineBoxHtmlTemplate } from "@/assets/templates/ninebox/ninebox.template";
+
+// ============================================================================
+// UTIL IMPORTS
+// ============================================================================
+import {
+  extractCoordinatesCount,
+  extractCoordinatesStudents,
+} from "@/modules/ninebox/utils/coordinates.util";
 
 /**
  * Generates the HTML content for the nine-box report, including the nine-box grid and student lists.
@@ -22,19 +29,27 @@ export const nineBoxGenerator = ({
   chapters,
   grade,
   teacherName,
-
   coordinates,
 }: IFinalResponseNinebox): string => {
-  const params = {
+  const baseParams = {
     year,
     schoolName,
     section,
     chapters,
     grade,
     teacherName,
-
     coordinates,
   };
 
-  return getNineBoxHtmlTemplate(params);
+  const counts = extractCoordinatesCount(coordinates);
+  const students = extractCoordinatesStudents(coordinates);
+
+  // Merge everything into a single object
+  const templateParams = {
+    ...baseParams,
+    ...counts,
+    ...students,
+  };
+
+  return getNineBoxHtmlTemplate(templateParams);
 };

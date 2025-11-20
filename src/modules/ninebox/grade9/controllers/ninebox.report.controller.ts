@@ -113,13 +113,8 @@ export class NineBoxReportController {
         section,
       ]);
 
-      console.log("Nine-box query executed successfully.");
-      console.log(`Records: ${JSON.stringify(nineBoxQuery)}`);
-
       // Process the coordinates from the query result
       const processedCoordinates: CoordinatesMap = await processCoordinates(nineBoxQuery);
-      console.log("Processed Coordinates:");
-      console.log(processedCoordinates);
 
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
         schoolName,
@@ -157,13 +152,6 @@ export class NineBoxReportController {
         generatedAt: new Date().toISOString(),
         reportType: "NineBox",
         fileSize: fileSize,
-
-        //
-        coordinates: processedCoordinates,
-        totalStudents: Object.values(processedCoordinates).reduce(
-          (total, students) => total + students.length,
-          0,
-        ),
       };
 
       const response = ApiResponseBuilder.success(
