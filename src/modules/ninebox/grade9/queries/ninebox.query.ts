@@ -1,5 +1,5 @@
 import { nineBoxConfig } from "@/modules/ninebox/utils/constants";
-import { getChapterData, validateChapters } from "@/modules/ninebox/utils/helpers";
+import { getChapterData, validateChapters } from "@/modules/ninebox/utils/chapter.util";
 
 /**
  * Generates a dynamic SQL query for the Nine Box report based on selected chapters.

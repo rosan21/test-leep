@@ -18,6 +18,7 @@ import { NINEBOX_IMAGES_PATH } from "@/modules/report/utils/constants";
 // ============================================================================
 import renderSchoolInfo from "@/shared/utils/render-school-info.util";
 import { getOrdinal, formatChapters } from "@/modules/ninebox/utils/formatters";
+import { extractCoordinatesCount } from "@/modules/ninebox/utils/coordinates.util";
 
 /**
  * Generates the HTML template for Chapter 1 report
@@ -27,6 +28,20 @@ import { getOrdinal, formatChapters } from "@/modules/ninebox/utils/formatters";
  */
 export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string => {
   const { year, schoolName, teacherName, section, chapters, grade, coordinates } = params;
+
+  const {
+    a0_count,
+    a1_count,
+    a2_count,
+
+    b0_count,
+    b1_count,
+    b2_count,
+
+    c0_count,
+    c1_count,
+    c2_count,
+  } = extractCoordinatesCount(coordinates);
 
   return `
 <!DOCTYPE html>
@@ -122,7 +137,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${c2_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -134,7 +149,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> High SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${b2_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -146,7 +161,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> High SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${a2_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -159,7 +174,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${c1_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -171,7 +186,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${b1_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -183,7 +198,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${a1_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -196,7 +211,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${c0_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -208,7 +223,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${b0_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -220,7 +235,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
                 <div><span class="bullet"></span> Low SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">24</div>
+                <div class="count-circle">${a0_count}</div>
                 <div class="student-label">Students</div>
               </div>
             </div>
@@ -266,7 +281,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">A1</div>
             <span class="badge">High Engagement</span>
             <span class="badge">Moderate SEL</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${a1_count} Students</div>
           </div>
           <div class="student-grid">
             <div class="column">
@@ -338,7 +353,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">A2</div>
             <span class="badge">High Engagement</span>
             <span class="badge">High SEL</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${a2_count} Students</div>
           </div>
           <div class="student-grid a2-grid">
             <div class="column">
@@ -393,7 +408,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">B1</div>
             <span class="badge">Moderate Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${b1_count} Students</div>
           </div>
           <div class="student-grid" style="background: #a5d9d9">
             <div class="column">
@@ -465,7 +480,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">B2</div>
             <span class="badge">Moderate Engagement</span>
             <span class="badge">High SEL Competence</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${b2_count} Students</div>
           </div>
           <div class="student-grid" style="background: #7fa9a9">
             <div class="column">
@@ -520,7 +535,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">A0</div>
             <span class="badge">High Engagement</span>
             <span class="badge">Low SEL Competence</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${a0_count} Students</div>
           </div>
           <div class="student-grid" style="background: #ae7777">
             <div class="column">
@@ -592,7 +607,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">B0</div>
             <span class="badge">Moderate Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${b0_count} Students</div>
           </div>
           <div class="student-grid" style="background: #9b6868">
             <div class="column">
@@ -647,7 +662,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">C1</div>
             <span class="badge">Low Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${c1_count} Students</div>
           </div>
           <div class="student-grid" style="background: #9f74ab">
             <div class="column">
@@ -719,7 +734,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">C2</div>
             <span class="badge">Low Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${c2_count} Students</div>
           </div>
           <div class="student-grid" style="background: #9173a2">
             <div class="column">
@@ -774,7 +789,7 @@ export const getNineBoxHtmlTemplate = (params: IFinalResponseNinebox): string =>
             <div class="box-label">C0</div>
             <span class="badge">Low Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">38 Students</div>
+            <div class="student-count">${c0_count} Students</div>
           </div>
           <div class="student-grid" style="background: #b2ae75">
             <div class="column">
