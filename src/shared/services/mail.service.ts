@@ -3,7 +3,7 @@ import axios from "axios";
 // ============================================================================
 // CONFIG IMPORTS
 // ============================================================================
-import { appConfig } from "../../config";
+import { appConfig } from "@/config";
 
 class MailService {
   public static async sendMail({

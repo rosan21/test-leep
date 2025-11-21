@@ -1,17 +1,17 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { IPostFilterParams, IPost, IPostServiceResponse } from "../types";
+import { IPostFilterParams, IPost, IPostServiceResponse } from "@/modules/accumulate/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { post } from "../queries";
+import { post } from "@/modules/accumulate/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../core/database/query";
+import { runQuery } from "@/core/database/query";
 
 /**
  * Service class for handling post-related business logic

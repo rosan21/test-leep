@@ -1,18 +1,18 @@
 import express from "express";
 
 // ============================================================================
-// CONTROLLER IMPORTS
+// GRADE WISE ROUTES
 // ============================================================================
-import { nineBoxReportController } from "./controllers/ninebox.report.controller";
+import { nineBoxReportController } from "./grade9/controllers/ninebox.report.controller";
 
 // ============================================================================
-// ROUTER DEFINITION
+// ROUTER SETUP
 // ============================================================================
 const router = express.Router();
 
 // ============================================================================
-// GENERATE NINE BOX REPORT ROUTES
+// GENERATE REPORTS FOR EACH GRADE
 // ============================================================================
-router.get("/chapter-1", nineBoxReportController);
+router.get("/grade-9", nineBoxReportController);
 
 export default router;

@@ -4,7 +4,7 @@ import rateLimit from "express-rate-limit";
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 /**
  * Rate limiting middleware for Express applications.

@@ -1,17 +1,21 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { IAssessmentFilterParams, IAssessment, IAssessmentServiceResponse } from "../types";
+import {
+  IAssessmentFilterParams,
+  IAssessment,
+  IAssessmentServiceResponse,
+} from "@/modules/accumulate/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { assessment } from "../queries";
+import { assessment } from "@/modules/accumulate/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../core/database/query";
+import { runQuery } from "@/core/database/query";
 
 /**
  * Service class for handling assessment-related business logic

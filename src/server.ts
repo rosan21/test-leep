@@ -1,3 +1,4 @@
+import "module-alias/register";
 import cluster from "cluster";
 
 // ==========================================
@@ -9,8 +10,8 @@ import { createApp, closeApp } from "./app";
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { logger } from "./core/logger/logger.service";
-import { closePool, connectDB } from "./core/database/connection";
+import { logger } from "@/core/logger/logger.service";
+import { closePool, connectDB } from "@/core/database/connection";
 
 /**
  * Main entry point for the application.

@@ -4,7 +4,7 @@ import { ConsoleTransportInstance } from "winston/lib/winston/transports";
 // ================================================
 // CONFIG IMPORTS
 // ================================================
-import { loggerConfig } from "../../../config";
+import { loggerConfig } from "@/config";
 
 /**
  * Creates a Console transport for Winston logger.

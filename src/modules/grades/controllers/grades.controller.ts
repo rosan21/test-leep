@@ -4,23 +4,23 @@ import { StatusCodes } from "http-status-codes";
 // ==========================================
 // SERVICES IMPORTS
 // ==========================================
-import { GradesService } from "../services/grades.service";
+import { GradesService } from "@/modules/grades/services/grades.service";
 
 // ==========================================
 // UTILS IMPORTS
 // ==========================================
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ==========================================
 // SWAGGER IMPORTS
 // ==========================================
-import { Swagger } from "../../../core/swagger/decorators";
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 // ==========================================
 // TYPES IMPORTS
 // ==========================================
-import { GradeKey } from "../types";
+import { GradeKey } from "@/modules/grades/types";
 
 /**
  * Controller for managing grades operations.

@@ -4,7 +4,7 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 /**
  * Middleware to handle 404 Not Found errors.

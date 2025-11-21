@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { ISurveyResponse } from "../../../shared/types";
+import { ISurveyResponse } from "@/shared/types";
 
 /**
  * Generic function to process survey responses for any question.

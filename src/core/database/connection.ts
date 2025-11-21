@@ -6,8 +6,8 @@ import { pool } from "./pool";
 // ============================================================================
 // ERROR HANDLER IMPORTS
 // ============================================================================
-import { DatabaseErrorHandler } from "../../shared/errors/database.error";
-import { CentralizedErrorHandler } from "../../shared/services/error-handle.service";
+import { DatabaseErrorHandler } from "@/shared/errors/database.error";
+import { CentralizedErrorHandler } from "@/shared/services/error-handle.service";
 
 /**
  * Establishes a connection to the database using the connection pool.

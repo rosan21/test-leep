@@ -4,23 +4,23 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { ISurveyQueryParams, ISurveyFilterParams } from "../types";
+import { ISurveyQueryParams, ISurveyFilterParams } from "@/modules/accumulate/types";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { SurveyService } from "../services/survey.service";
+import { SurveyService } from "@/modules/accumulate/services/survey.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
-import { Swagger } from "../../../core/swagger/decorators";
+import { Swagger } from "@/core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 /**
  * Controller for handling survey-related HTTP requests

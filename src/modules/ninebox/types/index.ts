@@ -1,1 +1,9 @@
-export { UserResponse, CoordinatesMap } from "./ninebox-response.types";
+export {
+  UserResponse,
+  CoordinatesMap,
+  WeekData,
+  ChapterData,
+  NineBoxConfig,
+  IFinalResponseNinebox,
+  INineboxGenerationSuccess,
+} from "./ninebox-response.types";

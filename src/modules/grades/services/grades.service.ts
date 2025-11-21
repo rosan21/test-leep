@@ -1,12 +1,12 @@
 // ==========================================
 // TYPES IMPORTS
 // ==========================================
-import { GradeKey, WorkshopItem } from "../types";
+import { GradeKey, WorkshopItem } from "@/modules/grades/types";
 
 // ==========================================
 // UTILS IMPORTS
 // ==========================================
-import { grades } from "../utils/constants.util";
+import { grades } from "@/modules/grades/utils/constants.util";
 
 /**
  * Service for handling grades operations.
@@ -32,8 +32,6 @@ export class GradesService {
     try {
       const gradeData = grades[grade];
 
-      console.log("Grade Data:", gradeData);
-
       if (!gradeData) {
         throw new Error(`Grade "${grade}" not found`);
       }
@@ -42,8 +40,6 @@ export class GradesService {
         id: Number(id),
         title,
       }));
-      // TODO: remove this log
-      console.log("Mapped Result:", result);
       return result;
     } catch (error) {
       throw error;

@@ -1,7 +1,7 @@
 // ============================================================================
 // CONFIG IMPORTS
 // ============================================================================
-import { awsConfig } from "../../config";
+import { awsConfig } from "@/config";
 
 // ============================================================================
 // AWS S3 CLIENT IMPORTS
@@ -11,7 +11,7 @@ import { PutObjectCommand, PutObjectCommandOutput, S3Client } from "@aws-sdk/cli
 // ============================================================================
 // LOGGER IMPORTS
 // ============================================================================
-import { logger } from "../../core/logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 /**
  * Interface for S3 upload response

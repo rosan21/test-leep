@@ -1,23 +1,27 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { IDashboardFilterParams, IDashboardStats, IDashboardStatResult } from "../types";
+import {
+  IDashboardFilterParams,
+  IDashboardStats,
+  IDashboardStatResult,
+} from "@/modules/accumulate/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { dashboardStats } from "../queries";
+import { dashboardStats } from "@/modules/accumulate/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../core/database/query";
-import { logger } from "../../../core/logger/logger.service";
+import { runQuery } from "@/core/database/query";
+import { logger } from "@/core/logger/logger.service";
 
 // ============================================================================
 // CACHING IMPORTS
 // ============================================================================
-import { CacheService } from "../../../core/cache/cache.service";
+import { CacheService } from "@/core/cache/cache.service";
 
 /**
  * Service class for handling dashboard statistics business logic

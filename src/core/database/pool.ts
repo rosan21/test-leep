@@ -1,6 +1,14 @@
 import mysql from "mysql";
-import { dbConfig } from "../../config/database.config";
-import { DatabaseErrorHandler } from "../../shared/errors/database.error";
+
+// ============================================================================
+// CONFIG IMPORTS
+// ============================================================================
+import { dbConfig } from "@/config";
+
+// ============================================================================
+// ERROR HANDLER IMPORTS
+// ============================================================================
+import { DatabaseErrorHandler } from "@/shared/errors/database.error";
 
 export const pool = mysql.createPool(dbConfig);
 

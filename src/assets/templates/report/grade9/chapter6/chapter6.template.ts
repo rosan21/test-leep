@@ -1,17 +1,17 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { IFinalResponseChapter6 } from "../../../../../modules/report/grade9/types";
+import { IFinalResponseChapter6 } from "@/modules/report/grade9/types";
 
 // ============================================================================
 // STYLE IMPORTS
 // ============================================================================
-import { chapterSixStyles } from "../../../../styles/grades/grade9/chapter6.style";
+import { chapterSixStyles } from "@/assets/styles/grades/grade9/chapter6.style";
 
 // ============================================================================
 // CONSTANTS IMPORTS
 // ============================================================================
-import { GRADE_9_CHAPTER_SIX_IMAGE_PATH } from "../../../../../modules/report/grade9/utils/constants";
+import { GRADE_9_CHAPTER_SIX_IMAGE_PATH } from "@/modules/report/grade9/utils/constants";
 
 /**
  * Generates the HTML template for Chapter 6 of the report.

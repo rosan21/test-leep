@@ -5,13 +5,13 @@ import jwt, { JsonWebTokenError } from "jsonwebtoken";
 // ============================================================================
 // CONFIG IMPORTS
 // ============================================================================
-import { appConfig } from "../../config";
+import { appConfig } from "@/config";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
-import { RequestUser } from "../../shared/types";
+import { RequestUser } from "@/shared/types";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================================================
 // TYPES

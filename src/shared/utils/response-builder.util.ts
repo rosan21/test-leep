@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { IApiResponse } from "../types";
+import { IApiResponse } from "@/shared/types";
 
 /**
  * Response builder utility class for creating consistent API responses

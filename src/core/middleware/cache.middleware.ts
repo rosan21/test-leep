@@ -3,13 +3,13 @@ import { Request, Response, NextFunction } from "express";
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { logger } from "../logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 // ============================================================================
 // CACHING IMPORTS
 // ============================================================================
-import { CacheService } from "../cache/cache.service";
-import { CacheKeyOptions, CacheMiddlewareOptions, CachedResponse } from "../cache/types";
+import { CacheService } from "@/core/cache/cache.service";
+import { CacheKeyOptions, CacheMiddlewareOptions, CachedResponse } from "@/core/cache/types";
 
 /**
  * Cache middleware factory function

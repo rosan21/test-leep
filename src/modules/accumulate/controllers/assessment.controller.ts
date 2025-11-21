@@ -4,23 +4,23 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { IAssessmentQueryParams, IAssessmentFilterParams } from "../types";
+import { IAssessmentQueryParams, IAssessmentFilterParams } from "@/modules/accumulate/types";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { AssessmentService } from "../services/assessment.service";
+import { AssessmentService } from "@/modules/accumulate/services/assessment.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
-import { Swagger } from "../../../core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
 
 /**
  * Controller for handling assessment-related HTTP requests

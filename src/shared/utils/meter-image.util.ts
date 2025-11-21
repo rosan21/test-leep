@@ -1,7 +1,7 @@
 // ============================================================================
 //  CONSTANT IMPORTS
 // ============================================================================
-import { METER_IMAGE_PATH } from "../../modules/report/utils/constants";
+import { METER_IMAGE_PATH } from "@/modules/report/utils/constants";
 
 /**
  * Utility function to determine the type of meter image based on the highest percentage option.
