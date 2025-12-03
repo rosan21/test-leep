@@ -1,25 +1,4 @@
 services:
-  # Redis Cache Service
-  redis:
-    image: redis:7-alpine
-    container_name: leep-redis
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-defaultpassword}
-    volumes:
-      - redis_data:/data
-    environment:
-      - REDIS_PASSWORD=${REDIS_PASSWORD:-defaultpassword}
-    healthcheck:
-      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 1
-    networks:
-      - leep-network
-
-  # Main Application
   app:
     build:
       context: .
@@ -37,12 +16,12 @@ services:
       - REDIS_DB=0
     env_file:
       - .env
-    depends_on:
-      redis:
-        condition: service_healthy
     restart: unless-stopped
-    networks:
-      - leep-network
+    # depends_on:
+      # redis:
+      #   condition: service_healthy
+    # networks:
+    #   - leep-network
     # healthcheck:
     #   test:
     #     [
@@ -56,26 +35,48 @@ services:
     #   retries: 3
     #   start_period: 40s
 
+  # Redis Cache Service
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: leep-redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-defaultpassword}
+  #   volumes:
+  #     - redis_data:/data
+  #   environment:
+  #     - REDIS_PASSWORD=${REDIS_PASSWORD:-defaultpassword}
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+  #     interval: 10s
+  #     timeout: 3s
+  #     retries: 1
+  #   networks:
+  #     - leep-network
+
+  # Main Application
+
   # Redis Commander (Optional - for Redis GUI)
-  redis-commander:
-    image: rediscommander/redis-commander:latest
-    container_name: leep-redis-commander
-    restart: unless-stopped
-    ports:
-      - "8081:8081"
-    environment:
-      - REDIS_HOSTS=local:redis:${REDIS_PORT:-6379}:0:${REDIS_PASSWORD:-defaultpassword}
-    depends_on:
-      - redis
-    networks:
-      - leep-network
-    profiles:
-      - debug # Only start with --profile debug
+  # redis-commander:
+  #   image: rediscommander/redis-commander:latest
+  #   container_name: leep-redis-commander
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8081:8081"
+  #   environment:
+  #     - REDIS_HOSTS=local:redis:${REDIS_PORT:-6379}:0:${REDIS_PASSWORD:-defaultpassword}
+  #   depends_on:
+  #     - redis
+  #   networks:
+  #     - leep-network
+  #   profiles:
+  #     - debug # Only start with --profile debug
 
-volumes:
-  redis_data:
-    driver: local
+# volumes:
+#   redis_data:
+#     driver: local
 
-networks:
-  leep-network:
-    driver: bridge
+# networks:
+#   leep-network:
+#     driver: bridge
