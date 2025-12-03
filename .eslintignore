@@ -1,7 +1,0 @@
-dist/
-node_modules/
-
-src/assets/**/*.{png,jpg,jpeg,svg,ttf,woff,woff2}
-
-docs/
-**/*.md
