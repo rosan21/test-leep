@@ -32,7 +32,6 @@ import {
 // ============================================================================
 import { chapterOneDocumentGenerator } from "@/modules/report/grade10/generators";
 import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
-import { MailService } from "@/shared/services/mail.service";
 
 // ============================================================================
 // UTILS IMPORTS
@@ -249,16 +248,6 @@ export class Chapter1ReportController {
       // Create dynamic success message based on whether section is provided
       const sectionMessage = section ? ` Section ${section}` : "";
       const successMessage = `Grade 10 Chapter 1${sectionMessage} report for ${schoolName} generated successfully`;
-
-      await MailService.sendMail({
-        to: teacher_name,
-        template: "report_success",
-        data: {
-          school_name: schoolName,
-          request: "success",
-          url: successData.fileUrl,
-        },
-      });
 
       const response = ApiResponseBuilder.success(successMessage, successData, {
         processingTime,
