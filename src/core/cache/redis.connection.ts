@@ -47,6 +47,7 @@ class RedisConnection {
           connectTimeout: redisConfig.connectTimeout,
           //   commandTimeout: redisConfig.commandTimeout,
         },
+        username: redisConfig.username,
         password: redisConfig.password,
         database: redisConfig.db,
       });
