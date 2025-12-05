@@ -39,14 +39,6 @@ router.use("/grades", authAndRequireTeacher, gradeRouter);
 // Admin-only routes
 router.use("/admin", authAndRequireAdmin, adminRouter);
 
-// Admin and teacher routes
-// router.use("/report", reportRouter);
-// router.use("/accumulate", accumulateRouter);
-// router.use("/nine-box", nineBoxRouter);
-
-// // Admin-only routes
-// router.use("/admin", adminRouter);
-
 // ============================================================================
 // EXPORTS
 // ============================================================================

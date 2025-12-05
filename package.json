@@ -13,9 +13,7 @@
     "eslint": "npx eslint .",
     "eslint-fix": "npx eslint . --fix",
     "prettier": "npx prettier --write .",
-    "prepare": "husky",
-    "dev:redis": "docker run --name leep-redis -p 6379:6379 -d redis:7-alpine redis-server --requirepass password",
-    "dev:stop-redis": "docker stop leep-redis && docker rm leep-redis"
+    "prepare": "husky"
   },
   "dependencies": {
     "@aws-sdk/client-cloudwatch-logs": "^3.839.0",
