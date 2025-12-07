@@ -42,8 +42,8 @@ class PdfGenerationError extends Error {
 
 class PdfGeneratorService {
   // BALANCED TIMEOUTS - Reasonable but not excessive
-  private static readonly DEFAULT_BROWSER_TIMEOUT = 30000; // 30 seconds
-  private static readonly DEFAULT_PAGE_TIMEOUT = 60000; // 60 seconds (more time for images)
+  private static readonly DEFAULT_BROWSER_TIMEOUT = 60000; // 60 seconds
+  private static readonly DEFAULT_PAGE_TIMEOUT = 120000; // 2 minutes
   private static readonly DEFAULT_OUTPUT_DIR = "./generated-pdfs";
 
   /**
