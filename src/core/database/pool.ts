@@ -1,4 +1,4 @@
-import mysql from "mysql";
+import mysql from "mysql2/promise";
 
 // ============================================================================
 // CONFIG IMPORTS
@@ -10,15 +10,23 @@ import { dbConfig } from "@/config";
 // ============================================================================
 import { DatabaseErrorHandler } from "@/shared/errors/database.error";
 
-export const pool = mysql.createPool(dbConfig);
+export const pool = mysql.createPool({
+  ...dbConfig,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 0,
+});
 
-pool.on("connection", (connection) => {
+// Pool event listeners (using underlying Pool events)
+(pool as any).on?.("connection", (connection: any) => {
   DatabaseErrorHandler.logConnectionEstablished(connection.threadId, {
     operation: "pool_connection",
   });
 });
 
-pool.on("error", (err) => {
+(pool as any).on?.("error", (err: any) => {
   DatabaseErrorHandler.handlePoolError(err, {
     operation: "pool_error",
   });

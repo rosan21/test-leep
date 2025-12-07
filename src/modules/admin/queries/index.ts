@@ -3,6 +3,8 @@
 // ============================================================================
 export {
   createPendingRequestQuery,
+  getLastRequestTimeWithLockQuery,
+  getLastRequestTimeQuery,
   approveRequestQuery,
   rejectRequestQuery,
   getPendingRequestByIdQuery,

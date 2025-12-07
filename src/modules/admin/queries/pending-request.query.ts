@@ -22,6 +22,31 @@ export const createPendingRequestQuery = () => {
 };
 
 // ============================================================================
+// SELECT WITH ROW LOCK (FOR TRANSACTIONS)
+// ============================================================================
+export const getLastRequestTimeWithLockQuery = () => {
+  return `
+    SELECT date_time 
+    FROM pending_requests 
+    ORDER BY date_time DESC 
+    LIMIT 1 
+    FOR UPDATE
+  `;
+};
+
+// ============================================================================
+// SELECT WITHOUT LOCK (FOR READ-ONLY OPERATIONS)
+// ============================================================================
+export const getLastRequestTimeQuery = () => {
+  return `
+    SELECT date_time 
+    FROM pending_requests 
+    ORDER BY date_time DESC 
+    LIMIT 1
+  `;
+};
+
+// ============================================================================
 // UPDATE
 // ============================================================================
 export const approveRequestQuery = () => {
@@ -56,15 +81,6 @@ export const getPendingRequestByIdQuery = () => {
     SELECT *
     FROM pending_requests
     WHERE id = ?;
-  `;
-};
-
-export const getLastRequestTimeQuery = () => {
-  return `
-    SELECT date_time 
-    FROM pending_requests 
-    ORDER BY date_time DESC 
-    LIMIT 1
   `;
 };
 
