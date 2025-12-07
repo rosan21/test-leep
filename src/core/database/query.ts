@@ -16,66 +16,64 @@ import { DatabaseErrorHandler } from "@/shared/errors/database.error";
  * @param {string} [context.operation] - The operation name for logging.
  * @returns {Promise<any>} - A promise that resolves with the query results or rejects with an error.
  */
-export const runQuery = (
+export const runQuery = async (
   query: string,
   params: any[],
   context?: { requestId?: string; userId?: string; operation?: string },
 ): Promise<any> => {
-  return new Promise((resolve, reject) => {
-    pool.getConnection((err, connection) => {
-      if (err) {
-        DatabaseErrorHandler.handleConnectionError(err, {
-          operation: context?.operation || "getConnection",
-          query,
-          params,
-          requestId: context?.requestId,
-          userId: context?.userId,
-        });
+  let connection;
 
-        // Create and reject with CustomError
-        const customError = DatabaseErrorHandler.createConnectionError(
-          "Failed to get database connection",
-          err,
-        );
-        return reject(customError);
-      }
+  try {
+    // Get connection from pool
+    connection = await pool.getConnection();
 
-      const connectionId: number | undefined =
-        typeof connection.threadId === "number" ? connection.threadId : undefined;
+    const connectionId: number = connection.threadId;
 
-      connection.query(query, params, (error, results) => {
-        // Always release the connection back to the pool
-        connection.release();
+    // Execute query
+    const [results] = await connection.query(query, params);
 
-        if (error) {
-          DatabaseErrorHandler.handleQueryError(error, {
-            operation: context?.operation || "query",
-            query,
-            params,
-            connectionId,
-            requestId: context?.requestId,
-            userId: context?.userId,
-          });
+    // Log successful query (only in development)
+    // DatabaseErrorHandler.logQuerySuccess({
+    //   operation: context?.operation || "query",
+    //   query,
+    //   connectionId,
+    //   requestId: context?.requestId,
+    //   userId: context?.userId,
+    // });
 
-          // Create and reject with CustomError
-          const customError = DatabaseErrorHandler.createQueryError(
-            "Database query execution failed",
-            error,
-          );
-          return reject(customError);
-        }
+    return results;
+  } catch (err) {
+    const error = err instanceof Error ? err : new Error(String(err));
+    const connectionId = connection?.threadId;
 
-        // // Log successful query (only in development)
-        // DatabaseErrorHandler.logQuerySuccess({
-        //   operation: context?.operation || "query",
-        //   query,
-        //   connectionId,
-        //   requestId: context?.requestId,
-        //   userId: context?.userId,
-        // });
-
-        resolve(results);
+    // Connection error
+    if (!connection) {
+      DatabaseErrorHandler.handleConnectionError(error, {
+        operation: context?.operation || "getConnection",
+        query,
+        params,
+        requestId: context?.requestId,
+        userId: context?.userId,
       });
+
+      throw DatabaseErrorHandler.createConnectionError("Failed to get database connection", error);
+    }
+
+    // Query error
+    DatabaseErrorHandler.handleQueryError(error, {
+      operation: context?.operation || "query",
+      query,
+      params,
+      connectionId,
+      requestId: context?.requestId,
+      userId: context?.userId,
     });
-  });
+
+    throw DatabaseErrorHandler.createQueryError("Database query execution failed", error);
+  } finally {
+    // Always release the connection back to the pool
+    if (connection) {
+      connection.release();
+    }
+  }
 };

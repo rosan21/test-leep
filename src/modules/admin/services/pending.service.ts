@@ -1,4 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
+import { PoolConnection } from "mysql2/promise";
 
 // ============================================================================
 // QUERY IMPORTS
@@ -11,25 +12,28 @@ import {
   countQuery,
   listPendingRequestsQuery,
   requestStatisticsQuery,
+  getLastRequestTimeWithLockQuery,
 } from "@/modules/admin/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
 import { runQuery } from "@/core/database/query";
+import { getConnection } from "@/core/database/connection";
+import { logger } from "@/core/logger/logger.service";
 
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
 import { PendingRequestData } from "@/shared/types/pending.types";
-import { getLastRequestTimeQuery } from "../queries/pending-request.query";
 
 /**
  * Service for managing pending requests in the admin module.
  */
 export class PendingRequestService {
   /**
-   * Creates a new pending request in the database
+   * Creates a new pending request in the database with transaction safety
+   * Prevents race conditions by using row-level locking
    *
    * @param data - The data of the pending request
    * @returns The ID and scheduled date_time of the created pending request
@@ -38,52 +42,82 @@ export class PendingRequestService {
     data: PendingRequestData,
   ): Promise<{ id: string; date_time: string }> {
     const id = uuidv4();
+    let connection: PoolConnection | null = null;
 
-    // 1. get last reserved time
-    const lastResult = await runQuery(getLastRequestTimeQuery(), []);
+    try {
+      // Get a connection from the pool
+      connection = await getConnection();
 
-    const now = new Date();
-    let nextSlot: Date;
+      // Start transaction
+      await connection.beginTransaction();
 
-    if (lastResult.length === 0 || !lastResult[0].date_time) {
-      // No previous requests → assign now + 15 min
-      nextSlot = new Date(now.getTime() + 15 * 60 * 1000);
-    } else {
-      const lastTime = new Date(lastResult[0].date_time);
-      const slotAfterLast = new Date(lastTime.getTime() + 15 * 60 * 1000);
+      // 1. Get last reserved time WITH ROW LOCK
+      // The FOR UPDATE clause locks the row, preventing other transactions
+      // from reading it until this transaction completes
+      const [lastResult] = await connection.query(getLastRequestTimeWithLockQuery());
+      const lastRows = lastResult as any[];
 
-      // compare if last slot is still in the future or already passed
-      if (slotAfterLast < now) {
-        // If last slot already expired → assign now + 15 min
+      const now = new Date();
+      let nextSlot: Date;
+
+      if (lastRows.length === 0 || !lastRows[0].date_time) {
+        // No previous requests → assign now + 15 min
         nextSlot = new Date(now.getTime() + 15 * 60 * 1000);
       } else {
-        // Else assign 15 minutes after last slot
-        nextSlot = slotAfterLast;
+        const lastTime = new Date(lastRows[0].date_time);
+        const slotAfterLast = new Date(lastTime.getTime() + 15 * 60 * 1000);
+
+        // Compare if last slot is still in the future or already passed
+        if (slotAfterLast < now) {
+          // If last slot already expired → assign now + 15 min
+          nextSlot = new Date(now.getTime() + 15 * 60 * 1000);
+        } else {
+          // Else assign 15 minutes after last slot
+          nextSlot = slotAfterLast;
+        }
+      }
+
+      // Format datetime for MySQL
+      const formattedDateTime = nextSlot.toISOString().slice(0, 19).replace("T", " ");
+
+      // 2. Insert the new pending request
+      const params = [
+        id,
+        data.method,
+        data.path,
+        JSON.stringify(data.params || {}),
+        JSON.stringify(data.query || {}),
+        JSON.stringify(data.body || {}),
+        JSON.stringify(data.headers || {}),
+        data.ip,
+        data.original_url,
+        formattedDateTime,
+      ];
+
+      await connection.query(createPendingRequestQuery(), params);
+
+      // Commit the transaction
+      await connection.commit();
+
+      logger.info(`Pending request created with ID: ${id} for slot: ${formattedDateTime}`);
+
+      return {
+        id,
+        date_time: formattedDateTime,
+      };
+    } catch (error) {
+      // Rollback the transaction on error
+      if (connection) {
+        await connection.rollback();
+        logger.error("Transaction rolled back due to error:", error);
+      }
+      throw error;
+    } finally {
+      // Always release the connection back to the pool
+      if (connection) {
+        connection.release();
       }
     }
-
-    // formatted datetime for MySQL
-    const formattedDateTime = nextSlot.toISOString().slice(0, 19).replace("T", " ");
-
-    // 2. Insert
-    const params = [
-      id,
-      data.method,
-      data.path,
-      JSON.stringify(data.params || {}),
-      JSON.stringify(data.query || {}),
-      JSON.stringify(data.body || {}),
-      JSON.stringify(data.headers || {}),
-      data.ip,
-      data.original_url,
-      formattedDateTime,
-    ];
-
-    await runQuery(createPendingRequestQuery(), params);
-    return {
-      id,
-      date_time: formattedDateTime,
-    };
   }
 
   /**
