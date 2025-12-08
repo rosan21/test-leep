@@ -1080,8 +1080,8 @@ export const chapterOneStyles = `
       font-weight: bold;
       color: white;
       background: #0090d9;
-      width: 60px;
-      height: 60px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1169,8 +1169,8 @@ export const chapterOneStyles = `
       font-weight: bold;
       color: white;
       background: #0090d9;
-      width: 60px;
-      height: 60px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
       display: flex;
       align-items: center;

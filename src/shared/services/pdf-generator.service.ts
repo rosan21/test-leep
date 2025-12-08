@@ -57,17 +57,11 @@ class PdfGeneratorService {
    * - Header/footer disabled (unless needed)
    */
   private static readonly DEFAULT_PDF_OPTIONS: PDFOptions = {
-    format: "A4",
-    landscape: true,
+    width: "1123px",
+    height: "749px",
     printBackground: true,
-    margin: {
-      top: "2cm",
-      bottom: "0.5cm",
-      left: "1cm",
-      right: "1cm",
-    },
+    margin: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
     preferCSSPageSize: false,
-    displayHeaderFooter: false,
   };
 
   // OPTIMIZED BROWSER ARGS - Keep essential ones, remove blocking flags
