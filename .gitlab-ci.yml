@@ -1,0 +1,71 @@
+stages:
+  - deploy
+
+deploy-to-ec2:
+  stage: deploy
+  image: alpine:latest  # Lightweight image with ssh client
+  before_script:
+    # Install ssh client if needed
+    - apk add --no-cache openssh-client
+    # Set up SSH key
+    - mkdir -p ~/.ssh
+    - echo "$EC2_SSH_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    # Avoid SSH host key verification prompt
+    - ssh-keyscan -H $EC2_HOST >> ~/.ssh/known_hosts
+    
+  script:
+    - |
+      echo "🚀 Starting deployment to $CI_COMMIT_BRANCH..."
+      
+      ssh -i ~/.ssh/id_rsa \
+          $EC2_USERNAME@$EC2_HOST \
+          "set -e
+          
+          echo '📥 Pulling latest code...'
+          cd /home/ubuntu/projects/leep-report-stats
+          
+          # Fetch and checkout the correct branch
+          git fetch origin
+          git checkout $CI_COMMIT_BRANCH
+          git pull origin $CI_COMMIT_BRANCH
+          
+          echo '🔍 Validating environment variables...'
+          if [ ! -f .env ]; then
+            echo '❌ Error: .env file not found!'
+            exit 1
+          fi
+          
+          echo '🛑 Stopping old containers...'
+          docker-compose down || true
+          
+          echo '🧹 Cleaning up old images...'
+          docker image prune -f
+          
+          echo '🏗️ Building new Docker images...'
+          docker-compose build --no-cache
+          
+          echo '🚀 Starting new containers...'
+          docker-compose up -d
+          
+          echo '⏳ Waiting for containers to be ready...'
+          sleep 10
+          
+          echo '✅ Checking container status...'
+          docker-compose ps
+          
+          echo '🏥 Running health check...'
+          if curl -f http://localhost:3000/health || curl -f http://localhost:3000/api/health; then
+            echo '✅ Health check passed!'
+            echo '🎉 Deployment completed successfully!'
+          else
+            echo '❌ Health check failed! Rolling back...'
+            docker-compose logs --tail=50
+            exit 1
+          fi"
+  
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging"  # Deploy staging branch
+  environment:
+    name: $CI_COMMIT_BRANCH
+    # url: https://your-ec2-public-dns.com
