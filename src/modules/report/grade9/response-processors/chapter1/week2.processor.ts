@@ -36,7 +36,7 @@ const SURVEY_QUESTIONS = {
       "b) Friends or peers attending the same school",
       "c) Inspirational teachers, mentors, school staff",
       "d) Personal goals and aspirations",
-      "e) personal experiences or challenges",
+      "e) Personal experiences or challenges",
     ],
   },
   question7: {
@@ -46,7 +46,7 @@ const SURVEY_QUESTIONS = {
       "b) Friends or peers attending the same school",
       "c) Inspirational teachers, mentors, school staff",
       "d) Personal goals and aspirations",
-      "e) personal experiences or challenges",
+      "e) Personal experiences or challenges",
     ],
   },
 };
