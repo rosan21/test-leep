@@ -10,16 +10,16 @@ const week1Config = {
   },
   formId: 1,
   fieldIds: {
-    question1: 52,
-    question2: 54,
-    question3: 56,
-    question4: 58,
-    question5: 60,
+    question1: 1,
+    question2: 3,
+    question3: 5,
+    question4: 7,
+    question5: 9,
   },
   metaKeys: {
     arguments: "arguments",
   },
-  gradeId: 6,
+  gradeId: 4,
 };
 
 export const week1All = `
@@ -58,7 +58,7 @@ export const week1All = `
                 ELSE NULL 
             END as section_id
         FROM ${week1Config.tables.userMeta}
-        WHERE meta_key = "${week1Config.metaKeys.arguments}"
+        WHERE meta_key = '${week1Config.metaKeys.arguments}'
     ) um ON u.ID = um.user_id
 
     -- Join with lookup tables
@@ -110,7 +110,7 @@ export const week1Filter = `
                 ELSE NULL 
             END as section_id
         FROM ${week1Config.tables.userMeta}
-        WHERE meta_key = "${week1Config.metaKeys.arguments}"
+        WHERE meta_key = '${week1Config.metaKeys.arguments}'
     ) um ON u.ID = um.user_id
 
     -- Join with lookup tables
@@ -136,29 +136,17 @@ export const week1Filter = `
 `;
 
 export const totalStudents = `
-SELECT COUNT(DISTINCT s.submitted_by) AS "Total Survey Students"
-FROM ${week1Config.tables.submissions} s
-JOIN ${week1Config.tables.userMeta} u_school ON s.submitted_by = u_school.user_id
-JOIN ${week1Config.tables.userMeta} u_grade ON s.submitted_by = u_grade.user_id
-WHERE s.form_id = ${week1Config.formId}
-  AND u_school.meta_key = "${week1Config.metaKeys.arguments}"
-  AND u_grade.meta_key = "${week1Config.metaKeys.arguments}"
-  AND JSON_VALID(u_school.meta_value) = 1
-  AND JSON_VALID(u_grade.meta_value) = 1
-  AND CAST(JSON_UNQUOTE(JSON_EXTRACT(u_school.meta_value, '$.school_id')) AS UNSIGNED) = ?
-  AND CAST(JSON_UNQUOTE(JSON_EXTRACT(u_grade.meta_value, '$.class[0].grade_id')) AS UNSIGNED) = ${week1Config.gradeId}
-  AND (? IS NULL OR EXISTS (
-      SELECT 1
-      FROM ${week1Config.tables.userMeta} um
-      WHERE um.user_id = s.submitted_by
-        AND um.meta_key = "${week1Config.metaKeys.arguments}"
-        AND JSON_VALID(um.meta_value) = 1
-        AND CAST(JSON_UNQUOTE(JSON_EXTRACT(um.meta_value, '$.class[0].section[0]')) AS UNSIGNED) = ?
-  ));
+SELECT COUNT(DISTINCT u1.user_id) AS "Total Students"
+FROM ${week1Config.tables.userMeta} u1
+WHERE u1.meta_key = '${week1Config.metaKeys.arguments}'
+  AND JSON_VALID(u1.meta_value) = 1
+  AND CAST(JSON_UNQUOTE(JSON_EXTRACT(u1.meta_value, '$.school_id')) AS UNSIGNED) = ?
+  AND CAST(JSON_UNQUOTE(JSON_EXTRACT(u1.meta_value, '$.class[0].grade_id')) AS UNSIGNED) = ${week1Config.gradeId}
+  AND (? IS NULL OR CAST(JSON_UNQUOTE(JSON_EXTRACT(u1.meta_value, '$.class[0].section[0]')) AS UNSIGNED) = ?);
 `;
 
 export const totalStudentsSurvey = `
-SELECT COUNT(s.submitted_by) AS "Total Students Participation"
+SELECT COUNT(DISTINCT s.submitted_by) AS "Total Students Participation"
 FROM ${week1Config.tables.submissions} s
 WHERE 
     s.form_id = ${week1Config.formId}
@@ -166,7 +154,7 @@ AND EXISTS (
     SELECT 1 
     FROM ${week1Config.tables.userMeta} um 
     WHERE um.user_id = s.submitted_by 
-      AND um.meta_key = "${week1Config.metaKeys.arguments}" 
+      AND um.meta_key = '${week1Config.metaKeys.arguments}' 
       AND JSON_VALID(um.meta_value) = 1
       AND CAST(JSON_UNQUOTE(JSON_EXTRACT(um.meta_value, '$.school_id')) AS UNSIGNED) = ?
 )
@@ -174,7 +162,7 @@ AND EXISTS (
     SELECT 1 
     FROM ${week1Config.tables.userMeta} um 
     WHERE um.user_id = s.submitted_by 
-      AND um.meta_key = "${week1Config.metaKeys.arguments}" 
+      AND um.meta_key = '${week1Config.metaKeys.arguments}' 
       AND JSON_VALID(um.meta_value) = 1
       AND CAST(JSON_UNQUOTE(JSON_EXTRACT(um.meta_value, '$.class[0].grade_id')) AS UNSIGNED) = ${week1Config.gradeId}
 )
@@ -182,7 +170,7 @@ AND (? IS NULL OR EXISTS (
     SELECT 1
     FROM ${week1Config.tables.userMeta} um
     WHERE um.user_id = s.submitted_by
-      AND um.meta_key = "${week1Config.metaKeys.arguments}"
+      AND um.meta_key = '${week1Config.metaKeys.arguments}'
       AND JSON_VALID(um.meta_value) = 1
       AND CAST(JSON_UNQUOTE(JSON_EXTRACT(um.meta_value, '$.class[0].section[0]')) AS UNSIGNED) = ?
 ));

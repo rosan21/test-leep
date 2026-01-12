@@ -10,15 +10,15 @@ const week3Config = {
   },
   formId: 3,
   fieldIds: {
-    question1: 61,
-    question2: 63,
-    question3: 65,
-    question4: 67,
+    question1: 23,
+    question2: 25,
+    question3: 27,
+    question4: 29,
   },
   metaKeys: {
     arguments: "arguments",
   },
-  gradeId: 6,
+  gradeId: 4,
 };
 
 export const week3 = `
@@ -56,7 +56,7 @@ SELECT
                 ELSE NULL 
             END as section_id
         FROM ${week3Config.tables.userMeta}
-        WHERE meta_key = "${week3Config.metaKeys.arguments}"
+        WHERE meta_key = '${week3Config.metaKeys.arguments}'
     ) um ON u.ID = um.user_id
 
     -- Join with lookup tables

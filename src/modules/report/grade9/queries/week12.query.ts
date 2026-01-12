@@ -8,19 +8,19 @@ const week12Config = {
     grades: "wp_omn_grade",
     sections: "wp_omn_sections",
   },
-  formId: 11,
+  formId: 10,
   fieldIds: {
-    question1: 134,
-    question2: 136,
-    question3: 138,
-    question4: 140,
-    question5: 142,
-    question6: 144,
+    question1: 96,
+    question2: 98,
+    question3: 100,
+    question4: 102,
+    question5: 104,
+    question6: 106,
   },
   metaKeys: {
     arguments: "arguments",
   },
-  gradeId: 6,
+  gradeId: 4,
 };
 
 export const week12 = `
@@ -60,7 +60,7 @@ SELECT
                 ELSE NULL 
             END as section_id
         FROM ${week12Config.tables.userMeta}
-        WHERE meta_key = "${week12Config.metaKeys.arguments}"
+        WHERE meta_key = '${week12Config.metaKeys.arguments}'
     ) um ON u.ID = um.user_id
 
     -- Join with lookup tables

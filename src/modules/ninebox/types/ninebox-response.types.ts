@@ -63,22 +63,27 @@ export type ChapterData = {
 
 /**
  * Represents the data structure for the Nine Box survey configuration.
+ * Updated for NEW database structure (wp_omn_*)
  */
 export type NineBoxConfig = {
   tables: {
-    items: string;
-    itemMetas: string;
+    submissions: string;
+    answers: string;
     userMeta: string;
     users: string;
+    schools: string;
+    grades: string;
+    sections: string;
   };
   chapters: {
     [chapterNumber: number]: ChapterData;
   };
-  metaKeys: {
-    grades: string;
-    school_id: string;
+  meta: {
+    gradeId: number;
+    argumentsKey: string;
+    schoolIdKey: string;
+    sectionKey: string;
   };
-  gradeValue: string;
 };
 
 /**

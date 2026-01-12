@@ -3,6 +3,7 @@ import { getChapterData, validateChapters } from "@/modules/ninebox/utils/chapte
 
 /**
  * Generates a dynamic SQL query for the Nine Box report based on selected chapters.
+ * Uses NEW database structure (wp_omn_*)
  * @param chapters - Array of chapter numbers to include in the report
  * @returns SQL query string
  */
@@ -27,8 +28,8 @@ export function generateNineBoxQuery(chapters: number[]): string {
 
   return `
   SELECT 
-      i.user_id AS "User ID",
-      i.name AS "Name",
+      u.ID AS "User ID",
+      u.user_login AS "Name",
       u.user_email AS "Email", 
   
       -- Week responses for selected chapters
@@ -36,74 +37,74 @@ export function generateNineBoxQuery(chapters: number[]): string {
       
       -- Total counts for Question 3 responses across ALL SELECTED CHAPTERS (DYNAMIC)
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q3FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'a' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q3FieldList}) 
+                   AND LEFT(a.value, 1) = 'a' 
               THEN 1 
               ELSE 0 
           END) AS "Q3_Count_a",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q3FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'b' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q3FieldList}) 
+                   AND LEFT(a.value, 1) = 'b' 
               THEN 1 
               ELSE 0 
           END) AS "Q3_Count_b",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q3FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'c' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q3FieldList}) 
+                   AND LEFT(a.value, 1) = 'c' 
               THEN 1 
               ELSE 0 
           END) AS "Q3_Count_c",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q3FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'd' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q3FieldList}) 
+                   AND LEFT(a.value, 1) = 'd' 
               THEN 1 
               ELSE 0 
           END) AS "Q3_Count_d",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q3FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'e' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q3FieldList}) 
+                   AND LEFT(a.value, 1) = 'e' 
               THEN 1 
               ELSE 0 
           END) AS "Q3_Count_e",
   
       -- Total counts for Question 4 responses across ALL SELECTED CHAPTERS (DYNAMIC)
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q4FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'a' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q4FieldList}) 
+                   AND LEFT(a.value, 1) = 'a' 
               THEN 1 
               ELSE 0 
           END) AS "Q4_Count_a",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q4FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'b' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q4FieldList}) 
+                   AND LEFT(a.value, 1) = 'b' 
               THEN 1 
               ELSE 0 
           END) AS "Q4_Count_b",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q4FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'c' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q4FieldList}) 
+                   AND LEFT(a.value, 1) = 'c' 
               THEN 1 
               ELSE 0 
           END) AS "Q4_Count_c",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q4FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'd' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q4FieldList}) 
+                   AND LEFT(a.value, 1) = 'd' 
               THEN 1 
               ELSE 0 
           END) AS "Q4_Count_d",
       SUM(CASE 
-              WHEN i.form_id IN (${formIdList}) 
-                   AND fm.field_id IN (${q4FieldList}) 
-                   AND LEFT(fm.meta_value, 1) = 'e' 
+              WHEN s.form_id IN (${formIdList}) 
+                   AND a.field_id IN (${q4FieldList}) 
+                   AND LEFT(a.value, 1) = 'e' 
               THEN 1 
               ELSE 0 
           END) AS "Q4_Count_e",
@@ -111,40 +112,40 @@ export function generateNineBoxQuery(chapters: number[]): string {
       -- School Engagement logic across ALL SELECTED CHAPTERS (DYNAMIC)
       CASE 
           WHEN SUM(CASE 
-                      WHEN i.form_id IN (${formIdList}) 
-                           AND fm.field_id IN (${q3FieldList}) 
-                           AND LEFT(fm.meta_value, 1) = 'e' 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q3FieldList}) 
+                           AND LEFT(a.value, 1) = 'e' 
                       THEN 1 
                       ELSE 0 
                   END) > 
                GREATEST(
                    SUM(CASE 
-                           WHEN i.form_id IN (${formIdList}) 
-                                AND fm.field_id IN (${q3FieldList}) 
-                                AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                           WHEN s.form_id IN (${formIdList}) 
+                                AND a.field_id IN (${q3FieldList}) 
+                                AND LEFT(a.value, 1) IN ('c', 'd') 
                            THEN 1 
                            ELSE 0 
                        END),
                    SUM(CASE 
-                           WHEN i.form_id IN (${formIdList}) 
-                                AND fm.field_id IN (${q3FieldList}) 
-                                AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                           WHEN s.form_id IN (${formIdList}) 
+                                AND a.field_id IN (${q3FieldList}) 
+                                AND LEFT(a.value, 1) IN ('a', 'b') 
                            THEN 1 
                            ELSE 0 
                        END)
                ) 
           THEN 'A'
           WHEN SUM(CASE 
-                      WHEN i.form_id IN (${formIdList}) 
-                           AND fm.field_id IN (${q3FieldList}) 
-                           AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q3FieldList}) 
+                           AND LEFT(a.value, 1) IN ('c', 'd') 
                       THEN 1 
                       ELSE 0 
                   END) >= 
                SUM(CASE 
-                      WHEN i.form_id IN (${formIdList}) 
-                           AND fm.field_id IN (${q3FieldList}) 
-                           AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q3FieldList}) 
+                           AND LEFT(a.value, 1) IN ('a', 'b') 
                       THEN 1 
                       ELSE 0 
                   END) 
@@ -155,40 +156,40 @@ export function generateNineBoxQuery(chapters: number[]): string {
       -- Social-Emotional Learning logic across ALL SELECTED CHAPTERS (DYNAMIC)
       CASE 
           WHEN SUM(CASE 
-                      WHEN i.form_id IN (${formIdList}) 
-                           AND fm.field_id IN (${q4FieldList}) 
-                           AND LEFT(fm.meta_value, 1) = 'e' 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q4FieldList}) 
+                           AND LEFT(a.value, 1) = 'e' 
                       THEN 1 
                       ELSE 0 
                   END) > 
                GREATEST(
                    SUM(CASE 
-                           WHEN i.form_id IN (${formIdList}) 
-                                AND fm.field_id IN (${q4FieldList}) 
-                                AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                           WHEN s.form_id IN (${formIdList}) 
+                                AND a.field_id IN (${q4FieldList}) 
+                                AND LEFT(a.value, 1) IN ('c', 'd') 
                            THEN 1 
                            ELSE 0 
                        END),
                    SUM(CASE 
-                           WHEN i.form_id IN (${formIdList}) 
-                                AND fm.field_id IN (${q4FieldList}) 
-                                AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                           WHEN s.form_id IN (${formIdList}) 
+                                AND a.field_id IN (${q4FieldList}) 
+                                AND LEFT(a.value, 1) IN ('a', 'b') 
                            THEN 1 
                            ELSE 0 
                        END)
                ) 
           THEN 2
           WHEN SUM(CASE 
-                      WHEN i.form_id IN (${formIdList}) 
-                           AND fm.field_id IN (${q4FieldList}) 
-                           AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q4FieldList}) 
+                           AND LEFT(a.value, 1) IN ('c', 'd') 
                       THEN 1 
                       ELSE 0 
                   END) >= 
                SUM(CASE 
-                      WHEN i.form_id IN (${formIdList}) 
-                           AND fm.field_id IN (${q4FieldList}) 
-                           AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q4FieldList}) 
+                           AND LEFT(a.value, 1) IN ('a', 'b') 
                       THEN 1 
                       ELSE 0 
                   END) 
@@ -200,40 +201,40 @@ export function generateNineBoxQuery(chapters: number[]): string {
       CONCAT(
           CASE 
               WHEN SUM(CASE 
-                          WHEN i.form_id IN (${formIdList}) 
-                               AND fm.field_id IN (${q3FieldList}) 
-                               AND LEFT(fm.meta_value, 1) = 'e' 
+                          WHEN s.form_id IN (${formIdList}) 
+                               AND a.field_id IN (${q3FieldList}) 
+                               AND LEFT(a.value, 1) = 'e' 
                           THEN 1 
                           ELSE 0 
                       END) > 
                    GREATEST(
                        SUM(CASE 
-                               WHEN i.form_id IN (${formIdList}) 
-                                    AND fm.field_id IN (${q3FieldList}) 
-                                    AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                               WHEN s.form_id IN (${formIdList}) 
+                                    AND a.field_id IN (${q3FieldList}) 
+                                    AND LEFT(a.value, 1) IN ('c', 'd') 
                                THEN 1 
                                ELSE 0 
                            END),
                        SUM(CASE 
-                               WHEN i.form_id IN (${formIdList}) 
-                                    AND fm.field_id IN (${q3FieldList}) 
-                                    AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                               WHEN s.form_id IN (${formIdList}) 
+                                    AND a.field_id IN (${q3FieldList}) 
+                                    AND LEFT(a.value, 1) IN ('a', 'b') 
                                THEN 1 
                                ELSE 0 
                            END)
                    ) 
               THEN 'A'
               WHEN SUM(CASE 
-                          WHEN i.form_id IN (${formIdList}) 
-                               AND fm.field_id IN (${q3FieldList}) 
-                               AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                          WHEN s.form_id IN (${formIdList}) 
+                               AND a.field_id IN (${q3FieldList}) 
+                               AND LEFT(a.value, 1) IN ('c', 'd') 
                           THEN 1 
                           ELSE 0 
                       END) >= 
                    SUM(CASE 
-                          WHEN i.form_id IN (${formIdList}) 
-                               AND fm.field_id IN (${q3FieldList}) 
-                               AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                          WHEN s.form_id IN (${formIdList}) 
+                               AND a.field_id IN (${q3FieldList}) 
+                               AND LEFT(a.value, 1) IN ('a', 'b') 
                           THEN 1 
                           ELSE 0 
                       END) 
@@ -242,40 +243,40 @@ export function generateNineBoxQuery(chapters: number[]): string {
           END,
           CASE 
               WHEN SUM(CASE 
-                          WHEN i.form_id IN (${formIdList}) 
-                               AND fm.field_id IN (${q4FieldList}) 
-                               AND LEFT(fm.meta_value, 1) = 'e' 
+                          WHEN s.form_id IN (${formIdList}) 
+                               AND a.field_id IN (${q4FieldList}) 
+                               AND LEFT(a.value, 1) = 'e' 
                           THEN 1 
                           ELSE 0 
                       END) > 
                    GREATEST(
                        SUM(CASE 
-                               WHEN i.form_id IN (${formIdList}) 
-                                    AND fm.field_id IN (${q4FieldList}) 
-                                    AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                               WHEN s.form_id IN (${formIdList}) 
+                                    AND a.field_id IN (${q4FieldList}) 
+                                    AND LEFT(a.value, 1) IN ('c', 'd') 
                                THEN 1 
                                ELSE 0 
                            END),
                        SUM(CASE 
-                               WHEN i.form_id IN (${formIdList}) 
-                                    AND fm.field_id IN (${q4FieldList}) 
-                                    AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                               WHEN s.form_id IN (${formIdList}) 
+                                    AND a.field_id IN (${q4FieldList}) 
+                                    AND LEFT(a.value, 1) IN ('a', 'b') 
                                THEN 1 
                                ELSE 0 
                            END)
                    ) 
               THEN '2'
               WHEN SUM(CASE 
-                          WHEN i.form_id IN (${formIdList}) 
-                               AND fm.field_id IN (${q4FieldList}) 
-                               AND LEFT(fm.meta_value, 1) IN ('c', 'd') 
+                          WHEN s.form_id IN (${formIdList}) 
+                               AND a.field_id IN (${q4FieldList}) 
+                               AND LEFT(a.value, 1) IN ('c', 'd') 
                           THEN 1 
                           ELSE 0 
                       END) >= 
                    SUM(CASE 
-                          WHEN i.form_id IN (${formIdList}) 
-                               AND fm.field_id IN (${q4FieldList}) 
-                               AND LEFT(fm.meta_value, 1) IN ('a', 'b') 
+                          WHEN s.form_id IN (${formIdList}) 
+                               AND a.field_id IN (${q4FieldList}) 
+                               AND LEFT(a.value, 1) IN ('a', 'b') 
                           THEN 1 
                           ELSE 0 
                       END) 
@@ -287,37 +288,42 @@ export function generateNineBoxQuery(chapters: number[]): string {
       -- Additional metadata
       '${chapters.join(",")}' AS "Selected Chapters"
   FROM 
-      ${nineBoxConfig.tables.items} i
-  JOIN 
-      ${nineBoxConfig.tables.itemMetas} fm ON i.id = fm.item_id
-  JOIN 
-      ${nineBoxConfig.tables.users} u ON i.user_id = u.ID 
+      ${nineBoxConfig.tables.users} u
+  LEFT JOIN 
+      ${nineBoxConfig.tables.submissions} s ON u.ID = s.submitted_by AND s.form_id IN (${formIdList})
+  LEFT JOIN 
+      ${nineBoxConfig.tables.answers} a ON s.id = a.submission_id
+  
+  -- Subquery to safely extract JSON values (matching week query structure)
+  LEFT JOIN (
+      SELECT 
+          user_id,
+          CASE 
+              WHEN JSON_VALID(meta_value) = 1 
+              THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.${nineBoxConfig.meta.schoolIdKey}')) AS UNSIGNED)
+              ELSE NULL 
+          END as school_id,
+          CASE 
+              WHEN JSON_VALID(meta_value) = 1 
+              THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.class[0].grade_id')) AS UNSIGNED)
+              ELSE NULL 
+          END as grade_id,
+          CASE 
+              WHEN JSON_VALID(meta_value) = 1 
+              THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.class[0].${nineBoxConfig.meta.sectionKey}[0]')) AS UNSIGNED)
+              ELSE NULL 
+          END as section_id
+      FROM ${nineBoxConfig.tables.userMeta}
+      WHERE meta_key = '${nineBoxConfig.meta.argumentsKey}'
+  ) um ON u.ID = um.user_id
+  
   WHERE 
-      i.form_id IN (${formIdList})
-      AND EXISTS (
-          SELECT 1 
-          FROM ${nineBoxConfig.tables.userMeta} um 
-          WHERE um.user_id = i.user_id 
-            AND um.meta_key = "${nineBoxConfig.metaKeys.school_id}" 
-            AND um.meta_value = ?
-      )
-      AND EXISTS (
-          SELECT 1 
-          FROM ${nineBoxConfig.tables.userMeta} um 
-          WHERE um.user_id = i.user_id 
-            AND um.meta_key = "${nineBoxConfig.metaKeys.grades}" 
-            AND um.meta_value LIKE CONCAT("%", '${nineBoxConfig.gradeValue}', "%")
-      )
-      AND (? IS NULL OR EXISTS (
-          SELECT 1
-          FROM ${nineBoxConfig.tables.userMeta} um
-          WHERE um.user_id = i.user_id
-            AND um.meta_key = "section"
-            AND um.meta_value = ?
-      ))
+      um.school_id = ?
+      AND um.grade_id = ${nineBoxConfig.meta.gradeId}
+      AND (? IS NULL OR um.section_id = ?)
   GROUP BY 
-      i.user_id, i.name, u.user_email
+      u.ID, u.user_login, u.user_email
   ORDER BY 
-      i.user_id;
+      u.ID;
   `;
 }
