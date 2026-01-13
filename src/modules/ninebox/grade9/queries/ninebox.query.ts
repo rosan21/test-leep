@@ -13,6 +13,10 @@ export function generateNineBoxQuery(chapters: number[]): string {
   const chapterData = getChapterData(chapters);
   const { allForms, allQuestion3Fields, allQuestion4Fields, weekColumns } = chapterData;
 
+  // Calculate 70% minimum response thresholds
+  const minResponsesQ3 = Math.ceil(allQuestion3Fields.length * 0.7);
+  const minResponsesQ4 = Math.ceil(allQuestion4Fields.length * 0.7);
+
   // Generate week column selections
   const weekSelections = weekColumns
     .map(
@@ -111,6 +115,16 @@ export function generateNineBoxQuery(chapters: number[]): string {
   
       -- School Engagement logic across ALL SELECTED CHAPTERS (DYNAMIC)
       CASE 
+          -- Check if user has at least 70% of required Q3 responses
+          WHEN SUM(CASE 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q3FieldList}) 
+                           AND a.value IS NOT NULL
+                           AND LEFT(a.value, 1) IN ('a', 'b', 'c', 'd', 'e')
+                      THEN 1 
+                      ELSE 0 
+                  END) < ${minResponsesQ3}
+          THEN NULL
           WHEN SUM(CASE 
                       WHEN s.form_id IN (${formIdList}) 
                            AND a.field_id IN (${q3FieldList}) 
@@ -155,6 +169,16 @@ export function generateNineBoxQuery(chapters: number[]): string {
   
       -- Social-Emotional Learning logic across ALL SELECTED CHAPTERS (DYNAMIC)
       CASE 
+          -- Check if user has at least 70% of required Q4 responses
+          WHEN SUM(CASE 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q4FieldList}) 
+                           AND a.value IS NOT NULL
+                           AND LEFT(a.value, 1) IN ('a', 'b', 'c', 'd', 'e')
+                      THEN 1 
+                      ELSE 0 
+                  END) < ${minResponsesQ4}
+          THEN NULL
           WHEN SUM(CASE 
                       WHEN s.form_id IN (${formIdList}) 
                            AND a.field_id IN (${q4FieldList}) 
@@ -198,9 +222,28 @@ export function generateNineBoxQuery(chapters: number[]): string {
       END AS "Social-Emotional Learning",
   
       -- Coordinates column (DYNAMIC - uses the same logic as above)
-      CONCAT(
-          CASE 
-              WHEN SUM(CASE 
+      CASE
+          -- Check if user has at least 70% of required responses for both Q3 and Q4
+          WHEN SUM(CASE 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q3FieldList}) 
+                           AND a.value IS NOT NULL
+                           AND LEFT(a.value, 1) IN ('a', 'b', 'c', 'd', 'e')
+                      THEN 1 
+                      ELSE 0 
+                  END) < ${minResponsesQ3}
+               OR SUM(CASE 
+                      WHEN s.form_id IN (${formIdList}) 
+                           AND a.field_id IN (${q4FieldList}) 
+                           AND a.value IS NOT NULL
+                           AND LEFT(a.value, 1) IN ('a', 'b', 'c', 'd', 'e')
+                      THEN 1 
+                      ELSE 0 
+                  END) < ${minResponsesQ4}
+          THEN NULL
+          ELSE CONCAT(
+              CASE 
+                  WHEN SUM(CASE 
                           WHEN s.form_id IN (${formIdList}) 
                                AND a.field_id IN (${q3FieldList}) 
                                AND LEFT(a.value, 1) = 'e' 
@@ -283,7 +326,8 @@ export function generateNineBoxQuery(chapters: number[]): string {
               THEN '1'
               ELSE '0'
           END
-      ) AS "Coordinates",
+          )
+      END AS "Coordinates",
   
       -- Additional metadata
       '${chapters.join(",")}' AS "Selected Chapters"
