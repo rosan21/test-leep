@@ -68,7 +68,7 @@ export const getNineBoxHtmlTemplate = (
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>9-Box Talent Assessment Report</title>
     <style>
-        ${nineboxStyles}
+      ${nineboxStyles}
     </style>
   </head>
   <body>
@@ -76,22 +76,33 @@ export const getNineBoxHtmlTemplate = (
     <div class="g6-c1-s1-page">
       <div class="g6-c1-s1-container">
         <div class="g6-c1-s1-left-section">
-          <img src="${NINEBOX_IMAGES_PATH}/9box.webp" class="g6-c1-s1-image-placeholder" />
+          <img
+            src="${NINEBOX_IMAGES_PATH}/9box.webp"
+            class="g6-c1-s1-image-placeholder"
+          />
         </div>
 
         <div class="g6-c1-s1-right-section">
           <div class="g6-c1-s1-header">
             <div class="g6-c1-s1-school-name">${schoolName}</div>
             <br />
-            <div class="g6-c1-s1-school-year">SCHOOL YEAR ${year} | ${year + 1}</div>
+            <div class="g6-c1-s1-school-year">
+              SCHOOL YEAR ${year} | ${year + 1}
+            </div>
           </div>
 
           <div class="g6-c1-s1-main-content">
             <div class="g6-c1-s1-leep-title">
-              LEEP 9 BOX <span class="g6-c1-s1-grade-highlight">${getOrdinal(grade)}</span> GRADE
+              LEEP 9 BOX
+              <span class="g6-c1-s1-grade-highlight">${getOrdinal(grade)}</span>
+              GRADE
             </div>
             <div class="g6-c1-s1-chapter-title">
-              CHAPTER <span class="g6-c1-s1-chapter-highlight">${formatChapters(chapters)}</span> REPORT
+              CHAPTER
+              <span class="g6-c1-s1-chapter-highlight"
+                >${formatChapters(chapters)}</span
+              >
+              REPORT
             </div>
           </div>
         </div>
@@ -130,8 +141,12 @@ export const getNineBoxHtmlTemplate = (
         <h1>9-Box Talent Assessment Report</h1>
 
         <div class="header">
-          <div class="subtitle">School Engagement vs Social-Emotional Learning Matrix</div>
-          <div class="generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+          <div class="subtitle">
+            School Engagement vs Social-Emotional Learning Matrix
+          </div>
+          <div class="generated-date">
+            Generated on: ${new Date().toLocaleDateString()}
+          </div>
         </div>
 
         <div class="grid-wrapper">
@@ -302,9 +317,7 @@ export const getNineBoxHtmlTemplate = (
             <span class="badge">Moderate SEL</span>
             <div class="student-count">${a1_count} Students</div>
           </div>
-          <div class="student-grid">
-            ${renderStudentList(a1Students)}
-          </div>
+          <div class="student-grid">${renderStudentList(a1Students)}</div>
         </div>
 
         <!-- A2 Section -->
@@ -329,7 +342,7 @@ export const getNineBoxHtmlTemplate = (
 
         <!-- B1 Section -->
         <div class="section">
-          <div class="section-header" style="background: #5a9b9b">
+          <div class="section-header a1-header" style="background: #5a9b9b">
             <div class="box-label">B1</div>
             <span class="badge">Moderate Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
@@ -342,14 +355,15 @@ export const getNineBoxHtmlTemplate = (
 
         <!-- B2 Section -->
         <div class="section">
-          <div class="section-header" style="background: #4a8b8b">
+          <div class="section-header a2-header" style="background: #4a8b8b">
             <div class="box-label">B2</div>
             <span class="badge">Moderate Engagement</span>
             <span class="badge">High SEL Competence</span>
             <div class="student-count">${b2_count} Students</div>
           </div>
-          <div class="student-grid" style="background: #7fa9a9">
+          <div class="student-grid a2-grid" style="background: #7fa9a9">
             ${renderStudentList(b2Students)}
+          </div>
         </div>
       </div>
     </div>
@@ -361,7 +375,7 @@ export const getNineBoxHtmlTemplate = (
 
         <!-- A0 Section -->
         <div class="section">
-          <div class="section-header" style="background: #b37373">
+          <div class="section-header a1-header" style="background: #b37373">
             <div class="box-label">A0</div>
             <span class="badge">High Engagement</span>
             <span class="badge">Low SEL Competence</span>
@@ -374,13 +388,13 @@ export const getNineBoxHtmlTemplate = (
 
         <!-- B0 Section -->
         <div class="section">
-          <div class="section-header" style="background: #8b5a5a">
+          <div class="section-header a2-header" style="background: #8b5a5a">
             <div class="box-label">B0</div>
             <span class="badge">Moderate Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
             <div class="student-count">${b0_count} Students</div>
           </div>
-          <div class="student-grid" style="background: #9b6868">
+          <div class="student-grid a2-grid" style="background: #9b6868">
             ${renderStudentList(b0Students)}
           </div>
         </div>
@@ -394,7 +408,7 @@ export const getNineBoxHtmlTemplate = (
 
         <!-- C1 Section -->
         <div class="section">
-          <div class="section-header" style="background: #9b6ba8">
+          <div class="section-header a1-header" style="background: #9b6ba8">
             <div class="box-label">C1</div>
             <span class="badge">Low Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
@@ -407,13 +421,13 @@ export const getNineBoxHtmlTemplate = (
 
         <!-- C2 Section -->
         <div class="section">
-          <div class="section-header" style="background: #8b6b9e">
+          <div class="section-header a2-header" style="background: #8b6b9e">
             <div class="box-label">C2</div>
             <span class="badge">Low Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
             <div class="student-count">${c2_count} Students</div>
           </div>
-          <div class="student-grid" style="background: #9173a2">
+          <div class="student-grid a2-grid" style="background: #9173a2">
             ${renderStudentList(c2Students)}
           </div>
         </div>
@@ -427,13 +441,13 @@ export const getNineBoxHtmlTemplate = (
 
         <!-- C0 Section -->
         <div class="section">
-          <div class="section-header" style="background: #b8b36d">
+          <div class="section-header a1-header" style="background: #b8b36d">
             <div class="box-label">C0</div>
             <span class="badge">Low Engagement</span>
             <span class="badge">Moderate SEL Competence</span>
             <div class="student-count">${c0_count} Students</div>
           </div>
-          <div class="student-grid" style="background: #b2ae75">
+          <div class="student-grid a2-grid" style="background: #b2ae75">
             ${renderStudentList(c0Students)}
           </div>
         </div>
@@ -441,5 +455,5 @@ export const getNineBoxHtmlTemplate = (
     </div>
   </body>
 </html>
-  `;
+`;
 };

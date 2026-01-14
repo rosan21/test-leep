@@ -81,7 +81,9 @@ export const renderStudentList = (
     .map(
       (column) => `
         <div class="column">
-          ${column.map((student, idx) => `<p>${idx + 1}. ${student.name}</p>`).join("\n          ")}
+          <ul>
+            ${column.map((student) => `<li>${student.name}</li>`).join("\n            ")}
+          </ul>
         </div>
       `,
     )
