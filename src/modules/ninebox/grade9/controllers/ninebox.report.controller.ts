@@ -42,6 +42,7 @@ import getSchoolName from "@/shared/utils/get_school_name.util";
 // SWAGGER IMPORTS
 // ============================================================================
 import { Swagger } from "@/core/swagger/decorators";
+import { insertReportGenerationQuery } from "@/shared/queries/report-generation.query";
 
 /**
  * Controller for generating the nine-box report.
@@ -139,6 +140,17 @@ export class NineBoxReportController {
 
       const folderName = `ninebox/school=${school_id}/grade=9`;
       const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
+
+      await runQuery(insertReportGenerationQuery, [
+        "NineBox",
+        school_id,
+        "9",
+        section,
+        uploadResponse.fileUrl,
+        uploadResponse.fileName,
+        fileSize,
+        processingTime,
+      ]);
 
       const successData: INineboxGenerationSuccess = {
         fileUrl: uploadResponse.fileUrl,

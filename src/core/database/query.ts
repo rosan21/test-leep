@@ -1,3 +1,4 @@
+import { PoolConnection } from "mysql2/promise";
 import { pool } from "./pool";
 
 // ============================================================================
@@ -14,20 +15,30 @@ import { DatabaseErrorHandler } from "@/shared/errors/database.error";
  * @param {string} [context.requestId] - The request ID for tracing.
  * @param {string} [context.userId] - The user ID for tracing.
  * @param {string} [context.operation] - The operation name for logging.
+ * @param {PoolConnection} [context.connection] - Optional existing database connection.
  * @returns {Promise<any>} - A promise that resolves with the query results or rejects with an error.
  */
 export const runQuery = async (
   query: string,
   params: any[],
-  context?: { requestId?: string; userId?: string; operation?: string },
+  context?: {
+    requestId?: string;
+    userId?: string;
+    operation?: string;
+    connection?: PoolConnection;
+  },
 ): Promise<any> => {
-  let connection;
+  let connection = context?.connection;
+  let shouldRelease = false;
 
   try {
-    // Get connection from pool
-    connection = await pool.getConnection();
+    // If no connection passed - get one (non-transactional)
+    if (!connection) {
+      connection = await pool.getConnection();
+      shouldRelease = true;
+    }
 
-    const connectionId: number = connection.threadId;
+    // const connectionId: number = connection.threadId;
 
     // Execute query
     const [results] = await connection.query(query, params);
@@ -71,8 +82,8 @@ export const runQuery = async (
 
     throw DatabaseErrorHandler.createQueryError("Database query execution failed", error);
   } finally {
-    // Always release the connection back to the pool
-    if (connection) {
+    // Only release if we created the connection
+    if (connection && shouldRelease) {
       connection.release();
     }
   }
