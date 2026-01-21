@@ -15,16 +15,160 @@ export const nineboxStyles = `
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #fff;
+  font-family: 'League Spartan', sans-serif;
+  background: white;
+}
+
+/* First Page CSS*/
+.cover-container {
+  width: 1123px;
+  height: 749px;
+  position: relative;
+  background: white;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  page-break-after: always;
+  padding: 2rem;
+}
+
+.cover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0;
+}
+
+.cover-school-name {
+  background: #ffd700;
+  padding: 12px 10px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333333;
+  letter-spacing: 1px;
+}
+
+.cover-school-year {
+  padding: 10px 5px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #333333;
+  letter-spacing: 1px;
+  border-bottom: 8px solid #FFD700;
+}
+
+.cover-content {
+  display: flex;
+  padding: 60px 40px;
+  gap: 60px;
+  align-items: center;
+}
+
+.cover-left-section {
+  flex: 1;
+}
+
+.cover-image-placeholder {
+  width: 100%;
+  max-width: 540px;
+  height: 540px;
+  background: linear-gradient(135deg, #d4a574 0%, #c89860 100%);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.cover-image-placeholder img {
+  width: 100%;
+  height: 102%;
+  object-fit: cover;
+}
+
+.cover-right-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.cover-leep-text {
+  font-size: 44px;
+  font-weight: 700;
+  color: #333333;
+  letter-spacing: 2px;
+  text-align: center;
+  width: 80%;
+}
+
+.cover-grade-box {
+  background: #ffd700;
+  padding: 15px 35px 12px 35px;
+  font-size: 64px;
+  font-weight: 800;
+  color: #22B6D3;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  line-height: 1;
+}
+
+.cover-chapter-text {
+  font-size: 44px;
+  font-weight: 700;
+  color: #333333;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  text-align: center;
+  width: 87%;
+}
+
+.logo_container {
+  position: absolute;
+  bottom: 1rem;
+  right: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo_container img {
+  height: 40px;
+  width: auto;
+}
+
+.logo_container .powered_by {
+  font-size: 0.75rem;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.cover-generated-date {
+  position: absolute;
+  bottom: 1rem;
+  left: 2rem;
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 400;
 }
 
 /* ===== PAGE 1 STYLES ===== */
 .page-1 {
-  padding: 15px 25px;
-  width: 297mm;
-  height: 180mm;
+  padding: 2rem;
+  width: 1123px;
+  height: 749px;
   page-break-after: always;
+  margin: 0 auto;
+  position: relative;
+  background: white;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .page-1 .container {
@@ -360,12 +504,16 @@ body {
   font-weight: bold;
 }
 
-/* ===== PAGE 2 STYLES ===== */
 .page-2 {
-  padding: 25px 35px;
-  width: 297mm;
-  height: 180mm;
+  padding: 2rem;
+  width: 1123px;
+  height: 749px;
   page-break-after: always;
+  margin: 0 auto;
+  position: relative;
+  background: white;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .page-2 .container {
@@ -449,14 +597,18 @@ body {
 }
 
 .g6-c1-s1-page {
-  width: 297mm;
-  height: 180mm;
+  width: 1123px;
+  height: 749px;
   display: flex;
   justify-content: center;
   align-items: center;
   page-break-after: always;
   padding: 2rem;
+  margin: 0 auto;
+  position: relative;
+  background: white;
   box-sizing: border-box;
+  overflow: hidden;
   position: relative;
   background: white;
 }
@@ -614,15 +766,18 @@ body {
 }
 
 .display-page {
-  padding: 15px 25px;
-  width: 297mm;
-  height: 180mm;
+  padding: 2rem;
+  width: 1123px;
+  height: 749px;
   page-break-after: always;
   background: white;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .display-image {

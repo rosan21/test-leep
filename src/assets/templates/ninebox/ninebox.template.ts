@@ -66,64 +66,52 @@ export const getNineBoxHtmlTemplate = (
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>9-Box Talent Assessment Report</title>
+    <title>9-Box Talent Assessment Report - Complete</title>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
       ${nineboxStyles}
     </style>
   </head>
   <body>
     <!--Cover Page-->
-    <div class="g6-c1-s1-page">
-      <div class="g6-c1-s1-container">
-        <div class="g6-c1-s1-left-section">
-          <img
-            src="${NINEBOX_IMAGES_PATH}/9box.webp"
-            class="g6-c1-s1-image-placeholder"
-          />
-        </div>
+    <div class="cover-container">
+      <div class="cover-header">
+        <div class="cover-school-name">${renderSchoolInfo(schoolName, teacherName, section)}</div>
+        <div class="cover-school-year">SCHOOL YEAR ${year} | ${year + 1}</div>
+      </div>
 
-        <div class="g6-c1-s1-right-section">
-          <div class="g6-c1-s1-header">
-            <div class="g6-c1-s1-school-name">${schoolName}</div>
-            <br />
-            <div class="g6-c1-s1-school-year">
-              SCHOOL YEAR ${year} | ${year + 1}
-            </div>
-          </div>
-
-          <div class="g6-c1-s1-main-content">
-            <div class="g6-c1-s1-leep-title">
-              LEEP 9 BOX
-              <span class="g6-c1-s1-grade-highlight">${getOrdinal(grade)}</span>
-              GRADE
-            </div>
-            <div class="g6-c1-s1-chapter-title">
-              CHAPTER
-              <span class="g6-c1-s1-chapter-highlight"
-                >${formatChapters(chapters)}</span
-              >
-              REPORT
-            </div>
-          </div>
-        </div>
-
-        <div class="logo_container">
-          <div class="ninth-page-school-info">
-            ${renderSchoolInfo(schoolName, teacherName, section)}
-          </div>
-          <div class="logo_wrapper">
+      <div class="cover-content">
+        <div class="cover-left-section">
+          <div class="cover-image-placeholder">
             <img
-              src="${NINEBOX_IMAGES_PATH}/footer_logo.webp"
-              alt="LEEP Logo"
-              style="height: 40px; width: auto"
+              src="${NINEBOX_IMAGES_PATH}/9box.webp"
+              alt="LEEP Team"
             />
-            <div class="powered_by">
-              <div>POWERED BY</div>
-              <div style="font-weight: bold">OPEN MY NETWORK</div>
-            </div>
+          </div>
+        </div>
+
+        <div class="cover-right-section">
+          <div class="cover-leep-text">LEEP 9 BOX</div>
+          <div class="cover-grade-box">${getOrdinal(grade)} GRADE</div>
+          <div class="cover-chapter-text">CHAPTER ${formatChapters(chapters)} REPORT</div>
+        </div>
+      </div>
+
+      <div class="logo_container">
+        <div class="logo_wrapper">
+          <img
+            src="${NINEBOX_IMAGES_PATH}/footer_logo.webp"
+            alt="LEEP Logo"
+            style="height: 40px; width: auto"
+          />
+          <div class="powered_by">
+            <div>POWERED BY</div>
+            <div style="font-weight: bold">OPEN MY NETWORK</div>
           </div>
         </div>
       </div>
+
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!--Display Page-->
