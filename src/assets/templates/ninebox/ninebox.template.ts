@@ -37,7 +37,7 @@ export const getNineBoxHtmlTemplate = (
     year,
     schoolName,
     teacherName,
-    section,
+    sectionName,
     chapters,
     grade,
     a0_count,
@@ -76,7 +76,7 @@ export const getNineBoxHtmlTemplate = (
     <!--Cover Page-->
     <div class="cover-container">
       <div class="cover-header">
-        <div class="cover-school-name">${renderSchoolInfo(schoolName, teacherName, section)}</div>
+        <div class="cover-school-name">${renderSchoolInfo(schoolName, teacherName, sectionName)}</div>
         <div class="cover-school-year">SCHOOL YEAR ${year} | ${year + 1}</div>
       </div>
 
@@ -121,6 +121,7 @@ export const getNineBoxHtmlTemplate = (
         alt="LEEP Student Data - Nine Box"
         class="display-image"
       />
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!-- PAGE 1: 9-Box Grid -->
@@ -131,9 +132,6 @@ export const getNineBoxHtmlTemplate = (
         <div class="header">
           <div class="subtitle">
             School Engagement vs Social-Emotional Learning Matrix
-          </div>
-          <div class="generated-date">
-            Generated on: ${new Date().toLocaleDateString()}
           </div>
         </div>
 
@@ -290,6 +288,7 @@ export const getNineBoxHtmlTemplate = (
             </div> 
           -->
       </div>
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!-- PAGE 2: A1 & A2 Student Names -->
@@ -321,6 +320,7 @@ export const getNineBoxHtmlTemplate = (
           </div>
         </div>
       </div>
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!-- PAGE 3: B1 & B2 Student Names -->
@@ -354,6 +354,7 @@ export const getNineBoxHtmlTemplate = (
           </div>
         </div>
       </div>
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!-- PAGE 4: A0 & B0 Student Names -->
@@ -387,6 +388,7 @@ export const getNineBoxHtmlTemplate = (
           </div>
         </div>
       </div>
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!-- PAGE 5: C1 & C2 Student Names -->
@@ -420,6 +422,7 @@ export const getNineBoxHtmlTemplate = (
           </div>
         </div>
       </div>
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!-- PAGE 6: C0 Student Names -->
@@ -440,6 +443,7 @@ export const getNineBoxHtmlTemplate = (
           </div>
         </div>
       </div>
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
   </body>
 </html>

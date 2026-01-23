@@ -107,7 +107,7 @@ export interface IFinalResponseNinebox {
   year: number;
   schoolName: string;
   teacherName: string;
-  section: string | null | undefined;
+  sectionName: string | null | undefined;
   chapters: number[];
   grade: string;
   coordinates: CoordinatesMap;

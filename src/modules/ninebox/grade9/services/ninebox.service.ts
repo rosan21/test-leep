@@ -50,7 +50,7 @@ export async function processCoordinates(response: UserResponse[]): Promise<Coor
  */
 export const buildNineboxFinalResponseObject = (
   schoolName: string,
-  section: string | null,
+  sectionName: string | null,
   chapters: number[],
   grade: string,
   teacherName: string,
@@ -61,7 +61,7 @@ export const buildNineboxFinalResponseObject = (
   return {
     year: currentYear,
     schoolName,
-    section,
+    sectionName,
     chapters,
     grade,
     teacherName,

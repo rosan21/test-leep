@@ -38,6 +38,7 @@ import { runQuery } from "@/core/database/query";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 import getSchoolName from "@/shared/utils/get_school_name.util";
 
+import getSectionName from "@/shared/utils/get_section_name.util";
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
@@ -105,6 +106,7 @@ export class NineBoxReportController {
       // Get school name
       const schoolName = await getSchoolName(school_id);
       const grade = "9";
+      const sectionName = section ? await getSectionName(Number(section)) : null;
 
       // Generate and run nine-box query
       const nineBoxSql = generateNineBoxQuery(chapters);
@@ -119,7 +121,7 @@ export class NineBoxReportController {
 
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
         schoolName,
-        section,
+        sectionName,
         chapters,
         grade,
         teacher_name,
@@ -145,7 +147,7 @@ export class NineBoxReportController {
         "NineBox",
         school_id,
         "9",
-        section,
+        sectionName,
         uploadResponse.fileUrl,
         uploadResponse.fileName,
         fileSize,
@@ -158,7 +160,7 @@ export class NineBoxReportController {
         schoolId: school_id,
         schoolName,
         grade: "9",
-        section: section,
+        section: sectionName,
         selectedChapters: chapters,
         teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
