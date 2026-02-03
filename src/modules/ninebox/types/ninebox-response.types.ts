@@ -33,12 +33,31 @@ export type UserResponse = {
 };
 
 /**
+ * Represents a student with their coordinate information.
+ * Includes optional pastCoordinate to show previous position for comparison.
+ */
+export type NineboxStudent = {
+  userId: number;
+  email: string;
+  name: string;
+  pastCoordinate?: string | null;
+};
+
+/**
  * Maps Nine Box grid coordinates to arrays of users positioned at those specific locations.
  * Each key represents a coordinate pair (e.g., "1,1", "2,3") corresponding to positions
  * in the 3x3 Nine Box matrix, with values containing user identification information.
  */
 export type CoordinatesMap = {
-  [key: string]: { userId: number; email: string; name: string }[];
+  [key: string]: NineboxStudent[];
+};
+
+/**
+ * Map of user IDs to their past coordinates.
+ * Used for looking up a student's previous position.
+ */
+export type PastCoordinatesMap = {
+  [userId: number]: string;
 };
 
 /**

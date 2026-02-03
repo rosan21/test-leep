@@ -29,6 +29,8 @@ import { s3UploadV3 } from "@/shared/services/aws-s3.service";
 import {
   processCoordinates,
   buildNineboxFinalResponseObject,
+  fetchPastCoordinates,
+  saveCurrentCoordinates,
 } from "@/modules/ninebox/grade9/services/ninebox.service";
 
 // ============================================================================
@@ -67,7 +69,7 @@ export class NineBoxReportController {
    */
   @Swagger({
     path: "/api/ninebox/grade-9",
-    method: "get",
+    method: "post",
     summary: "Generate Grade 9 Nine-Box Report",
     description: "Generates a nine-box report for Grade 9 based on school data.",
     tags: ["NineBox"],
@@ -116,8 +118,18 @@ export class NineBoxReportController {
         section,
       ]);
 
-      // Process the coordinates from the query result
-      const processedCoordinates: CoordinatesMap = await processCoordinates(nineBoxQuery);
+      // Fetch past coordinates for comparison
+      const sectionId = section ? Number(section) : null;
+      const pastCoordinates = await fetchPastCoordinates(school_id, grade, sectionId);
+
+      // Process the coordinates from the query result, including past coordinates
+      const processedCoordinates: CoordinatesMap = await processCoordinates(
+        nineBoxQuery,
+        pastCoordinates,
+      );
+
+      // Save current coordinates to database for future reference
+      await saveCurrentCoordinates(nineBoxQuery, school_id, grade, sectionId);
 
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
         schoolName,

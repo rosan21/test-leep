@@ -304,7 +304,7 @@ export const getNineBoxHtmlTemplate = (
             <span class="badge">Moderate SEL</span>
             <div class="student-count">${a1_count} Students</div>
           </div>
-          <div class="student-grid">${renderStudentList(a1Students)}</div>
+          <div class="student-grid">${renderStudentList(a1Students, 10, "A1")}</div>
         </div>
 
         <!-- A2 Section -->
@@ -316,7 +316,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${a2_count} Students</div>
           </div>
           <div class="student-grid a2-grid">
-            ${renderStudentList(a2Students)}
+            ${renderStudentList(a2Students, 10, "A2")}
           </div>
         </div>
       </div>
@@ -337,7 +337,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${b1_count} Students</div>
           </div>
           <div class="student-grid" style="background: #a5d9d9">
-            ${renderStudentList(b1Students)}
+            ${renderStudentList(b1Students, 10, "B1")}
           </div>
         </div>
 
@@ -350,7 +350,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${b2_count} Students</div>
           </div>
           <div class="student-grid a2-grid" style="background: #7fa9a9">
-            ${renderStudentList(b2Students)}
+            ${renderStudentList(b2Students, 10, "B2")}
           </div>
         </div>
       </div>
@@ -371,7 +371,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${a0_count} Students</div>
           </div>
           <div class="student-grid" style="background: #ae7777">
-            ${renderStudentList(a0Students)}
+            ${renderStudentList(a0Students, 10, "A0")}
           </div>
         </div>
 
@@ -384,7 +384,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${b0_count} Students</div>
           </div>
           <div class="student-grid a2-grid" style="background: #9b6868">
-            ${renderStudentList(b0Students)}
+            ${renderStudentList(b0Students, 10, "B0")}
           </div>
         </div>
       </div>
@@ -405,7 +405,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${c1_count} Students</div>
           </div>
           <div class="student-grid" style="background: #9f74ab">
-            ${renderStudentList(c1Students)}
+            ${renderStudentList(c1Students, 10, "C1")}
           </div>
         </div>
 
@@ -418,7 +418,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${c2_count} Students</div>
           </div>
           <div class="student-grid a2-grid" style="background: #9173a2">
-            ${renderStudentList(c2Students)}
+            ${renderStudentList(c2Students, 10, "C2")}
           </div>
         </div>
       </div>
@@ -439,7 +439,7 @@ export const getNineBoxHtmlTemplate = (
             <div class="student-count">${c0_count} Students</div>
           </div>
           <div class="student-grid a2-grid" style="background: #b2ae75">
-            ${renderStudentList(c0Students)}
+            ${renderStudentList(c0Students, 10, "C0")}
           </div>
         </div>
       </div>
