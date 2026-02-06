@@ -13,8 +13,8 @@ import { DatabaseErrorHandler } from "@/shared/errors/database.error";
 export const pool = mysql.createPool({
   ...dbConfig,
   waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
+  connectionLimit: dbConfig.connectionLimit,
+  queueLimit: dbConfig.queueLimit,
   enableKeepAlive: true,
   keepAliveInitialDelay: 0,
 });

@@ -9,7 +9,6 @@ import { pool } from "./pool";
 // ERROR HANDLER IMPORTS
 // ============================================================================
 import { DatabaseErrorHandler } from "@/shared/errors/database.error";
-import { CentralizedErrorHandler } from "@/shared/services/error-handle.service";
 
 /**
  * Establishes a connection to the database using the connection pool.
@@ -91,69 +90,3 @@ export const closePool = async (): Promise<void> => {
     throw err;
   }
 };
-
-// Handle process termination
-process.on("SIGINT", async () => {
-  CentralizedErrorHandler.logInfo("Received SIGINT. Closing database pool...", {
-    code: "PROCESS_SIGINT",
-    metadata: { signal: "SIGINT" },
-  });
-
-  try {
-    await closePool();
-    process.exit(0);
-  } catch (error) {
-    CentralizedErrorHandler.handleProcessError(
-      error instanceof Error ? error : new Error(String(error)),
-      "SIGINT",
-    );
-    process.exit(1);
-  }
-});
-
-process.on("SIGTERM", async () => {
-  CentralizedErrorHandler.logInfo("Received SIGTERM. Closing database pool...", {
-    code: "PROCESS_SIGTERM",
-    metadata: { signal: "SIGTERM" },
-  });
-
-  try {
-    await closePool();
-    process.exit(0);
-  } catch (error) {
-    CentralizedErrorHandler.handleProcessError(
-      error instanceof Error ? error : new Error(String(error)),
-      "SIGTERM",
-    );
-    process.exit(1);
-  }
-});
-
-// Global error handlers
-process.on("uncaughtException", (error) => {
-  CentralizedErrorHandler.handleError(error, {
-    code: "UNCAUGHT_EXCEPTION",
-    operation: "global_exception_handler",
-    metadata: { type: "uncaughtException" },
-  });
-
-  closePool()
-    .then(() => process.exit(1))
-    .catch(() => process.exit(1));
-});
-
-process.on("unhandledRejection", (reason, promise) => {
-  const error = reason instanceof Error ? reason : new Error(String(reason));
-  CentralizedErrorHandler.handleError(error, {
-    code: "UNHANDLED_REJECTION",
-    operation: "global_rejection_handler",
-    metadata: {
-      type: "unhandledRejection",
-      promise: promise.toString(),
-    },
-  });
-
-  closePool()
-    .then(() => process.exit(1))
-    .catch(() => process.exit(1));
-});
