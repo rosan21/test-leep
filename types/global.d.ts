@@ -1,4 +1,13 @@
-import { RequestUser } from "./src/shared/types";
+import { RequestUser } from "../src/shared/types";
+
+// Extend Express Request interface
+declare module "express-serve-static-core" {
+  interface Request {
+    user?: RequestUser;
+    ip?: string;
+    pending?: boolean; // Indicates if the request is pending approval
+  }
+}
 
 declare global {
   namespace NodeJS {
@@ -37,15 +46,6 @@ declare global {
       LOG_FILE_NAME: string;
       LOG_DEFAULT_LEVEL: "info" | "debug" | "warn" | "error";
     }
-  }
-}
-
-// Extend Express Request interface
-declare module "express-serve-static-core" {
-  interface Request {
-    user?: RequestUser;
-    ip?: string;
-    pending?: boolean; // Indicates if the request is pending approval
   }
 }
 
