@@ -1,10 +1,9 @@
-import "module-alias/register";
 import cluster from "cluster";
 
 // ==========================================
 // CONFIG IMPORTS
 // ===========================================
-import { appConfig } from "./config";
+import { appConfig, validateEnvOrExit } from "./config";
 import { createApp, closeApp } from "./app";
 
 // ==========================================
@@ -54,6 +53,9 @@ if (cluster.isPrimary && appConfig.node_env === "production") {
 } else {
   const startServer = async () => {
     try {
+      // Validate environment variables before starting
+      validateEnvOrExit();
+
       // Connect to database first
       await connectDB();
 
