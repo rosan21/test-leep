@@ -49,6 +49,7 @@ export const getNineBoxHtmlTemplate = (
     c0_count,
     c1_count,
     c2_count,
+    null_count,
     a0Students,
     a1Students,
     a2Students,
@@ -58,6 +59,7 @@ export const getNineBoxHtmlTemplate = (
     c0Students,
     c1Students,
     c2Students,
+    nullStudents,
   } = params;
 
   return `
@@ -440,6 +442,31 @@ export const getNineBoxHtmlTemplate = (
           </div>
           <div class="student-grid a2-grid" style="background: #b2ae75">
             ${renderStudentList(c0Students, 10, "C0")}
+          </div>
+        </div>
+      </div>
+      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+    </div>
+
+    <!-- PAGE 7: Below Threshold Students (< 70% responses) -->
+    <div class="page-2">
+      <div class="container">
+        <h1>Students Below Response Threshold</h1>
+
+        <!-- Null Coordinate Section (Below 70% threshold) -->
+        <div class="section">
+          <div class="section-header" style="background: #808080">
+            <div class="box-label">Below Threshold</div>
+            <span class="badge">Less than 70% survey responses</span>
+            <div class="student-count">${null_count} Students</div>
+          </div>
+          <div class="student-grid" style="background: #999999; padding: 20px;">
+            <div style="color: #333; font-size: 14px; margin-bottom: 15px; font-style: italic;">
+              These students did not meet the minimum 70% response threshold for either
+              School Engagement or Social-Emotional Learning questions and cannot be
+              accurately placed in the 9-Box grid.
+            </div>
+            ${renderStudentList(nullStudents, 10, "null")}
           </div>
         </div>
       </div>

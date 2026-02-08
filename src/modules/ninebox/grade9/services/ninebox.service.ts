@@ -62,8 +62,16 @@ export async function saveCurrentCoordinates(
   grade: string,
   sectionId?: number | null,
 ): Promise<void> {
-  // Filter out users with null/empty coordinates
-  const validUsers = response.filter((user) => user.Coordinates && user.Coordinates.trim() !== "");
+  // Include all users now, including those with null coordinates (below threshold)
+  // Filter only truly empty/invalid entries
+  const validUsers = response.filter((user) => {
+    // Include users with null/undefined coordinates (below 70% threshold)
+    if (user.Coordinates === null || user.Coordinates === undefined) {
+      return true;
+    }
+    // Include users with valid string coordinates that aren't empty
+    return typeof user.Coordinates === "string" && user.Coordinates.trim() !== "";
+  });
 
   if (validUsers.length === 0) {
     return;
@@ -72,7 +80,10 @@ export async function saveCurrentCoordinates(
   // Build batch insert params: (user_id, school_id, section_id, grade, coordinate)
   const params: (number | string | null)[] = [];
   for (const user of validUsers) {
-    params.push(user["User ID"], schoolId, sectionId ?? null, grade, user.Coordinates);
+    // Store below-threshold students as "N/A" since coordinate column is NOT NULL
+    const coordinate =
+      user.Coordinates === null || user.Coordinates === undefined ? "N/A" : user.Coordinates;
+    params.push(user["User ID"], schoolId, sectionId ?? null, grade, coordinate);
   }
 
   const query = batchUpsertStudentCoordinatesQuery(validUsers.length);
@@ -99,8 +110,8 @@ export async function processCoordinates(
   response: UserResponse[],
   pastCoordinates?: PastCoordinatesMap,
 ): Promise<CoordinatesMap> {
-  // Define the coordinate keys we expect
-  const coordinates = ["A0", "A1", "A2", "B0", "B1", "B2", "C0", "C1", "C2"];
+  // Define the coordinate keys we expect, including "null" for students below 70% threshold
+  const coordinates = ["A0", "A1", "A2", "B0", "B1", "B2", "C0", "C1", "C2", "null"];
 
   // Initialize the result object with empty arrays for each coordinate
   const result: CoordinatesMap = coordinates.reduce((acc, coord) => {
@@ -112,12 +123,15 @@ export async function processCoordinates(
   for (const user of response) {
     const { "User ID": userId, Email: email, Name: name, Coordinates: coord } = user;
 
+    // Convert NULL coordinates (or "N/A" stored in DB) to "null" processing key
+    const coordinateKey = coord === null || coord === undefined || coord === "N/A" ? "null" : coord;
+
     // Check if the coordinate exists in our predefined keys
-    if (result[coord]) {
+    if (result[coordinateKey]) {
       // Get past coordinate for this user if available
       const pastCoordinate = pastCoordinates?.[userId] ?? null;
 
-      result[coord].push({
+      result[coordinateKey].push({
         userId,
         email,
         name,
