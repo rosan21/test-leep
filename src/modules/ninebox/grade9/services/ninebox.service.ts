@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import {
   UserResponse,
   CoordinatesMap,
@@ -8,34 +5,25 @@ import {
   PastCoordinatesMap,
 } from "@/modules/ninebox/types";
 
-// ============================================================================
-// QUERY IMPORTS
-// ============================================================================
 import {
   getPastCoordinatesQuery,
-  getPastCoordinatesWithSectionQuery,
   batchUpsertStudentCoordinatesQuery,
 } from "@/modules/ninebox/grade9/queries/ninebox-coordinates.query";
 
-// ============================================================================
-// DATABASE IMPORTS
-// ============================================================================
 import { runQuery } from "@/core/database/query";
 
 /**
  * Fetches past coordinates for students from the database.
  * @param schoolId - The school ID to filter by.
  * @param grade - The grade to filter by.
- * @param sectionId - Optional section ID to filter by.
  * @returns A map of user IDs to their past coordinates.
  */
 export async function fetchPastCoordinates(
   schoolId: number,
   grade: string,
-  sectionId?: number | null,
 ): Promise<PastCoordinatesMap> {
-  const query = sectionId ? getPastCoordinatesWithSectionQuery : getPastCoordinatesQuery;
-  const params = sectionId ? [schoolId, grade, sectionId] : [schoolId, grade];
+  const query = getPastCoordinatesQuery;
+  const params = [schoolId, grade];
 
   const results: { user_id: number; coordinate: string }[] = await runQuery(query, params);
 
@@ -54,13 +42,11 @@ export async function fetchPastCoordinates(
  * @param response - Array of user responses with their current coordinates.
  * @param schoolId - The school ID.
  * @param grade - The grade.
- * @param sectionId - Optional section ID.
  */
 export async function saveCurrentCoordinates(
   response: UserResponse[],
   schoolId: number,
   grade: string,
-  sectionId?: number | null,
 ): Promise<void> {
   // Include all users now, including those with null coordinates (below threshold)
   // Filter only truly empty/invalid entries
@@ -77,13 +63,13 @@ export async function saveCurrentCoordinates(
     return;
   }
 
-  // Build batch insert params: (user_id, school_id, section_id, grade, coordinate)
+  // Build batch insert params: (user_id, school_id, grade, coordinate)
   const params: (number | string | null)[] = [];
   for (const user of validUsers) {
     // Store below-threshold students as "N/A" since coordinate column is NOT NULL
     const coordinate =
       user.Coordinates === null || user.Coordinates === undefined ? "N/A" : user.Coordinates;
-    params.push(user["User ID"], schoolId, sectionId ?? null, grade, coordinate);
+    params.push(user["User ID"], schoolId, grade, coordinate);
   }
 
   const query = batchUpsertStudentCoordinatesQuery(validUsers.length);
