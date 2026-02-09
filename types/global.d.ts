@@ -15,8 +15,6 @@ declare global {
       // Application Configuration
       PORT: number;
       NODE_ENV: "development" | "production" | "test";
-      // Mail Server Configuration
-      MAIL_SERVER_URL: string;
       // JWT Configuration
       JWT_ALGORITHM: string;
       JWT_PRIVATE_KEY: string;
