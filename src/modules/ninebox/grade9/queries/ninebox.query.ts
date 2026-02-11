@@ -338,33 +338,41 @@ export function generateNineBoxQuery(chapters: number[]): string {
   LEFT JOIN 
       ${nineBoxConfig.tables.answers} a ON s.id = a.submission_id
   
-  -- Subquery to safely extract JSON values (matching week query structure)
+  -- Getting first record per user for school, grade, and section (if multiple exist, we take the one with the lowest ID)
   LEFT JOIN (
-      SELECT 
-          user_id,
-          CASE 
-              WHEN JSON_VALID(meta_value) = 1 
-              THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.${nineBoxConfig.meta.schoolIdKey}')) AS UNSIGNED)
-              ELSE NULL 
-          END as school_id,
-          CASE 
-              WHEN JSON_VALID(meta_value) = 1 
-              THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.class[0].grade_id')) AS UNSIGNED)
-              ELSE NULL 
-          END as grade_id,
-          CASE 
-              WHEN JSON_VALID(meta_value) = 1 
-              THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.class[0].${nineBoxConfig.meta.sectionKey}[0]')) AS UNSIGNED)
-              ELSE NULL 
-          END as section_id
-      FROM ${nineBoxConfig.tables.userMeta}
-      WHERE meta_key = '${nineBoxConfig.meta.argumentsKey}'
-  ) um ON u.ID = um.user_id
+      SELECT user_id, school_id
+      FROM ${nineBoxConfig.tables.userSchools}
+      WHERE (user_id, id) IN (
+          SELECT user_id, MIN(id)
+          FROM ${nineBoxConfig.tables.userSchools}
+          GROUP BY user_id
+      )
+  ) us ON u.ID = us.user_id
+
+  LEFT JOIN (
+      SELECT user_id, grade_id
+      FROM ${nineBoxConfig.tables.userGrades}
+      WHERE (user_id, id) IN (
+          SELECT user_id, MIN(id)
+          FROM ${nineBoxConfig.tables.userGrades}
+          GROUP BY user_id
+      )
+  ) ug ON u.ID = ug.user_id
+
+  LEFT JOIN (
+      SELECT user_id, section_id
+      FROM ${nineBoxConfig.tables.userSections}
+      WHERE (user_id, id) IN (
+          SELECT user_id, MIN(id)
+          FROM ${nineBoxConfig.tables.userSections}
+          GROUP BY user_id
+      )
+  ) usec ON u.ID = usec.user_id
   
   WHERE 
-      um.school_id = ?
-      AND um.grade_id = ${nineBoxConfig.meta.gradeId}
-      AND (? IS NULL OR um.section_id = ?)
+      us.school_id = ?
+      AND ug.grade_id = ${nineBoxConfig.meta.gradeId}
+      AND (? IS NULL OR usec.section_id = ?)
   GROUP BY 
       u.ID, u.user_login, u.user_email
   ORDER BY 

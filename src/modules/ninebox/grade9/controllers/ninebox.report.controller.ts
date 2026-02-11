@@ -119,8 +119,7 @@ export class NineBoxReportController {
       ]);
 
       // Fetch past coordinates for comparison
-      const sectionId = section ? Number(section) : null;
-      const pastCoordinates = await fetchPastCoordinates(school_id, grade, sectionId);
+      const pastCoordinates = await fetchPastCoordinates(school_id, grade);
 
       // Process the coordinates from the query result, including past coordinates
       const processedCoordinates: CoordinatesMap = await processCoordinates(
@@ -129,7 +128,7 @@ export class NineBoxReportController {
       );
 
       // Save current coordinates to database for future reference
-      await saveCurrentCoordinates(nineBoxQuery, school_id, grade, sectionId);
+      await saveCurrentCoordinates(nineBoxQuery, school_id, grade);
 
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
         schoolName,

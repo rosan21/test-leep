@@ -93,6 +93,9 @@ export type NineBoxConfig = {
     schools: string;
     grades: string;
     sections: string;
+    userSchools: string;
+    userGrades: string;
+    userSections: string;
   };
   chapters: {
     [chapterNumber: number]: ChapterData;

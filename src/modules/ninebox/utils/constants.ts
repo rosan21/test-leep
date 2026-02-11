@@ -24,6 +24,9 @@ export const nineBoxConfig: NineBoxConfig = {
     schools: "wp_omn_schools",
     grades: "wp_omn_grade",
     sections: "wp_omn_sections",
+    userSchools: "wp_user_schools",
+    userGrades: "wp_user_grades",
+    userSections: "wp_user_sections",
   },
 
   // Chapter and week configuration
@@ -70,7 +73,7 @@ export const nineBoxConfig: NineBoxConfig = {
 
   // Metadata configuration
   meta: {
-    gradeId: 4, // Grade 9 is represented as grade_id = 6 in wp_omn_grade
+    gradeId: 6, // Grade 9 is represented as grade_id = 6 in wp_omn_grade
     argumentsKey: "arguments", // JSON metadata key in wp_usermeta
     schoolIdKey: "school_id",
     sectionKey: "section",
