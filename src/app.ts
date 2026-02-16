@@ -19,7 +19,7 @@ import { swaggerOptions } from "@/core/swagger/config";
 // =================================================
 // MIDDLEWARE IMPORTS
 // =================================================
-import { errorHandler, notFoundHandler, requestLogger } from "@/core/middleware";
+import { errorHandler, notFoundHandler, requestLogger, requestTimeout } from "@/core/middleware";
 
 // =================================================
 // CACHE IMPORTS
@@ -60,6 +60,9 @@ export const createApp = async (): Promise<Application> => {
 
   // Request logging middleware
   app.use(requestLogger);
+
+  // Request timeout middleware
+  // app.use(requestTimeout);
 
   // Swagger documentation
   const specs = swaggerJsdoc(swaggerOptions);

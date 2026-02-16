@@ -29,6 +29,8 @@ import { s3UploadV3 } from "@/shared/services/aws-s3.service";
 import {
   processCoordinates,
   buildNineboxFinalResponseObject,
+  fetchPastCoordinates,
+  saveCurrentCoordinates,
 } from "@/modules/ninebox/grade9/services/ninebox.service";
 
 // ============================================================================
@@ -38,10 +40,12 @@ import { runQuery } from "@/core/database/query";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 import getSchoolName from "@/shared/utils/get_school_name.util";
 
+import getSectionName from "@/shared/utils/get_section_name.util";
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
 import { Swagger } from "@/core/swagger/decorators";
+import { insertReportGenerationQuery } from "@/shared/queries/report-generation.query";
 
 /**
  * Controller for generating the nine-box report.
@@ -65,7 +69,7 @@ export class NineBoxReportController {
    */
   @Swagger({
     path: "/api/ninebox/grade-9",
-    method: "get",
+    method: "post",
     summary: "Generate Grade 9 Nine-Box Report",
     description: "Generates a nine-box report for Grade 9 based on school data.",
     tags: ["NineBox"],
@@ -104,6 +108,7 @@ export class NineBoxReportController {
       // Get school name
       const schoolName = await getSchoolName(school_id);
       const grade = "9";
+      const sectionName = section ? await getSectionName(Number(section)) : null;
 
       // Generate and run nine-box query
       const nineBoxSql = generateNineBoxQuery(chapters);
@@ -113,12 +118,21 @@ export class NineBoxReportController {
         section,
       ]);
 
-      // Process the coordinates from the query result
-      const processedCoordinates: CoordinatesMap = await processCoordinates(nineBoxQuery);
+      // Fetch past coordinates for comparison
+      const pastCoordinates = await fetchPastCoordinates(school_id, grade);
+
+      // Process the coordinates from the query result, including past coordinates
+      const processedCoordinates: CoordinatesMap = await processCoordinates(
+        nineBoxQuery,
+        pastCoordinates,
+      );
+
+      // Save current coordinates to database for future reference
+      await saveCurrentCoordinates(nineBoxQuery, school_id, grade);
 
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
         schoolName,
-        section,
+        sectionName,
         chapters,
         grade,
         teacher_name,
@@ -140,13 +154,24 @@ export class NineBoxReportController {
       const folderName = `ninebox/school=${school_id}/grade=9`;
       const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
 
+      await runQuery(insertReportGenerationQuery, [
+        "NineBox",
+        school_id,
+        "9",
+        sectionName,
+        uploadResponse.fileUrl,
+        uploadResponse.fileName,
+        fileSize,
+        processingTime,
+      ]);
+
       const successData: INineboxGenerationSuccess = {
         fileUrl: uploadResponse.fileUrl,
         fileName: uploadResponse.fileName,
         schoolId: school_id,
         schoolName,
         grade: "9",
-        section: section,
+        section: sectionName,
         selectedChapters: chapters,
         teacherName: teacher_name,
         generatedAt: new Date().toISOString(),
