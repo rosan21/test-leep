@@ -3,7 +3,7 @@ import morgan from "morgan";
 // =======================================================================
 // LOGGER IMPORTS
 // =======================================================================
-import { logger } from "../logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 // Stream to integrate with your Winston logger
 const stream = {

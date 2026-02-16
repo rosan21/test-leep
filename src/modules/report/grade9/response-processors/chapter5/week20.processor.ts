@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { ISurveyResponse } from "../../../../../shared/types";
+import { ISurveyResponse } from "@/shared/types";
 
 export const week20Question1Responses = (responses: ISurveyResponse[]): [string, number][] => {
   const options = [

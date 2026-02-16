@@ -7,29 +7,29 @@ import compression from "compression";
 // =================================================
 // ROUTES IMPORTS
 // =================================================
-import router from "./routes";
+import router from "@/routes";
 
 // =================================================
 // SWAGGER IMPORTS
 // =================================================
 import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
-import { swaggerOptions } from "./core/swagger/config";
+import { swaggerOptions } from "@/core/swagger/config";
 
 // =================================================
 // MIDDLEWARE IMPORTS
 // =================================================
-import { errorHandler, notFoundHandler, requestLogger } from "./core/middleware";
+import { errorHandler, notFoundHandler, requestLogger, requestTimeout } from "@/core/middleware";
 
 // =================================================
 // CACHE IMPORTS
 // =================================================
-import { redisConnection } from "./core/cache/redis.connection";
+import { redisConnection } from "@/core/cache/redis.connection";
 
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { logger } from "./core/logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 /**
  * Creates and configures the Express application.
@@ -60,6 +60,9 @@ export const createApp = async (): Promise<Application> => {
 
   // Request logging middleware
   app.use(requestLogger);
+
+  // Request timeout middleware
+  // app.use(requestTimeout);
 
   // Swagger documentation
   const specs = swaggerJsdoc(swaggerOptions);

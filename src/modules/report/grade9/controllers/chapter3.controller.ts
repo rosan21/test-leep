@@ -4,31 +4,31 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { IFinalResponseChapter3 } from "../types";
-import { IReportGenerationSuccess } from "../../types";
+import { IFinalResponseChapter3 } from "@/modules/report/grade9/types";
+import { IReportGenerationSuccess } from "@/modules/report/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { week10and11, week12, week13and14 } from "../queries";
+import { week10and11, week12, week13and14 } from "@/modules/report/grade9/queries";
 
 // ============================================================================
 // GENERATOR IMPORTS
 // ============================================================================
-import { chapterThreeDocumentGenerator } from "../generators";
-import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.service";
+import { chapterThreeDocumentGenerator } from "@/modules/report/grade9/generators";
+import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../../core/database/query";
-import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
-import getSchoolName from "../../../../shared/utils/get_school_name.util";
+import { runQuery } from "@/core/database/query";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
+import getSchoolName from "@/shared/utils/get_school_name.util";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { s3UploadV3 } from "../../../../shared/services/aws-s3.service";
+import { s3UploadV3 } from "@/shared/services/aws-s3.service";
 import {
   buildFinalResponseObjectChapter3,
   totalResponseForWeek10and11Q1,
@@ -40,13 +40,13 @@ import {
   week13and14Q2Analysis,
   week13and14Q3Analysis,
   totalResponseForWeek13and14Q8,
-} from "../services/chapter3.service";
+} from "@/modules/report/grade9/services/chapter3.service";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { Swagger } from "../../../../core/swagger/decorators";
-import { SwaggerHelpers } from "../../../../core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 /**
  * Controller for generating comprehensive Chapter 3 survey reports

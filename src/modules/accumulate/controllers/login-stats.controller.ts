@@ -4,24 +4,24 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { ILoginStatsQueryParams, ILoginStatsFilterParams } from "../types";
+import { ILoginStatsQueryParams, ILoginStatsFilterParams } from "@/modules/accumulate/types";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { LoginStatsService } from "../services/login-stats.service";
+import { LoginStatsService } from "@/modules/accumulate/services/login-stats.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import getSchoolName from "../../../shared/utils/get_school_name.util";
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import getSchoolName from "@/shared/utils/get_school_name.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
-import { Swagger } from "../../../core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
 
 /**
  * Controller for handling login statistics HTTP requests

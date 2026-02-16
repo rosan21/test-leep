@@ -1,25 +1,4 @@
 services:
-  # Redis Cache Service
-  redis:
-    image: redis:7-alpine
-    container_name: leep-redis
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-defaultpassword}
-    volumes:
-      - redis_data:/data
-    environment:
-      - REDIS_PASSWORD=${REDIS_PASSWORD:-defaultpassword}
-    healthcheck:
-      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 1
-    networks:
-      - leep-network
-
-  # Main Application
   app:
     build:
       context: .
@@ -31,16 +10,12 @@ services:
     environment:
       - NODE_ENV=production
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
-      - REDIS_HOST=redis
-      - REDIS_PORT=${REDIS_PORT:-6379}
-      - REDIS_PASSWORD=${REDIS_PASSWORD:-defaultpassword}
-      - REDIS_DB=0
     env_file:
       - .env
+    restart: unless-stopped
     depends_on:
       redis:
         condition: service_healthy
-    restart: unless-stopped
     networks:
       - leep-network
     # healthcheck:
@@ -55,6 +30,27 @@ services:
     #   timeout: 10s
     #   retries: 3
     #   start_period: 40s
+
+  # Redis Cache Service
+  redis:
+    image: redis:7-alpine
+    container_name: leep-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-defaultpassword}
+    volumes:
+      - redis_data:/data
+    environment:
+      - REDIS_USERNAME=${REDIS_USERNAME:-default}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-defaultpassword}
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 1
+    networks:
+      - leep-network
 
   # Redis Commander (Optional - for Redis GUI)
   redis-commander:
@@ -71,7 +67,6 @@ services:
       - leep-network
     profiles:
       - debug # Only start with --profile debug
-
 volumes:
   redis_data:
     driver: local

@@ -1,80 +1,86 @@
 const week8Config = {
   tables: {
-    items: "wp_frm_items",
-    itemMetas: "wp_frm_item_metas",
+    submissions: "wp_omn_form_submissions",
+    users: "wp_users",
+    answers: "wp_omn_form_submission_answers",
     userMeta: "wp_usermeta",
-    school: "wp_omn_schools",
+    schools: "wp_omn_schools",
+    grades: "wp_omn_grade",
+    sections: "wp_omn_sections",
   },
-  formId: 10,
+  formId: 7,
   fieldIds: {
-    email: 173,
-    question1: 178,
-    question2: 181,
-    question3: 184,
-    question4: 187,
-    question5: 190,
-    question6: 193,
+    question1: 59,
+    question2: 61,
+    question3: 63,
+    question4: 65,
+    question5: 67,
+    question6: 69,
   },
   metaKeys: {
-    grades: "grades",
-    schoolName: "school_name",
+    arguments: "arguments",
   },
-  gradeValue: '"grade-9"',
+  gradeId: 4,
 };
 
 export const week8 = `
-    SELECT
-        i.id AS "ID",
-        i.user_id AS "User ID",
-        i.name AS "Name",
-        MAX(CASE WHEN fm.field_id = ${week8Config.fieldIds.email} THEN fm.meta_value END) AS "Email",
-        -- Ensure dynamic grade selection
-        (SELECT 'grade-9'
-         FROM ${week8Config.tables.userMeta} um
-         WHERE um.user_id = i.user_id
-           AND um.meta_key = "${week8Config.metaKeys.grades}"
-           AND um.meta_value LIKE CONCAT("%", ${week8Config.gradeValue}, "%")) AS "Survey Grade",
-        (SELECT s.sch_name FROM ${week8Config.tables.school} s 
-        WHERE s.id = (
-            SELECT um.meta_value FROM ${week8Config.tables.userMeta} um 
-            WHERE um.user_id = i.user_id 
-            AND um.meta_key = "school_id"
-        )) AS "School Name",
-        MAX(CASE WHEN fm.field_id = ${week8Config.fieldIds.question1} THEN fm.meta_value END) AS "Question 1 Response",
-        MAX(CASE WHEN fm.field_id = ${week8Config.fieldIds.question2} THEN fm.meta_value END) AS "Question 2 Response",
-        MAX(CASE WHEN fm.field_id = ${week8Config.fieldIds.question3} THEN fm.meta_value END) AS "Question 3 Response",
-        MAX(CASE WHEN fm.field_id = ${week8Config.fieldIds.question4} THEN fm.meta_value END) AS "Question 4 Response",
-        MAX(CASE WHEN fm.field_id = ${week8Config.fieldIds.question5} THEN fm.meta_value END) AS "Question 5 Response",
-        MAX(CASE WHEN fm.field_id = ${week8Config.fieldIds.question6} THEN fm.meta_value END) AS "Question 6 Response"
-    FROM
-        ${week8Config.tables.items} i
-    JOIN
-        ${week8Config.tables.itemMetas} fm ON i.id = fm.item_id
-    WHERE
-        i.form_id = ${week8Config.formId}
-        AND i.id = (SELECT MAX(id) FROM ${week8Config.tables.items} WHERE user_id = i.user_id AND form_id = ${week8Config.formId})
-        AND EXISTS (
-            SELECT 1 FROM ${week8Config.tables.userMeta} um 
-            WHERE um.user_id = i.user_id 
-            AND um.meta_key = "school_id" 
-            AND um.meta_value = ?
-        )
-        AND EXISTS (
-            SELECT 1
-            FROM ${week8Config.tables.userMeta} um
-            WHERE um.user_id = i.user_id
-              AND um.meta_key = "${week8Config.metaKeys.grades}"
-              AND um.meta_value LIKE CONCAT("%", ${week8Config.gradeValue}, "%")
-        )
-        AND (? IS NULL OR EXISTS (
-            SELECT 1
-            FROM wp_usermeta um
-            WHERE um.user_id = i.user_id
-              AND um.meta_key = "section"
-              AND um.meta_value = ?
-        ))
-    GROUP BY
-        i.id, i.user_id, i.name;
-`;
+SELECT 
+        s.submitted_by as "User ID",
+        u.user_login as "Name",
+        u.user_email as "Email",
+        COALESCE(g.grade_name, 'N/A') as "Survey Grade",
+        COALESCE(sch.sch_name, 'N/A') as "School Name",
+        MAX(CASE WHEN a.field_id = ${week8Config.fieldIds.question1} THEN a.value END) as "Question 1 Response",
+        MAX(CASE WHEN a.field_id = ${week8Config.fieldIds.question2} THEN a.value END) as "Question 2 Response",
+        MAX(CASE WHEN a.field_id = ${week8Config.fieldIds.question3} THEN a.value END) as "Question 3 Response",
+        MAX(CASE WHEN a.field_id = ${week8Config.fieldIds.question4} THEN a.value END) as "Question 4 Response",
+        MAX(CASE WHEN a.field_id = ${week8Config.fieldIds.question5} THEN a.value END) as "Question 5 Response",
+        MAX(CASE WHEN a.field_id = ${week8Config.fieldIds.question6} THEN a.value END) as "Question 6 Response"
+    FROM ${week8Config.tables.submissions} s
+    LEFT JOIN ${week8Config.tables.users} u ON s.submitted_by = u.ID
+    LEFT JOIN ${week8Config.tables.answers} a ON s.id = a.submission_id
 
-export default week8;
+    -- Subquery to safely extract JSON values
+    LEFT JOIN (
+        SELECT 
+            user_id,
+            CASE 
+                WHEN JSON_VALID(meta_value) = 1 
+                THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.school_id')) AS UNSIGNED)
+                ELSE NULL 
+            END as school_id,
+            CASE 
+                WHEN JSON_VALID(meta_value) = 1 
+                THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.class[0].grade_id')) AS UNSIGNED)
+                ELSE NULL 
+            END as grade_id,
+            CASE 
+                WHEN JSON_VALID(meta_value) = 1 
+                THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_value, '$.class[0].section[0]')) AS UNSIGNED)
+                ELSE NULL 
+            END as section_id
+        FROM ${week8Config.tables.userMeta}
+        WHERE meta_key = '${week8Config.metaKeys.arguments}'
+    ) um ON u.ID = um.user_id
+
+    -- Join with lookup tables
+    LEFT JOIN ${week8Config.tables.schools} sch ON sch.id = um.school_id
+    LEFT JOIN ${week8Config.tables.grades} g ON g.id = um.grade_id
+    LEFT JOIN ${week8Config.tables.sections} sec ON sec.id = um.section_id
+
+    WHERE s.form_id = ${week8Config.formId}
+        AND a.field_id IN (${week8Config.fieldIds.question1},${week8Config.fieldIds.question2},${week8Config.fieldIds.question3},${week8Config.fieldIds.question4},${week8Config.fieldIds.question5},${week8Config.fieldIds.question6})
+        
+        -- School filter 
+        AND um.school_id = ?
+        
+        -- Grade filter 
+        AND um.grade_id = ${week8Config.gradeId}
+        
+        -- Section filter (optional)
+        AND (? IS NULL OR um.section_id = ?)
+        
+    GROUP BY s.id, s.submitted_by, u.user_login, u.user_email, 
+            sch.sch_name, g.grade_name
+    ORDER BY s.submitted_at DESC;
+`;

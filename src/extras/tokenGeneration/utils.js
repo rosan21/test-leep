@@ -1,11 +1,14 @@
 import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-dotenv.config();
+
+// ============================================================================
+// CONFIG IMPORTS
+// ============================================================================
+import { appConfig } from "../../config/app.config";
 
 // ============================================================================
 // CONSTANTS
 // ============================================================================
-const PRIVATE_KEY = process.env.JWT_PRIVATE_KEY;
+const PRIVATE_KEY = appConfig.jwt.private_key;
 
 const SAMPLE_USERS = {
   admin: {

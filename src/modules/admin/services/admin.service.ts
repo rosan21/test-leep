@@ -8,7 +8,7 @@ import { PendingRequestService } from "./pending.service";
 // ==========================================
 // TYPES IMPORTS
 // ===========================================
-import { ApprovalResult, RejectionResult, PendingRequestsResult } from "../types";
+import { ApprovalResult, RejectionResult, PendingRequestsResult } from "@/modules/admin/types";
 
 /**
  * Service for handling admin operations.

@@ -3,14 +3,14 @@ import cluster from "cluster";
 // ==========================================
 // CONFIG IMPORTS
 // ===========================================
-import { appConfig } from "./config";
+import { appConfig, validateEnvOrExit } from "./config";
 import { createApp, closeApp } from "./app";
 
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { logger } from "./core/logger/logger.service";
-import { closePool, connectDB } from "./core/database/connection";
+import { logger } from "@/core/logger/logger.service";
+import { closePool, connectDB } from "@/core/database/connection";
 
 /**
  * Main entry point for the application.
@@ -53,6 +53,9 @@ if (cluster.isPrimary && appConfig.node_env === "production") {
 } else {
   const startServer = async () => {
     try {
+      // Validate environment variables before starting
+      validateEnvOrExit();
+
       // Connect to database first
       await connectDB();
 

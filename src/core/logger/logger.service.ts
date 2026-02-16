@@ -10,7 +10,7 @@ import { createCloudWatchTransport } from "./transports/cloudwatch.transport";
 // ================================================
 // LOGGER CONFIG IMPORTS
 // ================================================
-import { loggerConfig } from "../../config";
+import { loggerConfig } from "@/config";
 
 /**
  * LoggerService is a wrapper around Winston logger that provides

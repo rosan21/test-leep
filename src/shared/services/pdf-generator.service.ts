@@ -5,7 +5,7 @@ import puppeteer, { Browser, Page, PDFOptions } from "puppeteer";
 // ============================================================================
 // LOGGER IMPORTS
 // ============================================================================
-import { logger } from "../../core/logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 interface PdfGenerationConfig {
   htmlContent: string;
@@ -42,8 +42,8 @@ class PdfGenerationError extends Error {
 
 class PdfGeneratorService {
   // BALANCED TIMEOUTS - Reasonable but not excessive
-  private static readonly DEFAULT_BROWSER_TIMEOUT = 30000; // 30 seconds
-  private static readonly DEFAULT_PAGE_TIMEOUT = 60000; // 60 seconds (more time for images)
+  private static readonly DEFAULT_BROWSER_TIMEOUT = 60000; // 60 seconds
+  private static readonly DEFAULT_PAGE_TIMEOUT = 120000; // 2 minutes
   private static readonly DEFAULT_OUTPUT_DIR = "./generated-pdfs";
 
   /**
@@ -57,17 +57,11 @@ class PdfGeneratorService {
    * - Header/footer disabled (unless needed)
    */
   private static readonly DEFAULT_PDF_OPTIONS: PDFOptions = {
-    format: "A4",
-    landscape: true,
+    width: "1123px",
+    height: "749px",
     printBackground: true,
-    margin: {
-      top: "2cm",
-      bottom: "0.5cm",
-      left: "1cm",
-      right: "1cm",
-    },
+    margin: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
     preferCSSPageSize: false,
-    displayHeaderFooter: false,
   };
 
   // OPTIMIZED BROWSER ARGS - Keep essential ones, remove blocking flags

@@ -4,24 +4,24 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { IPostStatsQueryParams, IPostStatsFilterParams } from "../types";
+import { IPostStatsQueryParams, IPostStatsFilterParams } from "@/modules/accumulate/types";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { PostStatsService } from "../services/posts-stats.service";
+import { PostStatsService } from "@/modules/accumulate/services/posts-stats.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
-import getSchoolName from "../../../shared/utils/get_school_name.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
+import getSchoolName from "@/shared/utils/get_school_name.util";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
-import { Swagger } from "../../../core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
 
 /**
  * Controller for handling post statistics HTTP requests

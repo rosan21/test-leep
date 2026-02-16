@@ -6,17 +6,17 @@ import {
   ICurrentSurveyData,
   ITransformedSurveyData,
   ISurveyServiceResponse,
-} from "../types";
+} from "@/modules/accumulate/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { survey } from "../queries";
+import { survey } from "@/modules/accumulate/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../core/database/query";
+import { runQuery } from "@/core/database/query";
 
 /**
  * Service class for handling survey-related business logic

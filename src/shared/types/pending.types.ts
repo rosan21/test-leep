@@ -12,6 +12,7 @@ export type PendingRequestData = {
   ip: string;
   original_url: string;
   status?: "PENDING" | "APPROVED" | "REJECTED";
+  date_time?: Date | null;
   created_at?: Date;
   updated_at?: Date;
 };

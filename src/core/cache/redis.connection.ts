@@ -3,12 +3,12 @@ import { createClient, RedisClientType } from "redis";
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { logger } from "../logger/logger.service";
+import { logger } from "@/core/logger/logger.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { redisConfig } from "../../config";
+import { redisConfig } from "@/config";
 
 class RedisConnection {
   private static instance: RedisConnection;
@@ -47,6 +47,7 @@ class RedisConnection {
           connectTimeout: redisConfig.connectTimeout,
           //   commandTimeout: redisConfig.commandTimeout,
         },
+        username: redisConfig.username,
         password: redisConfig.password,
         database: redisConfig.db,
       });

@@ -7,22 +7,22 @@ import {
   IChartJsFormat,
   IChartDataset,
   IMonthMap,
-} from "../types";
+} from "@/modules/accumulate/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { loginStats } from "../queries";
+import { loginStats } from "@/modules/accumulate/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../core/database/query";
+import { runQuery } from "@/core/database/query";
 
 // ============================================================================
 // CACHING IMPORTS
 // ============================================================================
-import { CacheService } from "../../../core/cache/cache.service";
+import { CacheService } from "@/core/cache/cache.service";
 
 /**
  * Service class for handling login statistics business logic

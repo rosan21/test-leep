@@ -4,13 +4,13 @@ import { StatusCodes } from "http-status-codes";
 // ==========================================
 // SERVICES IMPORTS
 // ===========================================
-import { PendingRequestService } from "../../modules/admin/services/pending.service";
+import { PendingRequestService } from "@/modules/admin/services/pending.service";
 
 // ==========================================
 // UTILS IMPORTS
 // ===========================================
-import { logger } from "../logger/logger.service";
-import { ApiResponseBuilder } from "../../shared/utils/response-builder.util";
+import { logger } from "@/core/logger/logger.service";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 /**
  * Middleware to handle pending requests.
@@ -47,11 +47,12 @@ export const pendingMiddleware = async (
     };
 
     // Store the pending request in database
-    const pendingRequestId = await PendingRequestService.createPendingRequest(requestData);
+    const { id: pendingRequestId, date_time } =
+      await PendingRequestService.createPendingRequest(requestData);
 
     // Build response indicating request is pending approval
     const response = ApiResponseBuilder.success(
-      "Request is pending admin approval. You will be notified once it's processed.",
+      `Your request has been submitted successfully. You will receive an email on ${date_time.toString()} once it is processed.`,
       {
         requestId: pendingRequestId,
       },

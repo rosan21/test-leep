@@ -1,7 +1,7 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { ISurveyResponse } from "../../../../../shared/types";
+import { ISurveyResponse } from "@/shared/types";
 
 // ============================================================================
 // UTILS IMPORTS
@@ -9,7 +9,7 @@ import { ISurveyResponse } from "../../../../../shared/types";
 import {
   processSurveyQuestion,
   processSurveyQuestionWithRecommendations,
-} from "../../../utils/survey-question-processor.util";
+} from "@/modules/report/utils/survey-question-processor.util";
 
 // ============================================================================
 // CONFIGURATION

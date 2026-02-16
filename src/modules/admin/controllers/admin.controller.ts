@@ -4,18 +4,18 @@ import { StatusCodes } from "http-status-codes";
 // ==========================================
 // SERVICES IMPORTS
 // ==========================================
-import { AdminService } from "../services/admin.service";
+import { AdminService } from "@/modules/admin/services/admin.service";
 
 // ==========================================
 // UTILS IMPORTS
 // ==========================================
-import { ApiResponseBuilder } from "../../../shared/utils/response-builder.util";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 // ==========================================
 // SWAGGER IMPORTS
 // ==========================================
-import { Swagger } from "../../../core/swagger/decorators";
-import { SwaggerHelpers } from "../../../core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 /**
  * Controller for managing admin operations.
@@ -46,7 +46,7 @@ export class AdminController {
     try {
       const startTime = Date.now();
       const { requestId } = req.params;
-      const result = await AdminService.getRequestById(requestId);
+      const result = await AdminService.getRequestById(requestId as string);
       const processingTime = Date.now() - startTime;
       const responseData = ApiResponseBuilder.success("Request retrieved successfully", result, {
         processingTime,
@@ -83,7 +83,7 @@ export class AdminController {
       const { requestId } = req.params;
       const baseUrl = `${req.protocol}://${req.get("host")}`;
 
-      const result = await AdminService.approveAndExecuteRequest(requestId, baseUrl);
+      const result = await AdminService.approveAndExecuteRequest(requestId as string, baseUrl);
 
       const successMessage = result.responseData.message;
       const successData = result.responseData.data;
@@ -133,7 +133,7 @@ export class AdminController {
     try {
       const { requestId } = req.params;
 
-      const result = await AdminService.rejectRequest(requestId);
+      const result = await AdminService.rejectRequest(requestId as string);
 
       res
         .status(StatusCodes.OK)

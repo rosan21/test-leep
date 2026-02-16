@@ -1,17 +1,17 @@
 // ============================================================================
 // TYPES IMPORTS
 // ============================================================================
-import { ILoginFilterParams, ILogin } from "../types";
+import { ILoginFilterParams, ILogin } from "@/modules/accumulate/types";
 
 // ============================================================================
 // QUERY IMPORTS
 // ============================================================================
-import { login } from "../queries";
+import { login } from "@/modules/accumulate/queries";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../core/database/query";
+import { runQuery } from "@/core/database/query";
 
 /**
  * Service class for handling login-related business logic

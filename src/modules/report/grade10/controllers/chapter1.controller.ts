@@ -4,15 +4,15 @@ import { StatusCodes } from "http-status-codes";
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { IFinalResponseChapter1 } from "../types";
-import { IReportGenerationSuccess } from "../../types";
+import { IReportGenerationSuccess } from "@/modules/report/types";
 import {
   IAnalysisResult,
   IWeek1AnalysisResponse,
   IWeek2QuestionResponse,
   IWeek3QuestionResponse,
   IWeek4QuestionResponse,
-} from "../types";
+  IFinalResponseChapter1,
+} from "@/modules/report/grade10/types";
 
 // ============================================================================
 // QUERY IMPORTS
@@ -25,26 +25,25 @@ import {
   week2,
   week3,
   week4,
-} from "../queries";
+} from "@/modules/report/grade10/queries";
 
 // ============================================================================
 // GENERATOR IMPORTS
 // ============================================================================
-import { chapterOneDocumentGenerator } from "../generators";
-import { PdfGeneratorService } from "../../../../shared/services/pdf-generator.service";
-import { MailService } from "../../../../shared/services/mail.service";
+import { chapterOneDocumentGenerator } from "@/modules/report/grade10/generators";
+import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
 
 // ============================================================================
 // UTILS IMPORTS
 // ============================================================================
-import { runQuery } from "../../../../core/database/query";
-import { ApiResponseBuilder } from "../../../../shared/utils/response-builder.util";
-import getSchoolName from "../../../../shared/utils/get_school_name.util";
+import { runQuery } from "@/core/database/query";
+import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
+import getSchoolName from "@/shared/utils/get_school_name.util";
 
 // ============================================================================
 // SERVICE IMPORTS
 // ============================================================================
-import { s3UploadV3 } from "../../../../shared/services/aws-s3.service";
+import { s3UploadV3 } from "@/shared/services/aws-s3.service";
 import {
   buildFinalResponseObject,
   // week 1 specific
@@ -66,13 +65,13 @@ import {
   processWeek4Question10Responses,
   processWeek4Question8Responses,
   processWeek4Question9Responses,
-} from "../services/chapter1.service";
+} from "@/modules/report/grade10/services/chapter1.service";
 
 // ============================================================================
 // SWAGGER IMPORTS
 // ============================================================================
-import { Swagger } from "../../../../core/swagger/decorators";
-import { SwaggerHelpers } from "../../../../core/swagger/helpers";
+import { Swagger } from "@/core/swagger/decorators";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 /**
  * Controller for generating comprehensive Chapter 1 survey reports
@@ -249,16 +248,6 @@ export class Chapter1ReportController {
       // Create dynamic success message based on whether section is provided
       const sectionMessage = section ? ` Section ${section}` : "";
       const successMessage = `Grade 10 Chapter 1${sectionMessage} report for ${schoolName} generated successfully`;
-
-      await MailService.sendMail({
-        to: teacher_name,
-        template: "report_success",
-        data: {
-          school_name: schoolName,
-          request: "success",
-          url: successData.fileUrl,
-        },
-      });
 
       const response = ApiResponseBuilder.success(successMessage, successData, {
         processingTime,
