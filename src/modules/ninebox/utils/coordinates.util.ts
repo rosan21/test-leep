@@ -1,9 +1,9 @@
 // ============================================================================
 // TYPE IMPORTS
 // ============================================================================
-import { CoordinatesMap } from "@/modules/ninebox/types/ninebox-response.types";
+import { CoordinatesMap, NineboxStudent } from "@/modules/ninebox/types/ninebox-response.types";
 
-const keys = ["A0", "A1", "A2", "B0", "B1", "B2", "C0", "C1", "C2"] as const;
+const keys = ["A0", "A1", "A2", "B0", "B1", "B2", "C0", "C1", "C2", "null"] as const;
 
 type CoordinateKey = (typeof keys)[number];
 
@@ -12,8 +12,8 @@ type LowerKey<K extends string> = Lowercase<K>;
 type StudentsKey<K extends string> = `${LowerKey<K>}Students`;
 type CountKey<K extends string> = `${LowerKey<K>}_count`;
 
-// Each student entry comes from CoordinatesMap value type
-type CoordinateStudent = CoordinatesMap[keyof CoordinatesMap][number];
+// Each student entry uses the NineboxStudent type
+type CoordinateStudent = NineboxStudent;
 
 /**
  * Extract number of students in each coordinate bucket.
@@ -50,22 +50,44 @@ export const extractCoordinatesStudents = (coordinates: CoordinatesMap) => {
 };
 
 /**
+ * Formats a student's display name with optional past coordinate.
+ * Shows past coordinate in brackets if different from current coordinate.
+ * Example: "John Doe (B1)" where B1 was the previous coordinate.
+ *
+ * @param student - The student object with name and optional pastCoordinate
+ * @param currentCoordinate - The current coordinate bucket (optional, for comparison)
+ * @returns Formatted student name string
+ */
+const formatStudentName = (student: NineboxStudent, currentCoordinate?: string): string => {
+  const { name, pastCoordinate } = student;
+
+  // Only show past coordinate if it exists and is different from current
+  if (pastCoordinate && pastCoordinate !== currentCoordinate) {
+    return `${name} (${pastCoordinate})`;
+  }
+
+  return name;
+};
+
+/**
  * Renders a list of students into HTML columns
  *
- * @param students - Array of student names
+ * @param students - Array of student objects with name, email, userId, and optional pastCoordinate
  * @param maxPerColumn - Maximum number of students per column
+ * @param currentCoordinate - The current coordinate bucket these students belong to
  * @returns HTML string representing the students divided into columns
  */
 export const renderStudentList = (
-  students: { userId: number; email: string; name: string }[],
+  students: NineboxStudent[],
   maxPerColumn: number = 10,
+  currentCoordinate?: string,
 ): string => {
   if (!students || students.length === 0) {
     return '<div class="student-column"><p style="color: #999; font-style: italic;">No students</p></div>';
   }
 
-  const columns: { userId: number; email: string; name: string }[][] = [];
-  let currentColumn: { userId: number; email: string; name: string }[] = [];
+  const columns: NineboxStudent[][] = [];
+  let currentColumn: NineboxStudent[] = [];
 
   students.forEach((student, index) => {
     currentColumn.push(student);
@@ -81,7 +103,9 @@ export const renderStudentList = (
     .map(
       (column) => `
         <div class="column">
-          ${column.map((student, idx) => `<p>${idx + 1}. ${student.name}</p>`).join("\n          ")}
+          <ul>
+            ${column.map((student) => `<li>${formatStudentName(student, currentCoordinate)}</li>`).join("\n            ")}
+          </ul>
         </div>
       `,
     )

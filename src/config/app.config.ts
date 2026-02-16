@@ -27,9 +27,4 @@ export const appConfig = {
     private_key: process.env.JWT_PRIVATE_KEY?.replace(/\\n/g, "\n") || "",
     public_key: process.env.JWT_PUBLIC_KEY?.replace(/\\n/g, "\n") || "",
   },
-
-  // Mail server settings
-  mail_server: {
-    url: process.env.MAIL_SERVER_URL || "http://localhost:8005",
-  },
 };

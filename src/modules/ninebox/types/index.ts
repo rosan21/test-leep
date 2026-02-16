@@ -1,6 +1,8 @@
 export {
   UserResponse,
   CoordinatesMap,
+  NineboxStudent,
+  PastCoordinatesMap,
   WeekData,
   ChapterData,
   NineBoxConfig,

@@ -25,7 +25,7 @@ import {
 export const nineBoxGenerator = ({
   year,
   schoolName,
-  section,
+  sectionName,
   chapters,
   grade,
   teacherName,
@@ -34,7 +34,7 @@ export const nineBoxGenerator = ({
   const baseParams = {
     year,
     schoolName,
-    section,
+    sectionName,
     chapters,
     grade,
     teacherName,

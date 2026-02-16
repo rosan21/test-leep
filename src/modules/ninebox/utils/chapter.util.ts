@@ -63,11 +63,11 @@ export function getChapterData(chapters: number[]): ChapterDataResult {
       allQuestion3Fields.push(weekData.fields.question3);
       allQuestion4Fields.push(weekData.fields.question4);
 
-      // Generate week column selects
+      // Generate week column selects for NEW structure
       weekColumns.push({
         week: `Ch${chapterNum}_${weekKey}`,
-        q3Select: `MAX(CASE WHEN i.form_id = ${weekData.formId} AND fm.field_id = ${weekData.fields.question3} THEN LEFT(fm.meta_value, 1) END)`,
-        q4Select: `MAX(CASE WHEN i.form_id = ${weekData.formId} AND fm.field_id = ${weekData.fields.question4} THEN LEFT(fm.meta_value, 1) END)`,
+        q3Select: `MAX(CASE WHEN s.form_id = ${weekData.formId} AND a.field_id = ${weekData.fields.question3} THEN LEFT(a.value, 1) END)`,
+        q4Select: `MAX(CASE WHEN s.form_id = ${weekData.formId} AND a.field_id = ${weekData.fields.question4} THEN LEFT(a.value, 1) END)`,
       });
     });
   });
