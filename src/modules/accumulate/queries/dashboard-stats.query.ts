@@ -3,7 +3,7 @@ export const dashboardStats = {
     return `
         SELECT 
           COUNT(wl.id) AS total_logins
-        FROM wp_user_logins wl
+        FROM wp_users_login_logs wl
         LEFT JOIN wp_usermeta sm 
           ON wl.user_id = sm.user_id 
           AND sm.meta_key = 'school_id'
