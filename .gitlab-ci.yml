@@ -12,7 +12,7 @@ before_script:
 build_production:
   stage: build
   tags:
-    - omn-leep-report-stat-ec2
+    - omn-leep-report-runner
   only:
     - staging
   script:
@@ -22,7 +22,7 @@ build_production:
 deploy_production:
   stage: deploy
   tags:
-    - omn-leep-report-stat-ec2
+    - omn-leep-report-runner
   only:
     - staging
   script:
