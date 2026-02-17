@@ -40,12 +40,21 @@ class RedisConnection {
     }
 
     try {
+      logger.info(
+        `Initializing Redis connection to host: ${redisConfig.host}, port: ${redisConfig.port}`,
+      );
+
       this.client = createClient({
         socket: {
           host: redisConfig.host,
           port: redisConfig.port,
           connectTimeout: redisConfig.connectTimeout,
           //   commandTimeout: redisConfig.commandTimeout,
+          tls: redisConfig.tls ? true : undefined,
+          reconnectStrategy: (retries) => {
+            const delay = Math.min(retries * 100, 3000);
+            return delay;
+          },
         },
         username: redisConfig.username,
         password: redisConfig.password,

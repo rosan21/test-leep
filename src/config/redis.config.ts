@@ -1,7 +1,7 @@
 interface RedisConfig {
   host: string;
   port: number;
-  username: string;
+  username?: string;
   password?: string;
   db: number;
   maxRetriesPerRequest: number;
@@ -9,12 +9,13 @@ interface RedisConfig {
   enableOfflineQueue: boolean;
   connectTimeout: number;
   commandTimeout: number;
+  tls: boolean;
 }
 
 export const redisConfig: RedisConfig = {
   host: process.env.REDIS_HOST || "localhost",
   port: parseInt(process.env.REDIS_PORT || "6379"),
-  username: process.env.REDIS_USERNAME || "default",
+  username: process.env.REDIS_USERNAME,
   password: process.env.REDIS_PASSWORD,
   db: parseInt(process.env.REDIS_DB || "0"),
   maxRetriesPerRequest: 3,
@@ -22,4 +23,5 @@ export const redisConfig: RedisConfig = {
   enableOfflineQueue: false,
   connectTimeout: 10000,
   commandTimeout: 5000,
+  tls: process.env.REDIS_TLS === "true",
 };
