@@ -14,7 +14,7 @@ build_production:
   tags:
     - omn-leep-report-stat-ec2
   only:
-    - main
+    - staging
   script:
     - echo "Building Docker image..."
     - docker compose build
@@ -24,7 +24,7 @@ deploy_production:
   tags:
     - omn-leep-report-stat-ec2
   only:
-    - main
+    - staging
   script:
     - echo "Deploying application..."
     - docker compose up -d --build

@@ -1,27 +1,47 @@
-interface RedisConfig {
-  host: string;
-  port: number;
-  username?: string;
-  password?: string;
-  db: number;
-  maxRetriesPerRequest: number;
-  retryDelayOnFailover: number;
-  enableOfflineQueue: boolean;
-  connectTimeout: number;
-  commandTimeout: number;
-  tls: boolean;
+import Redis from "ioredis";
+
+class RedisClient {
+  private client: Redis | null;
+
+  constructor() {
+    this.client = null;
+  }
+
+  async connect() {
+    if (this.client) return this.client;
+
+    this.client = new Redis({
+      host: process.env.REDIS_HOST,
+      port: process.env.REDIS_PORT ? parseInt(process.env.REDIS_PORT) : 6379,
+      password: process.env.REDIS_PASSWORD,
+      retryStrategy: (times) => {
+        return Math.min(times * 2000, 10000);
+      },
+      maxRetriesPerRequest: 3,
+    });
+
+    this.client.on("connect", () => console.log("---- Redis: Connected"));
+    this.client.on("error", (err) => console.error("---- Redis: Error", (err as Error).message));
+    this.client.on("close", () => console.log("---- Redis: Connection closed"));
+
+    return this.client;
+  }
+
+  getClient() {
+    return this.client && this.client.status === "ready" ? this.client : null;
+  }
+
+  isClientConnected(): boolean {
+    return this.client !== null && this.client.status === "ready";
+  }
+
+  async disconnect() {
+    if (this.client) {
+      await this.client.quit();
+    }
+  }
 }
 
-export const redisConfig: RedisConfig = {
-  host: process.env.REDIS_HOST || "localhost",
-  port: parseInt(process.env.REDIS_PORT || "6379"),
-  username: process.env.REDIS_USERNAME,
-  password: process.env.REDIS_PASSWORD,
-  db: parseInt(process.env.REDIS_DB || "0"),
-  maxRetriesPerRequest: 3,
-  retryDelayOnFailover: 100,
-  enableOfflineQueue: false,
-  connectTimeout: 10000,
-  commandTimeout: 5000,
-  tls: process.env.REDIS_TLS === "true",
-};
+const redisConfig = new RedisClient();
+export { redisConfig };
+export default redisConfig;

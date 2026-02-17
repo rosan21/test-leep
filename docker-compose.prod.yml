@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leep-report-prod
+    image: leep-report:latest
+    ports:
+      - "9004:3000"
+    environment:
+      - NODE_ENV=production
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+    env_file:
+      - .env.prod
+    restart: unless-stopped
+    networks:
+      - leep-network
+
+networks:
+  leep-network:
+    driver: bridge

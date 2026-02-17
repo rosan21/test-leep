@@ -1,6 +1,5 @@
 import { logger } from "@/core/logger/logger.service";
-
-import { redisConnection } from "./redis.connection";
+import redisConfig from "@/config/redis.config";
 import { CacheKeyOptions, CacheOptions } from "./types";
 
 export class CacheService {
@@ -41,12 +40,14 @@ export class CacheService {
    */
   public static async get<T>(key: string): Promise<T | null> {
     try {
-      if (!redisConnection.isClientConnected()) {
+      if (!redisConfig.isClientConnected()) {
         logger.warn("Redis client not connected, skipping cache get");
         return null;
       }
 
-      const client = redisConnection.getClient();
+      const client = redisConfig.getClient();
+      if (!client) return null;
+
       const cached = await client.get(key);
 
       if (!cached) {
@@ -67,16 +68,18 @@ export class CacheService {
    */
   public static async set<T>(key: string, data: T, options: CacheOptions = {}): Promise<boolean> {
     try {
-      if (!redisConnection.isClientConnected()) {
+      if (!redisConfig.isClientConnected()) {
         logger.warn("Redis client not connected, skipping cache set");
         return false;
       }
 
-      const client = redisConnection.getClient();
+      const client = redisConfig.getClient();
+      if (!client) return false;
+
       const ttl = options.ttl || this.DEFAULT_TTL;
       const serializedData = JSON.stringify(data);
 
-      await client.setEx(key, ttl, serializedData);
+      await client.setex(key, ttl, serializedData);
 
       logger.debug(`Cache set for key: ${key}, TTL: ${ttl}s`);
       return true;
@@ -91,12 +94,14 @@ export class CacheService {
    */
   public static async delete(key: string): Promise<boolean> {
     try {
-      if (!redisConnection.isClientConnected()) {
+      if (!redisConfig.isClientConnected()) {
         logger.warn("Redis client not connected, skipping cache delete");
         return false;
       }
 
-      const client = redisConnection.getClient();
+      const client = redisConfig.getClient();
+      if (!client) return false;
+
       const result = await client.del(key);
 
       logger.debug(`Cache delete for key: ${key}, result: ${result}`);
@@ -112,19 +117,21 @@ export class CacheService {
    */
   public static async deleteByPattern(pattern: string): Promise<number> {
     try {
-      if (!redisConnection.isClientConnected()) {
+      if (!redisConfig.isClientConnected()) {
         logger.warn("Redis client not connected, skipping pattern delete");
         return 0;
       }
 
-      const client = redisConnection.getClient();
+      const client = redisConfig.getClient();
+      if (!client) return 0;
+
       const keys = await client.keys(pattern);
 
       if (keys.length === 0) {
         return 0;
       }
 
-      const result = await client.del(keys);
+      const result = await client.del(...keys);
       logger.debug(`Cache pattern delete: ${pattern}, deleted ${result} keys`);
       return result;
     } catch (error) {
@@ -138,13 +145,15 @@ export class CacheService {
    */
   public static async clear(): Promise<boolean> {
     try {
-      if (!redisConnection.isClientConnected()) {
+      if (!redisConfig.isClientConnected()) {
         logger.warn("Redis client not connected, skipping cache clear");
         return false;
       }
 
-      const client = redisConnection.getClient();
-      await client.flushDb();
+      const client = redisConfig.getClient();
+      if (!client) return false;
+
+      await client.flushdb();
 
       logger.info("Cache cleared");
       return true;
@@ -159,11 +168,13 @@ export class CacheService {
    */
   public static async getStats(): Promise<Record<string, any> | null> {
     try {
-      if (!redisConnection.isClientConnected()) {
+      if (!redisConfig.isClientConnected()) {
         return null;
       }
 
-      const client = redisConnection.getClient();
+      const client = redisConfig.getClient();
+      if (!client) return null;
+
       const info = await client.info("memory");
       const keyspace = await client.info("keyspace");
 
@@ -183,11 +194,13 @@ export class CacheService {
    */
   public static async healthCheck(): Promise<boolean> {
     try {
-      if (!redisConnection.isClientConnected()) {
+      if (!redisConfig.isClientConnected()) {
         return false;
       }
 
-      const client = redisConnection.getClient();
+      const client = redisConfig.getClient();
+      if (!client) return false;
+
       const result = await client.ping();
       return result === "PONG";
     } catch (error) {

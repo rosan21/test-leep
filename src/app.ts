@@ -24,7 +24,7 @@ import { errorHandler, notFoundHandler, requestLogger, requestTimeout } from "@/
 // =================================================
 // CACHE IMPORTS
 // =================================================
-import { redisConnection } from "@/core/cache/redis.connection";
+import { redisConnection, redisDisconnection } from "@/core/cache/redis.connection";
 
 // ==========================================
 // UTILS IMPORTS
@@ -41,7 +41,7 @@ export const createApp = async (): Promise<Application> => {
 
   // Initialize Redis connection
   try {
-    await redisConnection.connect();
+    await redisConnection();
     logger.info("Redis connection established successfully");
   } catch (error) {
     logger.error("Failed to connect to Redis:", error);
@@ -83,7 +83,7 @@ export const createApp = async (): Promise<Application> => {
  */
 export const closeApp = async (): Promise<void> => {
   try {
-    await redisConnection.disconnect();
+    await redisDisconnection();
     logger.info("Application closed gracefully");
   } catch (error) {
     logger.error("Error during application shutdown:", error);

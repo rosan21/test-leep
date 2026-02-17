@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leep-report-dev
+    image: leep-report:dev
+    ports:
+      - "9004:3000"
+    environment:
+      - NODE_ENV=development
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+    env_file:
+      - .env.dev
+    restart: unless-stopped
+    networks:
+      - leep-network
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:alpine
+    container_name: leep-redis-dev
+    restart: unless-stopped
+    networks:
+      - leep-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+networks:
+  leep-network:
+    driver: bridge
