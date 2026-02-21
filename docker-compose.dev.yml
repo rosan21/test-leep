@@ -6,7 +6,7 @@ services:
     container_name: leep-report-dev
     image: leep-report:dev
     ports:
-      - "9004:3000"
+      - "9004:9004"
     environment:
       - NODE_ENV=development
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser

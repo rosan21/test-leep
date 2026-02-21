@@ -27,7 +27,7 @@ export interface LoggerConfig {
 
 export const loggerConfig: LoggerConfig = {
   console: {
-    enabled: process.env.LOG_CONSOLE_ENABLED === "true",
+    enabled: process.env.LOG_CONSOLE_ENABLED !== "false",
     level: process.env.LOG_CONSOLE_LEVEL || "debug",
     format: process.env.LOG_CONSOLE_FORMAT === "json" ? "json" : "simple",
   },

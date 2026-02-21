@@ -38,8 +38,18 @@ class LoggerService {
       createCloudWatchTransport(),
     ].filter(Boolean) as winston.transport[];
 
+    // SAFETY CHECK: If everything is null/disabled, force a Console transport
+    // so we can actually see the "Environment validation failed" errors!
+    if (transports.length === 0) {
+      transports.push(
+        new winston.transports.Console({
+          format: winston.format.simple(),
+        }),
+      );
+    }
+
     this.logger = winston.createLogger({
-      level: loggerConfig.defaultLevel,
+      level: loggerConfig.defaultLevel || "info",
       format: winston.format.combine(winston.format.timestamp(), winston.format.json()),
       transports,
     });
