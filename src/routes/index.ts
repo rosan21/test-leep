@@ -39,14 +39,14 @@ router.get("/health", rateLimiter, healthController);
 // Admin and teacher routes
 // router.use("/report", rateLimiter, authAndRequireTeacher, pendingMiddleware, reportRouter);
 // router.use("/accumulate", rateLimiter, authAndRequireTeacher, accumulateRouter);
-// router.use("/ninebox", rateLimiter, authAndRequireTeacher, nineBoxRouter);
+// router.use("/ninebox", rateLimiter, authAndRequireTeacher, pendingMiddleware, nineBoxRouter);
 // router.use("/grades", rateLimiter, authAndRequireTeacher, gradeRouter);
 // router.use("/admin", rateLimiter, authAndRequireAdmin, adminRouter);
 
 // Current routes without rate limiting (remove these when enabling rate limiting above)
 router.use("/report", authAndRequireTeacher, pendingMiddleware, reportRouter);
 router.use("/accumulate", authAndRequireTeacher, accumulateRouter);
-router.use("/ninebox", authAndRequireTeacher, nineBoxRouter);
+router.use("/ninebox", authAndRequireTeacher, pendingMiddleware, nineBoxRouter);
 router.use("/grades", authAndRequireTeacher, gradeRouter);
 
 // Admin-only routes
