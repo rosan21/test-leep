@@ -2,7 +2,7 @@
 
 ## Overview
 
-LEEP Report Stats uses JWT (JSON Web Token) authentication for securing API endpoints.
+LEEP Report Stats uses cookie-based JWT (JSON Web Token) authentication for securing API endpoints. JWTs are stored in HTTP-only cookies for enhanced security.
 
 ## Token Structure
 
@@ -30,23 +30,30 @@ LEEP Report Stats uses JWT (JSON Web Token) authentication for securing API endp
 
 ## Authentication Methods
 
-### 1. Bearer Token
+### Cookie-Based Authentication
 
-Include the JWT in the `Authorization` header:
+The application uses HTTP-only cookies to store JWT tokens. The authentication flow works as follows:
 
+1. Your external authentication service logs in the user and generates a JWT
+2. The JWT is set in an HTTP-only cookie (supported cookie names: `accessToken`, `access_token`, or `jwt`)
+3. The browser automatically sends this cookie with subsequent requests to the API
+4. The application validates the JWT from the cookie
+
+**Supported Cookie Names:**
+- `accessToken` (recommended)
+- `access_token`
+- `jwt`
+
+**Example Request:**
 ```http
 GET /api/accumulate/dashboard-stats
-Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
+Cookie: accessToken=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
 
-### 2. API Key
-
-Use the `x-api-key` header:
-
-```http
-GET /api/accumulate/dashboard-stats
-x-api-key: your-api-key-here
-```
+**Cookie Requirements:**
+- Must be set with `httpOnly: true` for security
+- Should include `secure: true` in production (HTTPS only)
+- Should include `sameSite: 'strict'` or `sameSite: 'lax'` for CSRF protection
 
 ## Roles
 
@@ -116,9 +123,10 @@ Administrator
 ```json
 {
   "success": false,
-  "message": "No authentication token provided",
+  "message": "Invalid token.",
   "error": {
-    "code": "UNAUTHORIZED",
+    "code": "INVALID_TOKEN",
+    "details": "The provided token is malformed or invalid.",
     "timestamp": "2024-01-31T10:30:00.000Z"
   }
 }
@@ -188,36 +196,56 @@ JWT_SECRET=your-secret-key
 
 ## Security Best Practices
 
+### Cookie Security
+1. **httpOnly: true** - Prevents JavaScript access to cookies (mitigates XSS)
+2. **secure: true** - Only send cookies over HTTPS in production
+3. **sameSite: 'strict' or 'lax'** - Prevents CSRF attacks
+4. **Set appropriate domain and path** - Limit cookie scope
+
+### JWT Security
 1. **Use HTTPS** in production
-2. **Short token expiration** (e.g., 24 hours)
+2. **Short token expiration** (e.g., 15 minutes to 24 hours)
 3. **Secure key storage** (use environment variables)
 4. **Rotate keys** periodically
 5. **Validate all claims** on the server
-6. **Use RS256** for production environments
+6. **Use RS256** for production environments (asymmetric signing)
+
+### Example Cookie Configuration (External Auth Service)
+
+When your authentication service sets the JWT cookie, use these settings:
+
+```javascript
+res.cookie('accessToken', jwtToken, {
+  httpOnly: true,        // Prevent XSS attacks
+  secure: process.env.NODE_ENV === 'production', // HTTPS only in production
+  sameSite: 'strict',    // Prevent CSRF attacks
+  maxAge: 24 * 60 * 60 * 1000, // 24 hours
+  domain: process.env.COOKIE_DOMAIN, // e.g., '.example.com' for subdomain sharing
+  path: '/'
+});
+```
 
 ## Example: Making Authenticated Request
 
 ### Using cURL
 
 ```bash
-# Get token from your authentication service
-TOKEN="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
-
-# Make authenticated request
+# After authentication, the cookie is automatically stored
+# Make authenticated request with cookie
 curl -X GET \
   http://localhost:3000/api/accumulate/dashboard-stats \
-  -H "Authorization: Bearer $TOKEN"
+  -b "accessToken=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..." \
+  -H "Content-Type: application/json"
 ```
 
 ### Using JavaScript (fetch)
 
 ```javascript
-const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...';
-
+// The browser automatically sends cookies with credentials: 'include'
 const response = await fetch('http://localhost:3000/api/accumulate/dashboard-stats', {
   method: 'GET',
+  credentials: 'include', // Important: include cookies in cross-origin requests
   headers: {
-    'Authorization': `Bearer ${token}`,
     'Content-Type': 'application/json'
   }
 });
@@ -230,11 +258,32 @@ const data = await response.json();
 ```javascript
 const axios = require('axios');
 
-const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...';
-
+// Axios automatically sends cookies if withCredentials is set
 const response = await axios.get('http://localhost:3000/api/accumulate/dashboard-stats', {
+  withCredentials: true, // Important: include cookies in requests
   headers: {
-    'Authorization': `Bearer ${token}`
+    'Content-Type': 'application/json'
   }
 });
+```
+
+### Setting Up CORS for Cookie-Based Auth
+
+When using cookie-based authentication with cross-origin requests, ensure your frontend includes credentials:
+
+**Frontend Configuration:**
+```javascript
+// fetch
+fetch(url, { credentials: 'include' })
+
+// axios
+axios.get(url, { withCredentials: true })
+```
+
+**Backend CORS Configuration** (already configured in this app):
+```javascript
+app.use(cors({
+  credentials: true,
+  origin: process.env.CORS_ORIGIN || "http://localhost:3000"
+}));
 ```

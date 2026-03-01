@@ -3,6 +3,7 @@ import express, { Application } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
+import cookieParser from "cookie-parser";
 
 // =================================================
 // ROUTES IMPORTS
@@ -48,10 +49,21 @@ export const createApp = async (): Promise<Application> => {
     logger.warn("Application will continue without caching functionality");
   }
 
+  // Parse CORS origins from environment variable (comma-separated)
+  const corsOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim())
+    : ["http://localhost:3000"];
+
   // Security middleware
   app.use(helmet());
-  app.use(cors());
+  app.use(
+    cors({
+      credentials: true,
+      origin: corsOrigins,
+    }),
+  );
   app.use(express.json());
+  app.use(cookieParser());
   app.use(compression());
 
   // View engine setup

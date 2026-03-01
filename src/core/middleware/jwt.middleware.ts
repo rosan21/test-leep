@@ -26,20 +26,11 @@ interface JwtPayload extends RequestUser {
 // ============================================================================
 
 /**
- * Extract and decode JWT token from request
+ * Extract and decode JWT token from request cookies
  */
 const extractAndDecodeToken = (req: Request): JwtPayload => {
-  // Extract token from Authorization header (Bearer token) or x-api-key header
-  const authHeader = req.headers.authorization;
-  const apiKeyHeader = req.headers["x-api-key"] as string;
-
-  let token: string | undefined;
-
-  if (authHeader && authHeader.startsWith("Bearer ")) {
-    token = authHeader.substring(7);
-  } else if (apiKeyHeader) {
-    token = apiKeyHeader;
-  }
+  // Extract token from cookies (support multiple common cookie names)
+  const token = req.cookies?.accessToken || req.cookies?.access_token || req.cookies?.jwt;
 
   if (!token) {
     throw new JsonWebTokenError("No token provided");
