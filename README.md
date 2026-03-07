@@ -8,6 +8,8 @@ A comprehensive Node.js application designed to automate data reporting processe
 - **Assessment Management**: Comprehensive assessment tracking and reporting
 - **School Management**: Multi-school support with filtering capabilities
 - **Automated Reporting**: Streamlined data collection and report generation
+- **Queue-based Processing**: RabbitMQ-powered asynchronous report and nine-box generation
+- **Email Notifications**: Automatic report link delivery after successful generation
 - **RESTful API**: Clean, documented API endpoints
 - **Type-Safe**: Built with TypeScript for enhanced development experience
 
@@ -16,7 +18,7 @@ A comprehensive Node.js application designed to automate data reporting processe
 Before you begin, ensure you have the following installed on your machine:
 
 - **Node.js** (v16.x or higher)
-- **npm** (v8.x or higher) - Comes with Node.js
+- **pnpm** (v9.x or higher) - Recommended package manager
 - **Git**
 - **Docker**
 - **Database** - MySQL
@@ -33,7 +35,7 @@ cd <project-name>
 ### Step 2: Install Dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### Step 3: Environment Configuration
@@ -51,17 +53,17 @@ npm install
 #### Development Mode
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 #### Production Mode
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
-The application will be available at `http://localhost:3000/api`
+The application will be available at `http://localhost:8009/api`
 
 ## 🐳 Docker Setup (Alternative)
 
@@ -75,22 +77,22 @@ docker-compose up --build
 
 ### Step 2: Access the Application
 
-The application will be available at `http://localhost:3000/api`
+The application will be available at `http://localhost:8009/api`
 
 ## 🔧 Available Scripts
 
-| Command            | Description                              |
-| ------------------ | ---------------------------------------- |
-| `npm run dev`      | Start development server with hot reload |
-| `npm run build`    | Build the application for production     |
-| `npm start`        | Start production server                  |
-| `npm run eslint`   | Run ESLint for code quality checks       |
-| `npm run prettier` | Run Prettier                             |
-| `npm run test`     | Run test suite                           |
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start development server with hot reload |
+| `pnpm build` | Build the application for production |
+| `pnpm start` | Start production server |
+| `pnpm eslint` | Run ESLint for code quality checks |
+| `pnpm prettier` | Run Prettier |
+| `pnpm test` | Run test suite |
 
 ## 📚 API Documentation
 
-The API documentation can be found in swagger in endpoint: <http://localhost:3000/api-docs>
+The API documentation can be found in swagger in endpoint: <http://localhost:8009/api/docs>
 
 <!-- ## 🧪 Testing
 
@@ -129,8 +131,8 @@ npm run test:coverage
 **Port Already in Use:**
 
 ```bash
-# Find process using port 3000
-lsof -i :3000
+# Find process using port 8009
+lsof -i :8009
 
 # Kill the process
 kill -9 <PID>
@@ -139,10 +141,9 @@ kill -9 <PID>
 **Module Not Found Errors:**
 
 ```bash
-# Clear npm cache and reinstall
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
+# Clear local dependencies and reinstall
+rm -rf node_modules pnpm-lock.yaml
+pnpm install
 ```
 
 ## 📞 Support

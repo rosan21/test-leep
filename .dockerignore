@@ -30,5 +30,11 @@
 **/values.dev.yaml
 **/build
 **/dist
+docs
+tests
+extras
+coverage
+*.log
+*.local
 LICENSE
 README.md
