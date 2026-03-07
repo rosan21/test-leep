@@ -1,22 +1,10 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { IFinalResponseChapter1 } from "@/modules/report/grade6/types";
 
-// ============================================================================
-// STYLE IMPORTS
-// ============================================================================
 import { chapterOneStyles } from "@/assets/styles/grades/grade6/chapter1.style";
 
-// ============================================================================
-// CONSTANTS IMPORTS
-// ============================================================================
 import { FOOTER_IMAGE_PATH } from "@/modules/report/utils/constants";
 import { GRADE_6_CHAPTER_ONE_IMAGE_PATH } from "@/modules/report/grade6/utils/constants";
 
-// ============================================================================
-//  UTILITY IMPORTS
-// ============================================================================
 import meterImage from "@/shared/utils/meter-image.util";
 import renderSchoolInfo from "@/shared/utils/render-school-info.util";
 

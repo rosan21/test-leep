@@ -307,7 +307,6 @@ body {
     position: relative;
 }
 
-
 /* Third Page CSS*/
 .page3 {
     width: 297mm;
@@ -923,7 +922,6 @@ max-width: 900px; */
     background-color: white;
     border-radius: 8px;
 
-
     page-break-after: always;
 }
 
@@ -966,8 +964,6 @@ max-width: 900px; */
 .student3 {
     background-color: #D2691E;
 }
-
-
 
 .main-header {
     color: #4A90E2;
@@ -1128,8 +1124,6 @@ max-width: 900px; */
     font-size: 16px;
     border-left: 3px solid #4caf50;
 }
-
-
 
 .ninth-page-footer-sub {
     display: flex;
