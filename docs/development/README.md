@@ -1,82 +1,63 @@
-# 🛠️ Development Guide
+# Development Guide
 
-Welcome to the development documentation for this project. This guide covers the project's internal structure, setup, conventions and contribution practices.
+This guide covers practical development workflows, structure references, and commands for day-to-day work.
 
-## 📁 Folder Overview
+## Folder Overview
 
-- `project-structure.md` – High-level breakdown of the folder and file layout.
-- `api/queries/` – Query-level development guides or DB-related documentation.
-- `deployment/` – Instructions or notes for staging/production deployment.
+- `project-structure.md` - Current source and docs layout.
+- `guide.md` - Development standards and practices.
+- `report-flow.md` - Queue-first report and nine-box execution flow.
+- `caching.md` - Caching behavior during development.
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
-1. **Clone the repo**  
+1. Clone the repository.
+2. Install dependencies.
+3. Configure environment variables.
+4. Start the development server.
 
-   ```bash
-   git clone https://github.com/your-org/your-project.git
-    ```
+```bash
+git clone <repository-url>
+cd leep-report-stats
+npm install
+npm run dev
+```
 
-2. **Install dependencies**
+## Coding Conventions
 
-   ```bash
-   npm install
-   ```
+- Language: TypeScript
+- Linting: ESLint
+- Formatting: Prettier
+- Architecture: Controller to Service to Query/Utility
 
-3. **Run locally**
+## Testing
 
-   ```bash
-   npm run dev
-   ```
+- Unit tests: `tests/unit/`
+- Integration tests: `tests/integration/`
 
-4. **Environment variables**
-   Copy the example and set your own values:
+```bash
+npm test
+```
 
-   ```bash
-   cp .env.example .env
-   ```
+## Useful Commands
 
-## 🧾 Coding Conventions
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start local dev server |
+| `npm run build` | Compile TypeScript |
+| `npm run eslint` | Run ESLint checks |
+| `npm run prettier` | Format repository with Prettier |
+| `npm test` | Run tests |
 
-- **Language:** TypeScript
-- **Linting:** ESLint with Prettier
-- **Formatting:** Auto-run Prettier before commits via pre-commit hook
-- **Folder Structure:** Modular by domain (see `project-structure.md`)
+## Contributing
 
-## 🧪 Testing
+- Follow commit prefixes such as `[FE]-` and `[FIX]-`.
+- Keep docs aligned with behavior whenever routes or flow changes.
+- Ensure lint and tests pass before merging.
 
-- Unit Tests: `tests/unit/`
-- Integration Tests: `tests/integration/`
-- Run all tests:
+## Related Docs
 
-  ```bash
-  npm test
-  ```
-
-## 🧰 Useful Commands
-
-| Command          | Description             |
-| ---------------- | ----------------------- |
-| `npm run dev`    | Start local dev server  |
-| `npm run build`  | Compile TypeScript      |
-| `npm run lint`   | Run ESLint              |
-| `npm run format` | Run Prettier formatting |
-| `npm test`       | Run tests               |
-
-## 🧑‍💻 Contributing
-
-- Follow commit message conventions (`[FE]-`, `[FIX]-`, etc.)
-- Ensure tests and lint pass before PR
-- Open a draft PR early for visibility
-
-## 📎 Related Docs
-
-- [`project-structure.md`](./project-structure.md)
-- [`deployment/README.md`](../deployment/README.md)
-- [`docs/api`](../docs/api)
-- [`tests/README.md`](../tests/README.md)
-
-## 🧭 Tips
-
-- Use `ts-node-dev` or `nodemon` for fast iteration
-- Keep business logic out of routes/controllers
-- Document all shared utilities
+- [Project Structure](./project-structure.md)
+- [Report Flow](./report-flow.md)
+- [Deployment Guide](../deployment/guide.md)
+- [API Overview](../api/overview.md)

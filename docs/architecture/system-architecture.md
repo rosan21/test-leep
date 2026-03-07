@@ -93,7 +93,7 @@ Security and access control:
 | --- | --- |
 | JWT Middleware | Token verification and decoding |
 | Role Authorization | Admin/Teacher role checking |
-| Pending Middleware | Request approval workflow |
+| Queue Entry Service | Publish report jobs to RabbitMQ |
 
 ### 4. Application Layer
 
@@ -102,10 +102,10 @@ Business logic organized into modules:
 | Module | Purpose |
 | --- | --- |
 | Accumulate | Dashboard statistics and analytics |
-| Report | Grade-specific PDF report generation |
-| Ninebox | Nine-box analysis reports |
+| Report | Grade-specific report queue entrypoints and generation logic |
+| Ninebox | Nine-box report queue entrypoint and generation logic |
 | Grades | Grade management and information |
-| Admin | Request approval and management |
+| Admin | Failed job operations and manual retry |
 
 ### 5. Service Layer
 

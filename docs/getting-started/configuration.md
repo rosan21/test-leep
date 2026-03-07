@@ -8,7 +8,7 @@ Complete reference for all configuration options.
 
 | Variable | Description | Default | Required |
 | --- | --- | --- | --- |
-| `PORT` | Server port | `3000` | No |
+| `PORT` | Server port | `8009` | No |
 | `NODE_ENV` | Environment mode | `development` | No |
 
 ### Database Configuration
@@ -35,6 +35,14 @@ Complete reference for all configuration options.
 | `REDIS_PASSWORD` | Redis password | - | Yes |
 | `REDIS_DB` | Redis database number | `0` | No |
 | `REDIS_DEBUG` | Enable debug logging | `false` | No |
+
+### RabbitMQ Configuration
+
+| Variable | Description | Default | Required |
+| --- | --- | --- | --- |
+| `RABBITMQ_URL` | RabbitMQ broker connection URL | `amqp://localhost:5672` | No |
+| `QUEUE_PREFETCH` | Consumer prefetch count | `2` | No |
+| `MAX_RETRIES` | Maximum retry attempts (future retry handling) | `3` | No |
 
 ### AWS S3 Configuration
 
@@ -63,6 +71,7 @@ Complete reference for all configuration options.
 | `JWT_ALGORITHM` | JWT signing algorithm | `RS256` | No |
 | `JWT_PUBLIC_KEY` | Public key for verification | - | Yes |
 | `JWT_PRIVATE_KEY` | Private key for signing | - | No |
+| `JWT_KEYS_BASE64` | Decode JWT key values from base64 (`true` or `false`) | `false` | No |
 
 ### Logging Configuration
 
@@ -79,7 +88,7 @@ Complete reference for all configuration options.
 
 ```env
 # Application
-PORT=3000
+PORT=8009
 NODE_ENV=development
 
 # Database
@@ -96,6 +105,11 @@ REDIS_PORT=6379
 REDIS_PASSWORD=your_redis_password
 REDIS_DB=0
 
+# RabbitMQ
+RABBITMQ_URL=amqp://localhost:5672
+QUEUE_PREFETCH=2
+MAX_RETRIES=3
+
 # AWS S3
 AWS_BUCKET_NAME=your-bucket-name
 AWS_BUCKET_REGION=us-east-1
@@ -106,6 +120,10 @@ AWS_BUCKET_BASE_URL=https://your-bucket.s3.amazonaws.com
 # JWT
 JWT_ALGORITHM=RS256
 JWT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
+
+# Optional: when keys are stored base64-encoded in env
+# JWT_KEYS_BASE64=true
+# JWT_PUBLIC_KEY="LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KLi4uCi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQ=="
 
 # Logging
 LOG_CONSOLE_ENABLED=true
