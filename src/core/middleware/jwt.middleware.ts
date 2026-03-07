@@ -18,16 +18,8 @@ const normalizeRolesFromToken = (decoded: JwtPayload): string[] => {
     return decoded.roles;
   }
 
-  if (typeof decoded.roles === "string" && decoded.roles.trim().length > 0) {
-    return [decoded.roles.trim()];
-  }
-
   if (Array.isArray(decoded.role) && decoded.role.length > 0) {
     return decoded.role;
-  }
-
-  if (typeof decoded.role === "string" && decoded.role.trim().length > 0) {
-    return [decoded.role.trim()];
   }
 
   return [];
@@ -69,17 +61,14 @@ const extractAndDecodeToken = (req: Request): JwtPayload => {
     throw new JsonWebTokenError("No token provided");
   }
 
-  // In tests, support HS256/RS256 to keep integration helpers flexible.
+  // Resolve verification settings from current env first, then config fallback.
+  const envAlgorithm = (process.env.JWT_ALGORITHM || appConfig.jwt.algorithm) as jwt.Algorithm;
   const verifyAlgorithms =
     process.env.NODE_ENV === "test"
       ? (["HS256", "RS256"] as jwt.Algorithm[])
-      : appConfig.jwt.allowedAlgorithms;
+      : ([envAlgorithm] as jwt.Algorithm[]);
 
-  // Prefer test env key when available, otherwise use configured key.
-  const verifyKey =
-    process.env.NODE_ENV === "test"
-      ? process.env.JWT_PUBLIC_KEY || appConfig.jwt.public_key
-      : appConfig.jwt.public_key;
+  const verifyKey = process.env.JWT_PUBLIC_KEY || appConfig.jwt.public_key;
 
   // Verify and decode the token
   const decoded = jwt.verify(token, verifyKey, {
