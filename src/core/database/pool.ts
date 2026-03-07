@@ -1,13 +1,7 @@
 import mysql from "mysql2/promise";
 
-// ============================================================================
-// CONFIG IMPORTS
-// ============================================================================
 import { dbConfig } from "@/config";
 
-// ============================================================================
-// ERROR HANDLER IMPORTS
-// ============================================================================
 import { DatabaseErrorHandler } from "@/shared/errors/database.error";
 
 export const pool = mysql.createPool({

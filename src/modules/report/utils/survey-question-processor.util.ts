@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { ISurveyResponse } from "@/shared/types";
 
 /**
@@ -47,9 +44,7 @@ export const processSurveyQuestion = (
   });
 };
 
-// ============================================================================
 // UTILITY FUNCTION
-// ============================================================================
 /**
  * Generic function to process survey responses for questions with recommendations.
  * Counts responses for each option and returns tuples containing the option,

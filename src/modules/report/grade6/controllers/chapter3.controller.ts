@@ -11,7 +11,6 @@
 // // ============================================================================
 // // QUERY IMPORTS
 // // ============================================================================
-// import { week2 } from "../queries";
 
 // // ============================================================================
 // // GENERATOR IMPORTS
@@ -94,7 +93,6 @@
 
 //       // Execute all database queries concurrently for optimal performance
 //       // This parallel execution reduces total response time significantly
-//       const [week2Query] = await Promise.all([runQuery(week2, [school_id, section, section])]);
 
 //       const schoolName = await getSchoolName(school_id);
 

@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import {
   IWeek1ComponentProps,
   IWeek1AnalysisResponse,
@@ -11,9 +8,6 @@ import {
   IAnalysisResult,
 } from "@/modules/report/grade10/types";
 
-// ============================================================================
-// PROCESSOR IMPORTS
-// ============================================================================
 import {
   // Week 1 processors
   week1Question1Responses,
@@ -41,10 +35,48 @@ import {
   week4Question9Responses,
   week4Question10Responses,
 } from "@/modules/report/grade10/response-processors/chapter1";
+import { runQuery } from "@/core/database/query";
+import {
+  totalStudents,
+  totalStudentsSurvey,
+  week1All,
+  week1Filter,
+  week2,
+  week3,
+  week4,
+} from "@/modules/report/grade10/queries";
 
-// ============================================================================
+export const fetchChapter1QueryData = async (schoolId: number, section: string | null) => {
+  const [
+    week1QueryAll,
+    week1FilterQuery,
+    totalStudentsQuery,
+    totalStudentsSurveyQuery,
+    week2Query,
+    week3Query,
+    week4Query,
+  ] = await Promise.all([
+    runQuery(week1All, []),
+    runQuery(week1Filter, [schoolId, section, section]),
+    runQuery(totalStudents, [schoolId, section, section]),
+    runQuery(totalStudentsSurvey, [schoolId, section, section]),
+    runQuery(week2, [schoolId, section, section]),
+    runQuery(week3, [schoolId, section, section]),
+    runQuery(week4, [schoolId, section, section]),
+  ]);
+
+  return {
+    week1QueryAll,
+    week1FilterQuery,
+    totalStudentsQuery,
+    totalStudentsSurveyQuery,
+    week2Query,
+    week3Query,
+    week4Query,
+  };
+};
+
 // WEEK 1 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Processes Week 1 survey data and calculates comprehensive analytics
@@ -146,9 +178,7 @@ export const processWeek1Analysis = ({
   };
 };
 
-// ============================================================================
 // WEEK 2 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Processes Week 2 Question 2 response distribution
@@ -258,9 +288,7 @@ export const processWeek2Question8Responses = (
   };
 };
 
-// ============================================================================
 // WEEK 3 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Processes Week 3 Question 2 response distribution
@@ -343,9 +371,7 @@ export const processWeek3Question6Responses = (
   };
 };
 
-// ============================================================================
 // WEEK 4 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Processes Week 4 Question 1 response distribution
@@ -533,9 +559,7 @@ export const processWeek4Question10Responses = (
   };
 };
 
-// ============================================================================
 // UTILITY FUNCTIONS
-// ============================================================================
 
 /**
  * Constructs the comprehensive final response object for report generation

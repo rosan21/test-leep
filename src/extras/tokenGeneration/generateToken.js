@@ -10,15 +10,9 @@ try {
 
   // Generate tokens for different user types
   const adminToken = generateToken("admin");
-  const teacherToken = generateToken("teacher");
 
-  console.log("👑 Admin Token (no expiry):");
+  console.log("Admin Token (no expiry):");
   console.log(adminToken);
-
-  console.log("=".repeat(70));
-
-  console.log("👨‍🏫 Teacher Token (no expiry):");
-  console.log(teacherToken);
 } catch (error) {
   console.error("❌ Error generating tokens:", error.message);
 }

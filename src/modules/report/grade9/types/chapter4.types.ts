@@ -1,6 +1,4 @@
-// ============================================================================
 // WEEK 15 RESPONSE TYPES
-// ============================================================================
 
 export interface IWeek15Q1Response {
   weekFifteenQ1OptionOne: number;
@@ -18,9 +16,7 @@ export interface IWeek15Q5Response {
   weekFifteenQ5OptionFive: number;
 }
 
-// ============================================================================
 // WEEK 16 RESPONSE TYPES
-// ============================================================================
 
 export interface IWeek16Q1Response {
   weekSixteenQ1OptionOne: number;
@@ -46,9 +42,7 @@ export interface IWeek16Q6Response {
   weekSixteenQ6OptionFive: number;
 }
 
-// ============================================================================
 // WEEK 17 ANALYSIS RESULT TYPES
-// ============================================================================
 
 export interface IWeek17Q1AnalysisResult {
   weekSeventeenQ1OptionOne: number;

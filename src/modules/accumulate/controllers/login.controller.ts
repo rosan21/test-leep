@@ -1,24 +1,12 @@
 import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { ILoginQueryParams, ILoginFilterParams } from "@/modules/accumulate/types/login.types";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { LoginService } from "@/modules/accumulate/services/login.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { SwaggerHelpers } from "@/core/swagger/helpers";
 import { Swagger } from "@/core/swagger/decorators";
 
@@ -84,6 +72,7 @@ export class LoginController {
         ],
       }),
       SwaggerHelpers.response(400, "Invalid filter parameters provided"),
+      ...SwaggerHelpers.authResponses(),
       SwaggerHelpers.response(500, "Internal server error"),
     ],
   })

@@ -1,9 +1,6 @@
 import { Request, Response } from "express";
 import rateLimit from "express-rate-limit";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 /**

@@ -2,46 +2,105 @@ import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 import jwt, { JsonWebTokenError } from "jsonwebtoken";
 
-// ============================================================================
-// CONFIG IMPORTS
-// ============================================================================
 import { appConfig } from "@/config";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { RequestUser } from "@/shared/types";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
+import { getUserRoles } from "@/shared/services/user-authorization.service";
 
-// ============================================================================
 // TYPES
-// ============================================================================
 interface JwtPayload extends RequestUser {
-  role: string[];
   [key: string]: any;
 }
 
-// ============================================================================
+const normalizeRolesFromToken = (decoded: JwtPayload): string[] => {
+  if (Array.isArray(decoded.roles) && decoded.roles.length > 0) {
+    return decoded.roles;
+  }
+
+  if (typeof decoded.roles === "string" && decoded.roles.trim().length > 0) {
+    return [decoded.roles.trim()];
+  }
+
+  if (Array.isArray(decoded.role) && decoded.role.length > 0) {
+    return decoded.role;
+  }
+
+  if (typeof decoded.role === "string" && decoded.role.trim().length > 0) {
+    return [decoded.role.trim()];
+  }
+
+  return [];
+};
+
 // HELPER FUNCTIONS
-// ============================================================================
 
 /**
- * Extract and decode JWT token from request cookies
+ * Extract JWT token from supported request locations
+ */
+const extractToken = (req: Request): string | null => {
+  const cookieToken =
+    req.cookies?.accessToken || req.cookies?.access_token || req.cookies?.jwt || null;
+
+  // Production is strictly cookie-based.
+  if (appConfig.isProduction) {
+    return cookieToken;
+  }
+
+  const authorizationHeader = req.headers.authorization;
+
+  if (authorizationHeader) {
+    const [scheme, token] = authorizationHeader.split(" ");
+    if (scheme?.toLowerCase() === "bearer" && token) {
+      return token;
+    }
+  }
+
+  return cookieToken;
+};
+
+/**
+ * Extract and decode JWT token from supported request sources
  */
 const extractAndDecodeToken = (req: Request): JwtPayload => {
-  // Extract token from cookies (support multiple common cookie names)
-  const token = req.cookies?.accessToken || req.cookies?.access_token || req.cookies?.jwt;
+  const token = extractToken(req);
 
   if (!token) {
     throw new JsonWebTokenError("No token provided");
   }
 
+  // In tests, support HS256/RS256 to keep integration helpers flexible.
+  const verifyAlgorithms =
+    process.env.NODE_ENV === "test"
+      ? (["HS256", "RS256"] as jwt.Algorithm[])
+      : appConfig.jwt.allowedAlgorithms;
+
+  // Prefer test env key when available, otherwise use configured key.
+  const verifyKey =
+    process.env.NODE_ENV === "test"
+      ? process.env.JWT_PUBLIC_KEY || appConfig.jwt.public_key
+      : appConfig.jwt.public_key;
+
   // Verify and decode the token
-  const decoded = jwt.verify(token, appConfig.jwt.public_key, {
-    algorithms: appConfig.jwt.allowedAlgorithms,
+  const decoded = jwt.verify(token, verifyKey, {
+    algorithms: verifyAlgorithms,
   }) as JwtPayload;
 
   return decoded;
+};
+
+const resolveRoles = async (decoded: JwtPayload): Promise<string[]> => {
+  const userId = decoded?.id ? String(decoded.id) : "";
+
+  if (userId) {
+    const rolesFromDb = await getUserRoles(userId);
+    if (rolesFromDb.length > 0) {
+      return rolesFromDb;
+    }
+  }
+
+  // Backward-compatible fallback when authorization records are missing.
+  return normalizeRolesFromToken(decoded);
 };
 
 /**
@@ -57,29 +116,46 @@ const hasRoleAccess = (userRoles: string[], requiredRole: string): boolean => {
   return userRoles.includes(requiredRole);
 };
 
-// ============================================================================
 // MIDDLEWARES
-// ============================================================================
 
 /**
  * General role verification middleware
  * @param allowedRoles - Array of roles that can access the route
  */
 export const requireRoles = (allowedRoles: string[]) => {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const decoded = extractAndDecodeToken(req);
+      const userRoles = await resolveRoles(decoded);
+
+      if (userRoles.length === 0) {
+        const errorResponse = ApiResponseBuilder.error(
+          "Access denied. No roles found in authorization records.",
+          {
+            code: "INSUFFICIENT_PERMISSIONS",
+            details: "No roles found for this user in authorization records.",
+            requestId: req.headers["x-request-id"] as string | undefined,
+          },
+        );
+
+        res.status(StatusCodes.FORBIDDEN).json(errorResponse);
+        return;
+      }
 
       // Attach user info to request for use in controllers
-      req.user = decoded;
+      (req as Request & { user?: RequestUser }).user = {
+        ...decoded,
+        role: userRoles,
+        roles: userRoles,
+      };
 
       // Check if user has any of the allowed roles
-      const hasAccess = allowedRoles.some((role) => hasRoleAccess(decoded.role, role));
+      const hasAccess = allowedRoles.some((role) => hasRoleAccess(userRoles, role));
 
       if (!hasAccess) {
         const errorResponse = ApiResponseBuilder.error("Access denied. Insufficient permissions.", {
           code: "INSUFFICIENT_PERMISSIONS",
-          details: `Required roles: ${allowedRoles.join(", ")}. User roles: ${decoded.role.join(", ")}`,
+          details: `Required roles: ${allowedRoles.join(", ")}. User roles: ${userRoles.join(", ")}`,
           requestId: req.headers["x-request-id"] as string | undefined,
         });
 

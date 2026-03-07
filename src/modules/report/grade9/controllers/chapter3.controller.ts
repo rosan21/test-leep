@@ -1,35 +1,18 @@
 import { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { IFinalResponseChapter3 } from "@/modules/report/grade9/types";
 import { IReportGenerationSuccess } from "@/modules/report/types";
 
-// ============================================================================
-// QUERY IMPORTS
-// ============================================================================
-import { week10and11, week12, week13and14 } from "@/modules/report/grade9/queries";
-
-// ============================================================================
-// GENERATOR IMPORTS
-// ============================================================================
 import { chapterThreeDocumentGenerator } from "@/modules/report/grade9/generators";
 import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
-import { runQuery } from "@/core/database/query";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 import getSchoolName from "@/shared/utils/get_school_name.util";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { s3UploadV3 } from "@/shared/services/aws-s3.service";
 import {
+  fetchChapter3QueryData,
   buildFinalResponseObjectChapter3,
   totalResponseForWeek10and11Q1,
   totalResponseForWeek10and11Q2,
@@ -42,11 +25,9 @@ import {
   totalResponseForWeek13and14Q8,
 } from "@/modules/report/grade9/services/chapter3.service";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { Swagger } from "@/core/swagger/decorators";
 import { SwaggerHelpers } from "@/core/swagger/helpers";
+import { queueReportRequest } from "@/shared/services/report-queue.service";
 
 /**
  * Controller for generating comprehensive Chapter 3 survey reports
@@ -94,6 +75,12 @@ export class Chapter3ReportController {
         },
       ),
     ],
+    responses: [
+      SwaggerHelpers.response(200, "Grade 9 Chapter 3 report generated successfully"),
+      SwaggerHelpers.response(400, "Invalid query parameters"),
+      ...SwaggerHelpers.authResponses(),
+      SwaggerHelpers.response(500, "Internal server error"),
+    ],
   })
   static async generateChapter3ReportController(
     req: Request,
@@ -108,11 +95,10 @@ export class Chapter3ReportController {
       const teacher_name = (req.query.teacher_name as string) || "LEEP TEACHER";
 
       // Execute all queries in parallel
-      const [week10and11Query, week12Query, week13and14Query] = await Promise.all([
-        runQuery(week10and11, [school_id, section, section]),
-        runQuery(week12, [school_id, section, section]),
-        runQuery(week13and14, [school_id, section, section]),
-      ]);
+      const { week10and11Query, week12Query, week13and14Query } = await fetchChapter3QueryData(
+        school_id,
+        section,
+      );
 
       const schoolName = await getSchoolName(school_id);
 
@@ -308,4 +294,38 @@ export class Chapter3ReportController {
   }
 }
 
-export const chapter3ReportController = Chapter3ReportController.generateChapter3ReportController;
+export const chapter3ReportControllerSync =
+  Chapter3ReportController.generateChapter3ReportController;
+
+/**
+
+ * chapter3ReportController - Express request handler.
+
+ *
+
+ * Handles the incoming HTTP request and returns a JSON response.
+
+ *
+
+ * @param {Request} req - The Express request object.
+
+ * @param {Response} res - The Express response object.
+
+ * @param {NextFunction} next - The next middleware function.
+
+ * @returns {Promise<void>} A promise that resolves when the response is sent.
+
+ */
+
+export const chapter3ReportController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  await queueReportRequest(req, res, next, {
+    jobType: "grade_report",
+    reportIdentity: "grade9.chapter3",
+    grade: "9",
+    successMessage: "Grade 9 Chapter 3 report queued",
+  });
+};

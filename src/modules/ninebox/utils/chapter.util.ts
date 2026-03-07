@@ -1,41 +1,27 @@
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { ChapterDataResult } from "@/modules/ninebox/types/ninebox-response.types";
 
-// ============================================================================
-// CONSTANTS IMPORTS
-// ============================================================================
 import { nineBoxConfig } from "./constants";
 
+const getAvailableChapters = (): number[] =>
+  Object.keys(nineBoxConfig.chapters)
+    .map((ch) => parseInt(ch, 10))
+    .filter((ch) => !Number.isNaN(ch))
+    .sort((a, b) => a - b);
+
 /**
- * Validates that the specified chapters exist in the Nine Box configuration.
- * @param chapters - Array of chapter numbers to validate
+ * Resolve selected chapters for ninebox query.
+ * If chapters are empty/missing/invalid, use all configured chapters.
  */
-export function validateChapters(chapters: number[]): void {
+const resolveChapters = (chapters: number[]): number[] => {
+  const available = getAvailableChapters();
+
   if (!chapters || chapters.length === 0) {
-    throw new Error("At least one chapter must be specified");
+    return available;
   }
 
-  const availableChapters = Object.keys(nineBoxConfig.chapters).map((ch) => parseInt(ch, 10));
-  const invalidChapters = chapters.filter((ch) => !availableChapters.includes(ch));
-
-  if (invalidChapters.length > 0) {
-    throw new Error(
-      `Invalid chapters: ${invalidChapters.join(
-        ", ",
-      )}. Available chapters: ${availableChapters.join(", ")}`,
-    );
-  }
-
-  // Check if chapters are consecutive
-  const sortedChapters = [...chapters].sort((a, b) => a - b);
-  for (let i = 1; i < sortedChapters.length; i++) {
-    if (sortedChapters[i] !== sortedChapters[i - 1] + 1) {
-      throw new Error("Chapters must be consecutive. Example: [1, 2, 3] or [2, 3]");
-    }
-  }
-}
+  const validSelected = [...new Set(chapters)].filter((ch) => available.includes(ch));
+  return validSelected.length > 0 ? validSelected.sort((a, b) => a - b) : available;
+};
 
 /**
  * Retrieves form and field IDs for the specified chapters.
@@ -48,14 +34,14 @@ export function getChapterData(chapters: number[]): ChapterDataResult {
   const allQuestion4Fields: number[] = [];
   const weekColumns: { week: string; q3Select: string; q4Select: string }[] = [];
 
-  // Sort chapters to ensure consistent ordering
-  const sortedChapters = [...chapters].sort((a, b) => a - b);
+  // Empty/missing chapter selection means use all configured chapters.
+  const selectedChapters = resolveChapters(chapters);
 
-  sortedChapters.forEach((chapterNum: number) => {
+  selectedChapters.forEach((chapterNum: number) => {
     const chapter = nineBoxConfig.chapters[chapterNum];
 
     if (!chapter) {
-      throw new Error(`Chapter ${chapterNum} not found in configuration`);
+      return;
     }
 
     Object.entries(chapter.forms).forEach(([weekKey, weekData]) => {

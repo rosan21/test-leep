@@ -1,11 +1,6 @@
-// ==========================================
-// UTILS IMPORTS
-// ===========================================
 import { logger } from "@/core/logger/logger.service";
+import { appConfig } from "@/config";
 
-// ==========================================
-// SERVICES IMPORTS
-// ===========================================
 import { CustomError } from "@/shared/services/error-handle.service";
 
 export interface DatabaseErrorContext {
@@ -53,7 +48,7 @@ export class DatabaseErrorHandler {
       operation: context?.operation || "query",
       query: context?.query,
       // Don't log sensitive parameters in production
-      params: process.env.NODE_ENV !== "production" ? context?.params : "[HIDDEN]",
+      params: !appConfig.isProduction ? context?.params : "[HIDDEN]",
       connectionId: context?.connectionId,
       requestId: context?.requestId,
       userId: context?.userId,

@@ -1,15 +1,9 @@
 import winston, { Logger } from "winston";
 
-// ================================================
-// TRANSPORT IMPORTS
-// ================================================
 import { createConsoleTransport } from "./transports/console.transport";
 import { createFileTransport } from "./transports/file.transport";
 import { createCloudWatchTransport } from "./transports/cloudwatch.transport";
 
-// ================================================
-// LOGGER CONFIG IMPORTS
-// ================================================
 import { loggerConfig } from "@/config";
 
 /**

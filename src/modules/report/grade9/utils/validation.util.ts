@@ -1,14 +1,9 @@
 import { StatusCodes } from "http-status-codes";
 import { Request, Response, NextFunction } from "express";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
-// ============================================================================
 // VALIDATION FUNCTIONS
-// ============================================================================
 
 /**
  * Generic report validation (reusable for all chapters)
