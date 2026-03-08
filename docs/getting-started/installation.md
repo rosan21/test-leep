@@ -100,7 +100,9 @@ npm run dev
 1. **Health Check:**
 
    ```bash
-   curl http://localhost:3000/api/health
+
+  curl <http://localhost:8009/api/health>
+
    ```
 
 2. **Expected Response:**
@@ -120,8 +122,8 @@ npm run dev
 
 | Service | URL |
 | --- | --- |
-| API | <http://localhost:3000/api> |
-| Swagger Docs | <http://localhost:3000/api/docs> |
+| API | <http://localhost:8009/api> |
+| Swagger Docs | <http://localhost:8009/api/docs> |
 | Redis Commander | <http://localhost:8081> (if using debug profile) |
 
 ## Troubleshooting
@@ -131,8 +133,8 @@ npm run dev
 #### Port Already in Use
 
 ```bash
-# Find process using port 3000
-lsof -i :3000
+# Find process using port 8009
+lsof -i :8009
 # Kill the process
 kill -9 <PID>
 ```

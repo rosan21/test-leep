@@ -11,9 +11,7 @@ export const assessmentQuerySchema = z.object({
     .optional()
     .nullable(),
   grade: z
-    .enum(["6", "9", "10"], {
-      errorMap: () => ({ message: "grade must be one of: 6, 9, 10" }),
-    })
+    .enum(["6", "9", "10"], { message: "grade must be one of: 6, 9, 10" })
     .optional()
     .nullable(),
   section: z.string().optional().nullable(),

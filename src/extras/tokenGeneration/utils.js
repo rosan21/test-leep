@@ -1,40 +1,19 @@
 import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+dotenv.config();
+import { createPrivateKey } from "crypto";
 
-// ============================================================================
-// CONFIG IMPORTS
-// ============================================================================
-import { appConfig } from "../../config/app.config";
-
-// ============================================================================
-// CONSTANTS
-// ============================================================================
-const PRIVATE_KEY = appConfig.jwt.private_key;
+const PRIVATE_KEY = Buffer.from(process.env.JWT_PRIVATE_KEY, "base64")
+  .toString("utf8")
+  .replace(/\\n/g, "\n");
 
 const SAMPLE_USERS = {
   admin: {
-    id: "admin-001",
-    email: "admin@example.com",
-    role: ["administrator"],
-  },
-  teacher: {
-    id: "teacher-001",
-    email: "teacher@example.com",
-    role: ["teacher"],
-  },
-  superAdmin: {
-    id: "super-001",
-    email: "super@example.com",
-    role: ["administrator", "teacher"], // Has both roles
+    id: "54",
+    email: "sthasuyash11photos@gmail.com",
   },
 };
 
-/**
- * Generate a JWT token for a specific user type.
- *
- * @param {string} userType
- * @param {number} expiresIn
- * @returns {string} JWT token
- */
 const generateToken = (userType = "admin", expiresIn = null) => {
   const user = SAMPLE_USERS[userType];
 
@@ -48,10 +27,9 @@ const generateToken = (userType = "admin", expiresIn = null) => {
     id: user.id,
     email: user.email,
     role: user.role,
-    iat: Math.floor(Date.now() / 1000), // Issued at
+    iat: Math.floor(Date.now() / 1000),
   };
 
-  // Add expiration if specified
   if (expiresIn) {
     payload.exp = Math.floor(Date.now() / 1000) + expiresIn;
   }

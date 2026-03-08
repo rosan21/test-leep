@@ -6,10 +6,13 @@ services:
     container_name: leep-report-dev
     image: leep-report:dev
     ports:
-      - "9004:9004"
+      - "8009:8009"
     environment:
       - NODE_ENV=development
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - RABBITMQ_URL=amqp://rabbitmq:5672
     env_file:
       - .env.dev
     restart: unless-stopped
@@ -17,6 +20,8 @@ services:
       - leep-network
     depends_on:
       redis:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
 
   redis:
@@ -31,6 +36,26 @@ services:
       timeout: 3s
       retries: 5
 
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: leep-rabbitmq-dev
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data-dev:/var/lib/rabbitmq
+    networks:
+      - leep-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 networks:
   leep-network:
     driver: bridge
+
+volumes:
+  rabbitmq-data-dev:

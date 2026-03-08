@@ -1,8 +1,5 @@
 import morgan from "morgan";
 
-// =======================================================================
-// LOGGER IMPORTS
-// =======================================================================
 import { logger } from "@/core/logger/logger.service";
 
 // Stream to integrate with your Winston logger
@@ -18,7 +15,13 @@ const stream = {
  */
 const morganLogger = morgan(
   ":method :url :status :res[content-length] - :response-time ms :remote-addr",
-  { stream },
+  {
+    stream,
+    skip: (req) => {
+      const requestUrl = req.url || "";
+      return requestUrl === "/api/health" || requestUrl.startsWith("/api/docs");
+    },
+  },
 );
 
 // Alternative: JSON format to match your current logging
@@ -41,9 +44,7 @@ const morganJsonLogger = morgan(
   { stream: { write: () => {} } },
 ); // Empty stream since we're logging manually
 
-// =======================================================================
 // Export one of the morgan loggers
-// =======================================================================
 // export const requestLogger = morganJsonLogger;
 export const requestLogger = morganLogger;
 export default requestLogger;

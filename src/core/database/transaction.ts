@@ -1,13 +1,8 @@
 import { PoolConnection } from "mysql2/promise";
 
-// ============================================================================
 // DATABASE CONNECTION HANDLER
-// ============================================================================
 import { getConnection } from "./connection";
 
-// ============================================================================
-// ERROR HANDLER IMPORTS
-// ============================================================================
 import { DatabaseErrorHandler } from "@/shared/errors/database.error";
 
 /**

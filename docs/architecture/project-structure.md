@@ -65,7 +65,6 @@ core/
 │   ├── not-found.middleware.ts   # 404 handler
 │   ├── rate-limiter.middleware.ts# Rate limiting
 │   ├── cache.middleware.ts       # Response caching
-│   ├── pending.middleware.ts     # Request approval
 │   ├── request-logger.middleware.ts
 │   └── validation.middleware.ts
 └── swagger/                      # API documentation

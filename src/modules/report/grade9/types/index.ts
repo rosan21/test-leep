@@ -1,6 +1,4 @@
-// ============================================================================
 // Chapter 1 Types export
-// ============================================================================
 export {
   IWeek1ComponentProps,
   IWeek1AnalysisResult,
@@ -10,9 +8,7 @@ export {
   IFinalResponseChapter1,
 } from "./chapter1.types";
 
-// ============================================================================
 // Chapter 2 Types export
-// ============================================================================
 export {
   IWeek5Q1Response,
   IWeek5Q2Response,
@@ -29,9 +25,7 @@ export {
   IFinalResponseChapter2,
 } from "./chapter2.types";
 
-// ============================================================================
 // Chapter 3 Types export
-// ============================================================================
 export {
   IWeek10and11Q1Response,
   IWeek10and11Q2Response,
@@ -46,9 +40,7 @@ export {
   IConsolidatedAnalysisResults,
 } from "./chapter3.types";
 
-// ============================================================================
 // Chapter 4 Types export
-// ============================================================================
 export {
   IWeek15Q1Response,
   IWeek15Q5Response,
@@ -64,9 +56,7 @@ export {
   IFinalResponseChapter4,
 } from "./chapter4.types";
 
-// ============================================================================
 // Chapter 5 Types export
-// ============================================================================
 export {
   IWeek18Q1Response,
   IWeek18Q2Response,
@@ -85,12 +75,8 @@ export {
   IConsolidatedAnalysisResultsChapter5,
 } from "./chapter5.types";
 
-// ============================================================================
 // Chapter 6 Types export
-// ============================================================================
 export { IFinalResponseChapter6 } from "./chapter6.types";
 
-// ============================================================================
 // Chapter 7 Types export
-// ============================================================================
 export { IFinalResponseChapter7 } from "./chapter7.types";

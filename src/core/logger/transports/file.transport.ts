@@ -1,9 +1,6 @@
 import winston from "winston";
 import { FileTransportInstance } from "winston/lib/winston/transports";
 
-// ================================================
-// CONFIG IMPORTS
-// ================================================
 import { loggerConfig } from "@/config";
 
 /**

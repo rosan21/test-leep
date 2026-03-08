@@ -1,11 +1,8 @@
 //  ============================================================================
-//  CONFIG IMPORTS
 //  ============================================================================
 import { awsConfig } from "@/config";
 
-// ============================================================================
 // CONSTANTS
-// ============================================================================
 const IMAGES_PATH = `${awsConfig.s3.assetBaseUrl}/images`;
 const DATA_REPORT_IMAGES_PATH = `${IMAGES_PATH}/data_report`;
 const NINEBOX_IMAGES_PATH = `${IMAGES_PATH}/ninebox`;
@@ -19,9 +16,7 @@ const GRADE_6_IMAGES_PATH = `${DATA_REPORT_IMAGES_PATH}/grade6`;
 const GRADE_9_IMAGES_PATH = `${DATA_REPORT_IMAGES_PATH}/grade9`;
 const GRADE_10_IMAGES_PATH = `${DATA_REPORT_IMAGES_PATH}/grade10`;
 
-// ============================================================================
 // EXPORT CONSTANTS
-// ============================================================================
 export {
   IMAGES_PATH,
   DATA_REPORT_IMAGES_PATH,

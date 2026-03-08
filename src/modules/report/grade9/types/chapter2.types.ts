@@ -1,6 +1,4 @@
-// ============================================================================
 // Property Types required for Chapter 2 component analysis
-// ============================================================================
 
 /**
  * Properties required for Week 5 component analysis

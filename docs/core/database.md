@@ -118,7 +118,7 @@ await runQuery(
 
 // Delete
 await runQuery(
-  'DELETE FROM pending_requests WHERE id = ?',
+  'DELETE FROM report_jobs WHERE id = ?',
   ['uuid-123']
 );
 ```
@@ -263,6 +263,7 @@ const status = {
 ### Query Logging
 
 All queries are logged with:
+
 - Query text (truncated)
 - Execution time
 - Connection ID

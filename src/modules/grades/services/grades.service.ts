@@ -1,11 +1,5 @@
-// ==========================================
-// TYPES IMPORTS
-// ==========================================
 import { GradeKey, WorkshopItem } from "@/modules/grades/types";
 
-// ==========================================
-// UTILS IMPORTS
-// ==========================================
 import { grades } from "@/modules/grades/utils/constants.util";
 
 /**

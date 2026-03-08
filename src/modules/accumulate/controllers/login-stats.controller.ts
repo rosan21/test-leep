@@ -1,25 +1,13 @@
 import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { ILoginStatsQueryParams, ILoginStatsFilterParams } from "@/modules/accumulate/types";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { LoginStatsService } from "@/modules/accumulate/services/login-stats.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import getSchoolName from "@/shared/utils/get_school_name.util";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { SwaggerHelpers } from "@/core/swagger/helpers";
 import { Swagger } from "@/core/swagger/decorators";
 
@@ -57,7 +45,7 @@ export class LoginStatsController {
       SwaggerHelpers.queryParam("endDate", "string", false, "End date in YYYY-MM-DD format", {
         example: "2025-06-01",
       }),
-      SwaggerHelpers.queryParam("school_id", "string", false, "ID of the school to filter stats", {
+      SwaggerHelpers.queryParam("school_id", "string", true, "ID of the school to filter stats", {
         example: "1",
       }),
     ],
@@ -94,6 +82,9 @@ export class LoginStatsController {
           },
         },
       }),
+      SwaggerHelpers.response(400, "Invalid request or parameters"),
+      ...SwaggerHelpers.authResponses(),
+      SwaggerHelpers.response(500, "Internal server error"),
     ],
   })
   static async getLoginStats(

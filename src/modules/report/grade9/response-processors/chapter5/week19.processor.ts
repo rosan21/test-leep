@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { ISurveyResponse } from "@/shared/types";
 
 export const week19Question1Responses = (responses: ISurveyResponse[]): [string, number][] => {

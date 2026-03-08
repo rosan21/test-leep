@@ -1,21 +1,15 @@
 import express, { Router } from "express";
 
-// ============================================================================
 // CHAPTER WISE REPORT CONTROLLERS
-// ============================================================================
 import { chapter1ReportController } from "./controllers/chapter1.controller";
 // import { chapter2ReportController } from "./controllers/chapter2.controller";
 // import { chapter3ReportController } from "./controllers/chapter3.controller";
 // import { chapter4ReportController } from "./controllers/chapter4.controller";
 
-// ============================================================================
 // ROUTER SETUP
-// ============================================================================
 const router: Router = express.Router();
 
-// ============================================================================
 // Generate reports per chapter
-// ============================================================================
 router.get("/chapter-1", chapter1ReportController);
 // router.get("/chapter-2", chapter2ReportController);
 // router.get("/chapter-3", chapter3ReportController);

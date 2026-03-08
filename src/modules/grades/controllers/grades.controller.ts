@@ -1,25 +1,13 @@
 import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ==========================================
-// SERVICES IMPORTS
-// ==========================================
 import { GradesService } from "@/modules/grades/services/grades.service";
 
-// ==========================================
-// UTILS IMPORTS
-// ==========================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
-// ==========================================
-// SWAGGER IMPORTS
-// ==========================================
 import { Swagger } from "@/core/swagger/decorators";
 import { SwaggerHelpers } from "@/core/swagger/helpers";
 
-// ==========================================
-// TYPES IMPORTS
-// ==========================================
 import { GradeKey } from "@/modules/grades/types";
 
 /**
@@ -41,6 +29,11 @@ export class GradesController {
     description: "Retrieves a list of all grades.",
     tags: ["Grades"],
     requiresAuth: true,
+    responses: [
+      SwaggerHelpers.response(200, "Grades retrieved successfully"),
+      ...SwaggerHelpers.authResponses(),
+      SwaggerHelpers.response(500, "Internal server error"),
+    ],
   })
   static async listAllGrades(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -70,6 +63,12 @@ export class GradesController {
       SwaggerHelpers.pathParam("grade", "string", "Grade identifier", {
         example: "grade-6",
       }),
+    ],
+    responses: [
+      SwaggerHelpers.response(200, "Grade details retrieved successfully"),
+      SwaggerHelpers.response(404, "Grade not found"),
+      ...SwaggerHelpers.authResponses(),
+      SwaggerHelpers.response(500, "Internal server error"),
     ],
   })
   static async getGradeDetails(req: Request, res: Response, next: NextFunction): Promise<void> {

@@ -1,14 +1,9 @@
 import { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================
-// UTILS IMPORTS
-// ============================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
+import { appConfig } from "@/config";
 
-// ============================================
-// ERROR HANDLER IMPORTS
-// ============================================
 import { CentralizedErrorHandler, CustomError } from "@/shared/services/error-handle.service";
 
 /**
@@ -34,10 +29,15 @@ export const errorHandler = (err: Error, req: Request, res: Response): void => {
     statusCode = err.statusCode;
   }
 
+  const isProduction = appConfig.isProduction;
+  const isInternalError = statusCode >= StatusCodes.INTERNAL_SERVER_ERROR;
+  const clientMessage =
+    isProduction && isInternalError ? "An unexpected error occurred." : err.message;
+
   // Build error response
-  const errorResponse = ApiResponseBuilder.error(err.message, {
+  const errorResponse = ApiResponseBuilder.error(clientMessage, {
     code: err instanceof CustomError ? err.code : "INTERNAL_SERVER_ERROR",
-    details: process.env.NODE_ENV !== "production" ? err.stack : undefined,
+    details: !isProduction ? err.stack : undefined,
     requestId: req.headers["x-request-id"] as string | undefined,
   });
 

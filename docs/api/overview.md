@@ -2,38 +2,32 @@
 
 ## Base URL
 
-```
-http://localhost:3000/api
+```text
+http://localhost:8009/api
 ```
 
-## API Documentation
+## Swagger Documentation
 
-Interactive Swagger documentation is available at:
-
-```
-http://localhost:3000/api/docs
+```text
+http://localhost:8009/api/docs
 ```
 
 ## Response Format
 
-### Success Response
+### Success
 
 ```json
 {
   "success": true,
   "message": "Operation completed successfully",
-  "data": {
-    // Response data
-  },
+  "data": {},
   "meta": {
-    "timestamp": "2024-01-31T10:30:00.000Z",
-    "processingTime": 150,
-    "cached": false
+    "timestamp": "2026-03-06T10:30:00.000Z"
   }
 }
 ```
 
-### Error Response
+### Error
 
 ```json
 {
@@ -41,45 +35,24 @@ http://localhost:3000/api/docs
   "message": "Error description",
   "error": {
     "code": "ERROR_CODE",
-    "timestamp": "2024-01-31T10:30:00.000Z",
-    "details": "Additional error details"
+    "details": "Additional context",
+    "timestamp": "2026-03-06T10:30:00.000Z"
   }
 }
 ```
 
-## Authentication
+## Authentication Inputs
 
-### Bearer Token
+- Production: Cookies only (`accessToken`, `access_token`, `jwt`)
+- Non-production/testing: Authorization header with Bearer token
 
-Include JWT token in the Authorization header:
-
-```
-Authorization: Bearer <your_jwt_token>
-```
-
-### API Key
-
-Alternatively, use the x-api-key header:
-
-```
-x-api-key: <your_api_key>
-```
-
-## Rate Limiting
-
-- **Limit:** 100 requests per 15 minutes per IP
-- **Headers included in response:**
-  - `X-RateLimit-Limit`: Maximum requests allowed
-  - `X-RateLimit-Remaining`: Requests remaining
-  - `X-RateLimit-Reset`: Time when limit resets
-
-## HTTP Status Codes
+## Status Codes
 
 | Code | Description |
-|------|-------------|
+| --- | --- |
 | 200 | Success |
 | 201 | Created |
-| 202 | Accepted (for pending requests) |
+| 202 | Accepted for asynchronous queued jobs |
 | 400 | Bad Request |
 | 401 | Unauthorized |
 | 403 | Forbidden |
@@ -87,49 +60,10 @@ x-api-key: <your_api_key>
 | 429 | Too Many Requests |
 | 500 | Internal Server Error |
 
-## API Versioning
+## Queue-Oriented Endpoints
 
-Currently, the API does not use explicit versioning. All endpoints are accessible under `/api/`.
-
-## Content Types
-
-- **Request:** `application/json`
-- **Response:** `application/json`
-
-## Common Query Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `school_id` | number | School identifier |
-| `section` | string | Class section |
-| `grade` | string | Grade level |
-| `page` | number | Page number for pagination |
-| `limit` | number | Items per page |
-
-## Pagination
-
-Paginated endpoints return:
-
-```json
-{
-  "data": [...],
-  "meta": {
-    "page": 1,
-    "limit": 10,
-    "total": 100,
-    "totalPages": 10
-  }
-}
-```
-
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| `VALIDATION_ERROR` | Invalid input data |
-| `UNAUTHORIZED` | Missing or invalid token |
-| `FORBIDDEN` | Insufficient permissions |
-| `NOT_FOUND` | Resource not found |
-| `RATE_LIMITED` | Too many requests |
-| `DATABASE_ERROR` | Database operation failed |
-| `INTERNAL_ERROR` | Unexpected server error |
+- Report and nine-box generation endpoints respond with 202 and jobId.
+- Jobs can be listed by administrators via GET /api/admin/jobs with page and limit pagination.
+- Job status is tracked by administrators via GET /api/admin/jobs/:jobId.
+- Job payloads include `jobType` and `reportCategory` (`report` or `ninebox`).
+- Failed jobs can be listed and retried from admin endpoints.

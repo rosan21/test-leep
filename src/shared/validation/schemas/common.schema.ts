@@ -8,16 +8,8 @@ import { z } from "zod";
  * Schema for pagination parameters
  */
 export const paginationSchema = z.object({
-  page: z
-    .string()
-    .optional()
-    .transform((val) => (val ? parseInt(val, 10) : 1))
-    .pipe(z.number().min(1).default(1)),
-  limit: z
-    .string()
-    .optional()
-    .transform((val) => (val ? parseInt(val, 10) : 10))
-    .pipe(z.number().min(1).max(100).default(10)),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(10),
 });
 
 /**
@@ -118,9 +110,7 @@ export const optionalSchoolFilterSchema = z.object({
  * Schema for grade filter
  */
 export const gradeFilterSchema = z.object({
-  grade: z.enum(["6", "9", "10"], {
-    errorMap: () => ({ message: "grade must be one of: 6, 9, 10" }),
-  }),
+  grade: z.enum(["6", "9", "10"], { message: "grade must be one of: 6, 9, 10" }),
 });
 
 /**
@@ -128,9 +118,7 @@ export const gradeFilterSchema = z.object({
  */
 export const optionalGradeFilterSchema = z.object({
   grade: z
-    .enum(["6", "9", "10"], {
-      errorMap: () => ({ message: "grade must be one of: 6, 9, 10" }),
-    })
+    .enum(["6", "9", "10"], { message: "grade must be one of: 6, 9, 10" })
     .optional()
     .nullable(),
 });

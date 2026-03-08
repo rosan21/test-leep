@@ -1,24 +1,12 @@
 import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { IDashboardQueryParams, IDashboardFilterParams } from "@/modules/accumulate/types";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { DashboardService } from "@/modules/accumulate/services/dashboard-stats.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { Swagger } from "@/core/swagger/decorators";
 import { SwaggerHelpers } from "@/core/swagger/helpers";
 
@@ -85,6 +73,7 @@ export class DashboardController {
         },
       }),
       SwaggerHelpers.response(400, "Invalid request or parameters"),
+      ...SwaggerHelpers.authResponses(),
       SwaggerHelpers.response(500, "Internal server error"),
     ],
   })

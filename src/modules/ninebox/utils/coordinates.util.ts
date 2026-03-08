@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { CoordinatesMap, NineboxStudent } from "@/modules/ninebox/types/ninebox-response.types";
 
 const keys = ["A0", "A1", "A2", "B0", "B1", "B2", "C0", "C1", "C2", "null"] as const;
@@ -112,8 +109,6 @@ export const renderStudentList = (
     .join("\n      ");
 };
 
-// ============================================================================
 // TYPES EXPORTS
-// ============================================================================
 export type ExtractCoordinatesCount = ReturnType<typeof extractCoordinatesCount>;
 export type ExtractCoordinatesStudents = ReturnType<typeof extractCoordinatesStudents>;

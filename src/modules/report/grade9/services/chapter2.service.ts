@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import {
   IWeek5Q1Response,
   IFinalResponseChapter2,
@@ -17,9 +14,6 @@ import {
   IWeek9Q7TotalResponse,
 } from "../types";
 
-// ============================================================================
-// PROCESSOR IMPORTS
-// ============================================================================
 import {
   week5Question1Responses,
   week5Question2Responses,
@@ -34,10 +28,38 @@ import {
   week9Question3Responses,
   week9Question7Responses,
 } from "../response-processors/chapter2";
+import { runQuery } from "@/core/database/query";
+import { week5, week6, week8, week9 } from "@/modules/report/grade9/queries";
 
-// ============================================================================
+const getTupleNumber = (row: any, index: number): number => {
+  const value = Number(row?.[index]);
+  return Number.isFinite(value) ? value : 0;
+};
+
+const getTupleLabel = (row: any): string => {
+  const label = row?.[0];
+  return typeof label === "string" ? label : "";
+};
+
+const splitOptionLabel = (label: string): string => label.split(") ")[1] || label;
+
+export const fetchChapter2QueryData = async (schoolId: number, section: string | null) => {
+  const [week5Query, week6Query, week8Query, week9Query] = await Promise.all([
+    runQuery(week5, [schoolId, section, section]),
+    runQuery(week6, [schoolId, section, section]),
+    runQuery(week8, [schoolId, section, section]),
+    runQuery(week9, [schoolId, section, section]),
+  ]);
+
+  return {
+    week5Query,
+    week6Query,
+    week8Query,
+    week9Query,
+  };
+};
+
 // WEEK 5 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Process and return total responses for Week 5 Question 1.
@@ -49,11 +71,11 @@ export const totalResponseForWeek5Q1 = (week5Query: any): IWeek5Q1Response => {
   const week5Q1Response = week5Question1Responses(week5Query);
 
   // Destructuring the array
-  const [, weekFiveQ1OptionOne] = week5Q1Response[0];
-  const [, weekFiveQ1OptionTwo] = week5Q1Response[1];
-  const [, weekFiveQ1OptionThree] = week5Q1Response[2];
-  const [, weekFiveQ1OptionFour] = week5Q1Response[3];
-  const [, weekFiveQ1OptionFive] = week5Q1Response[4];
+  const [, weekFiveQ1OptionOne = 0] = week5Q1Response[0] || [];
+  const [, weekFiveQ1OptionTwo = 0] = week5Q1Response[1] || [];
+  const [, weekFiveQ1OptionThree = 0] = week5Q1Response[2] || [];
+  const [, weekFiveQ1OptionFour = 0] = week5Q1Response[3] || [];
+  const [, weekFiveQ1OptionFive = 0] = week5Q1Response[4] || [];
   return {
     weekFiveQ1OptionOne,
     weekFiveQ1OptionTwo,
@@ -73,11 +95,11 @@ export const totalResponseForWeek5Q2 = (week5Query: any): IWeek5Q2Response => {
   const week5Q2Response = week5Question2Responses(week5Query);
 
   // Destructuring the array
-  const [, weekFiveQ2OptionOne] = week5Q2Response[0];
-  const [, weekFiveQ2OptionTwo] = week5Q2Response[1];
-  const [, weekFiveQ2OptionThree] = week5Q2Response[2];
-  const [, weekFiveQ2OptionFour] = week5Q2Response[3];
-  const [, weekFiveQ2OptionFive] = week5Q2Response[4];
+  const [, weekFiveQ2OptionOne = 0] = week5Q2Response[0] || [];
+  const [, weekFiveQ2OptionTwo = 0] = week5Q2Response[1] || [];
+  const [, weekFiveQ2OptionThree = 0] = week5Q2Response[2] || [];
+  const [, weekFiveQ2OptionFour = 0] = week5Q2Response[3] || [];
+  const [, weekFiveQ2OptionFive = 0] = week5Q2Response[4] || [];
   return {
     weekFiveQ2OptionOne,
     weekFiveQ2OptionTwo,
@@ -87,9 +109,7 @@ export const totalResponseForWeek5Q2 = (week5Query: any): IWeek5Q2Response => {
   };
 };
 
-// ============================================================================
 // WEEK 6 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Get the top response and its percentage for Week 6 Question 1.
@@ -102,8 +122,9 @@ export const getTopOptionsWeek6Q1 = (week6Query: any): IWeek6Q1AnalysisResult =>
   // Sort the array in descending order based on the response count
   const sortedResponses = week6Q1Response.slice().sort((a, b) => b[1] - a[1]);
 
-  const weekSixQ1MostResponse = sortedResponses[0][0].split(") ")[1];
-  const weekSixQ1MostResponsePercentage = sortedResponses[0][1];
+  const bestResponse = sortedResponses[0] || [];
+  const weekSixQ1MostResponse = splitOptionLabel(getTupleLabel(bestResponse));
+  const weekSixQ1MostResponsePercentage = getTupleNumber(bestResponse, 1);
   return { weekSixQ1MostResponse, weekSixQ1MostResponsePercentage };
 };
 
@@ -118,8 +139,9 @@ export const getTopOptionsWeek6Q2 = (week6Query: any): IWeek6Q2AnalysisResult =>
   // Sort the array in descending order based on the response count
   const sortedResponses = week6Q2Response.slice().sort((a, b) => b[1] - a[1]);
 
-  const weekSixQ2MostResponse = sortedResponses[0][0].split(") ")[1];
-  const weekSixQ2MostResponsePercentage = sortedResponses[0][1];
+  const bestResponse = sortedResponses[0] || [];
+  const weekSixQ2MostResponse = splitOptionLabel(getTupleLabel(bestResponse));
+  const weekSixQ2MostResponsePercentage = getTupleNumber(bestResponse, 1);
   return { weekSixQ2MostResponse, weekSixQ2MostResponsePercentage };
 };
 
@@ -131,15 +153,13 @@ export const getTopOptionsWeek6Q2 = (week6Query: any): IWeek6Q2AnalysisResult =>
 export const Week6Q3Analysis = (week6Query: any): IWeek6Q3AnalysisResult => {
   const week6Q3Response = week6Question3Responses(week6Query);
   // Calculate the required values
-  const uncommitted = week6Q3Response[0][1] + week6Q3Response[1][1]; // Sum of a and b
-  const notSure = week6Q3Response[2][1]; // Value of c
-  const committed = week6Q3Response[3][1] + week6Q3Response[4][1]; // Sum of d and e
+  const uncommitted = getTupleNumber(week6Q3Response[0], 1) + getTupleNumber(week6Q3Response[1], 1);
+  const notSure = getTupleNumber(week6Q3Response[2], 1);
+  const committed = getTupleNumber(week6Q3Response[3], 1) + getTupleNumber(week6Q3Response[4], 1);
   return { uncommitted, notSure, committed };
 };
 
-// ============================================================================
 // WEEK 8 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Calculate the total percentage for Week 8 Question 1.
@@ -150,9 +170,9 @@ export const getTotalPercentageWeek8Q1 = (week8Query: any): IWeek8Q1TotalPercent
   const week8Q1Response = week8Question1Responses(week8Query);
 
   // Extract percentages using indexing
-  const percentageC = week8Q1Response[2][1];
-  const percentageD = week8Q1Response[3][1];
-  const percentageE = week8Q1Response[4][1];
+  const percentageC = getTupleNumber(week8Q1Response[2], 1);
+  const percentageD = getTupleNumber(week8Q1Response[3], 1);
+  const percentageE = getTupleNumber(week8Q1Response[4], 1);
 
   // Calculate the total percentage
   const weekEightQ1TotalPercentage = percentageC + percentageD + percentageE;
@@ -168,9 +188,9 @@ export const getTotalPercentageWeek8Q2 = (week8Query: any): IWeek8Q2TotalPercent
   const week8Q2Response = week8Question2Responses(week8Query);
 
   // Extract percentages using indexing
-  const percentageC = week8Q2Response[2][1];
-  const percentageD = week8Q2Response[3][1];
-  const percentageE = week8Q2Response[4][1];
+  const percentageC = getTupleNumber(week8Q2Response[2], 1);
+  const percentageD = getTupleNumber(week8Q2Response[3], 1);
+  const percentageE = getTupleNumber(week8Q2Response[4], 1);
 
   // Calculate the total percentage
   const weekEightQ2TotalPercentage = percentageC + percentageD + percentageE;
@@ -186,18 +206,16 @@ export const getTotalPercentageWeek8Q6 = (week8Query: any): IWeek8Q6TotalPercent
   const week8Q6Response = week8Question6Responses(week8Query);
 
   // Extract percentages using indexing
-  const percentageA = week8Q6Response[0][1];
-  const percentageB = week8Q6Response[1][1];
-  const percentageC = week8Q6Response[2][1];
+  const percentageA = getTupleNumber(week8Q6Response[0], 1);
+  const percentageB = getTupleNumber(week8Q6Response[1], 1);
+  const percentageC = getTupleNumber(week8Q6Response[2], 1);
 
   // Calculate the total percentage
   const weekEightQ6TotalPercentage = percentageA + percentageB + percentageC;
   return { weekEightQ6TotalPercentage };
 };
 
-// ============================================================================
 // WEEK 9 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Analyze Week 9 Question 1 responses to get the recommendation.
@@ -208,8 +226,7 @@ export const week9Q1Analysis = (week9Query: any): IWeek9Q1AnalysisResult => {
   const week9Q1Response = week9Question1Responses(week9Query);
 
   const sortedResponses = week9Q1Response.slice().sort((a, b) => b[2] - a[2]);
-
-  const [[, recommendationOne], [, ,], [, ,], [, ,], [, ,]] = sortedResponses;
+  const recommendationOne = getTupleLabel(sortedResponses[0]);
 
   return {
     recommendationOne,
@@ -224,18 +241,14 @@ export const week9Q1Analysis = (week9Query: any): IWeek9Q1AnalysisResult => {
 export const week9Q2Analysis = (week9Query: any): IWeek9Q2AnalysisResult => {
   const week9Q2Response = week9Question2Responses(week9Query);
 
-  // Destructuring each option into variables
-  const [
-    [, , weekNineQ2OptionOne],
-    [, , weekNineQ2OptionTwo],
-    [, , weekNineQ2OptionThree],
-    [, , weekNineQ2OptionFour],
-    [, , weekNineQ2OptionFive],
-  ] = week9Q2Response;
+  const weekNineQ2OptionOne = getTupleNumber(week9Q2Response[0], 2);
+  const weekNineQ2OptionTwo = getTupleNumber(week9Q2Response[1], 2);
+  const weekNineQ2OptionThree = getTupleNumber(week9Q2Response[2], 2);
+  const weekNineQ2OptionFour = getTupleNumber(week9Q2Response[3], 2);
+  const weekNineQ2OptionFive = getTupleNumber(week9Q2Response[4], 2);
 
   const week9Q2ResponseSorted = week9Q2Response.slice().sort((a, b) => b[2] - a[2]);
-
-  const [[, recommendationTwo], [, ,], [, ,], [, ,], [, ,]] = week9Q2ResponseSorted;
+  const recommendationTwo = getTupleLabel(week9Q2ResponseSorted[0]);
 
   return {
     weekNineQ2OptionOne,
@@ -256,8 +269,7 @@ export const week9Q3Analysis = (week9Query: any): IWeek9Q3AnalysisResult => {
   const week9Q3Response = week9Question3Responses(week9Query);
 
   const sortedResponses = week9Q3Response.slice().sort((a, b) => b[2] - a[2]);
-
-  const [[, recommendationThree], [, ,], [, ,], [, ,], [, ,]] = sortedResponses;
+  const recommendationThree = getTupleLabel(sortedResponses[0]);
 
   return {
     recommendationThree,
@@ -274,11 +286,11 @@ export const totalResponseForWeek9Q7 = (week9Query: any): IWeek9Q7TotalResponse 
   const week9Q7Response = week9Question7Responses(week9Query);
 
   // Destructuring the array
-  const [, weekNineQ7OptionOne] = week9Q7Response[0];
-  const [, weekNineQ7OptionTwo] = week9Q7Response[1];
-  const [, weekNineQ7OptionThree] = week9Q7Response[2];
-  const [, weekNineQ7OptionFour] = week9Q7Response[3];
-  const [, weekNineQ7OptionFive] = week9Q7Response[4];
+  const [, weekNineQ7OptionOne = 0] = week9Q7Response[0] || [];
+  const [, weekNineQ7OptionTwo = 0] = week9Q7Response[1] || [];
+  const [, weekNineQ7OptionThree = 0] = week9Q7Response[2] || [];
+  const [, weekNineQ7OptionFour = 0] = week9Q7Response[3] || [];
+  const [, weekNineQ7OptionFive = 0] = week9Q7Response[4] || [];
   return {
     weekNineQ7OptionOne,
     weekNineQ7OptionTwo,
@@ -288,9 +300,7 @@ export const totalResponseForWeek9Q7 = (week9Query: any): IWeek9Q7TotalResponse 
   };
 };
 
-// ============================================================================
 // UTILITY FUNCTIONS
-// ============================================================================
 
 /**
  * Build the final response object for Chapter 2 report.

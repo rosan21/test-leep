@@ -35,7 +35,7 @@ Edit `.env` with your configuration:
 
 ```env
 # Server
-PORT=3000
+PORT=8009
 NODE_ENV=development
 
 # Database
@@ -76,8 +76,8 @@ npm start
 
 Open your browser and navigate to:
 
-- **API Health:** <http://localhost:3000/api/health>
-- **Swagger Docs:** <http://localhost:3000/api/docs>
+- **API Health:** <http://localhost:8009/api/health>
+- **Swagger Docs:** <http://localhost:8009/api/docs>
 
 ## Next Steps
 

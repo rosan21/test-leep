@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import {
   IWeek1ComponentProps,
   IWeek1AnalysisResult,
@@ -10,9 +7,6 @@ import {
   IFinalResponseChapter1,
 } from "../types";
 
-// ============================================================================
-// PROCESSOR IMPORTS
-// ============================================================================
 import {
   week1Question1Responses,
   calculateAverageConfidence,
@@ -28,17 +22,49 @@ import {
   week4Question3Responses,
   week4Question4Responses,
 } from "../response-processors/chapter1";
+import { runQuery } from "@/core/database/query";
+import {
+  totalStudents,
+  totalStudentsSurvey,
+  week1All,
+  week1Filter,
+  week2,
+  week4,
+} from "@/modules/report/grade9/queries";
 
-// ============================================================================
+export const fetchChapter1QueryData = async (schoolId: number, section: string | null) => {
+  const [
+    week1QueryAll,
+    week1FilterQuery,
+    totalStudentsQuery,
+    totalStudentsSurveyQuery,
+    week2Query,
+    week4Query,
+  ] = await Promise.all([
+    runQuery(week1All, []),
+    runQuery(week1Filter, [schoolId, section, section]),
+    runQuery(totalStudents, [schoolId, section, section]),
+    runQuery(totalStudentsSurvey, [schoolId, section, section]),
+    runQuery(week2, [schoolId, section, section]),
+    runQuery(week4, [schoolId, section, section]),
+  ]);
+
+  return {
+    week1QueryAll,
+    week1FilterQuery,
+    totalStudentsQuery,
+    totalStudentsSurveyQuery,
+    week2Query,
+    week4Query,
+  };
+};
+
 // CONSTANTS FOR RESPONSE PROCESSING
-// ============================================================================
 const OPTION_TEXT_INDEX = 0;
 const OPTION_COUNT_INDEX = 1;
 const OPTION_PERCENTAGE_INDEX = 2;
 
-// ============================================================================
 // WEEK 1 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Processes Week 1 survey data and calculates comprehensive analytics
@@ -92,9 +118,7 @@ export const processWeek1Analysis = ({
   };
 };
 
-// ============================================================================
 // WEEK 2 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Extracts the top two most selected options from Week 2 Question 1 (Cheer responses)
@@ -200,9 +224,7 @@ export const processWeek2Question7Responses = (week2Query: any[]): IWeek2Questio
   };
 };
 
-// ============================================================================
 // WEEK 4 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Processes Week 4 Question 1 responses and identifies top recommendation
@@ -330,9 +352,7 @@ export const processWeek4Question5Analysis = (week4Query: any[]): IWeek4Analysis
   };
 };
 
-// ============================================================================
 // UTILITY FUNCTIONS
-// ============================================================================
 
 /**
  * Constructs the comprehensive final response object for report generation

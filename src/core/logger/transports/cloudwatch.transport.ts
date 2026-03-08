@@ -1,8 +1,5 @@
 import WinstonCloudWatch from "winston-cloudwatch";
 
-// ================================================
-// CONFIG IMPORTS
-// ================================================
 import { awsConfig, loggerConfig } from "@/config";
 
 /**
