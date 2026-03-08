@@ -1,0 +1,7 @@
+stages:
+  - build
+  - deploy
+
+.default_docker_job:
+  tags:
+    - omn-leep-report-runner
