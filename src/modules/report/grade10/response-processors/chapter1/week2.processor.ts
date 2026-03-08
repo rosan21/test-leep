@@ -1,16 +1,8 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { ISurveyResponse } from "@/shared/types";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { processSurveyQuestion } from "@/modules/report/utils/survey-question-processor.util";
 
-// ============================================================================
 // CONFIGURATION
-// ============================================================================
 const SURVEY_QUESTIONS = {
   question2: {
     field: "Question 2 Response" as keyof ISurveyResponse,
@@ -44,9 +36,7 @@ const SURVEY_QUESTIONS = {
   },
 };
 
-// ============================================================================
 // IMPLEMENTATION OF WEEK 2 QUESTION PROCESSORS
-// ============================================================================
 export const week2Question2Responses = (responses: ISurveyResponse[]): [string, number][] => {
   const config = SURVEY_QUESTIONS.question2;
   return processSurveyQuestion(responses, config.field, config.options);

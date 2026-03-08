@@ -1,6 +1,4 @@
-// ============================================================================
 // WEEK 10&11 RESPONSE TYPES
-// ============================================================================
 
 /**
  * Interface for Week 10&11 Question 1 response data
@@ -35,9 +33,7 @@ export interface IWeek10and11Q6Response {
   weekTenAndElevenQ6OptionFive: number;
 }
 
-// ============================================================================
 // WEEK 12 RESPONSE TYPES
-// ============================================================================
 
 /**
  * Interface for Week 12 Question 1 response data
@@ -61,9 +57,7 @@ export interface IWeek12Q5Response {
   weekTwelveQ5OptionFive: number;
 }
 
-// ============================================================================
 // WEEK 13&14 ANALYSIS RESULT TYPES
-// ============================================================================
 
 /**
  * Interface for Week 13&14 Question 1 analysis result

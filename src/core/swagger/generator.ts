@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { ISwaggerEndpointConfig, ISwaggerParameter, ISwaggerResponse } from "./types";
 
 /**

@@ -9,8 +9,18 @@ import {
   getPastCoordinatesQuery,
   batchUpsertStudentCoordinatesQuery,
 } from "@/modules/ninebox/grade9/queries/ninebox-coordinates.query";
+import { generateNineBoxQuery } from "@/modules/ninebox/grade9/queries/ninebox.query";
 
 import { runQuery } from "@/core/database/query";
+
+export async function executeNineBoxQuery(
+  chapters: number[],
+  schoolId: number,
+  section: string | null,
+): Promise<UserResponse[]> {
+  const nineBoxSql = generateNineBoxQuery(chapters);
+  return runQuery(nineBoxSql, [schoolId, section, section]);
+}
 
 /**
  * Fetches past coordinates for students from the database.

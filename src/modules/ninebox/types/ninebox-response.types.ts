@@ -1,6 +1,4 @@
-// ============================================================================
 // Nine Box RESPONSE TYPES DEFINITIONS
-// ============================================================================
 
 /**
  * Represents the complete structure of a user's response in the Nine Box survey system.

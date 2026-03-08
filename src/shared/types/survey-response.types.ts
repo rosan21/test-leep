@@ -1,6 +1,4 @@
-// ============================================================================
 // SURVEY RESPONSE TYPES DEFINITIONS
-// ============================================================================
 
 /**
  * Represents the basic structure of a survey response containing user identification

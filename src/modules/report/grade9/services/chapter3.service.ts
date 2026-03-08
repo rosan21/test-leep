@@ -1,6 +1,3 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import {
   IWeek10and11Q1Response,
   IWeek10and11Q2Response,
@@ -15,9 +12,6 @@ import {
   IFinalResponseChapter3,
 } from "../types";
 
-// ============================================================================
-// PROCESSOR IMPORTS
-// ============================================================================
 import {
   week10and11Question1Responses,
   week10and11Question2Responses,
@@ -29,10 +23,34 @@ import {
   week13and14Question3Responses,
   week13and14Question8Responses,
 } from "../response-processors/chapter3";
+import { runQuery } from "@/core/database/query";
+import { week10and11, week12, week13and14 } from "@/modules/report/grade9/queries";
 
-// ============================================================================
+const getTupleNumber = (row: any, index: number): number => {
+  const value = Number(row?.[index]);
+  return Number.isFinite(value) ? value : 0;
+};
+
+const getTupleLabel = (row: any): string => {
+  const label = row?.[1];
+  return typeof label === "string" ? label : "";
+};
+
+export const fetchChapter3QueryData = async (schoolId: number, section: string | null) => {
+  const [week10and11Query, week12Query, week13and14Query] = await Promise.all([
+    runQuery(week10and11, [schoolId, section, section]),
+    runQuery(week12, [schoolId, section, section]),
+    runQuery(week13and14, [schoolId, section, section]),
+  ]);
+
+  return {
+    week10and11Query,
+    week12Query,
+    week13and14Query,
+  };
+};
+
 // WEEK 10&11 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Process and return total responses for Week 10&11 Question 1.
@@ -44,11 +62,11 @@ export const totalResponseForWeek10and11Q1 = (week10and11Query: any): IWeek10and
   const week10and11Q1Response = week10and11Question1Responses(week10and11Query);
 
   // Destructuring the array
-  const [, weekTenAndElevenQ1OptionOne] = week10and11Q1Response[0];
-  const [, weekTenAndElevenQ1OptionTwo] = week10and11Q1Response[1];
-  const [, weekTenAndElevenQ1OptionThree] = week10and11Q1Response[2];
-  const [, weekTenAndElevenQ1OptionFour] = week10and11Q1Response[3];
-  const [, weekTenAndElevenQ1OptionFive] = week10and11Q1Response[4];
+  const [, weekTenAndElevenQ1OptionOne = 0] = week10and11Q1Response[0] || [];
+  const [, weekTenAndElevenQ1OptionTwo = 0] = week10and11Q1Response[1] || [];
+  const [, weekTenAndElevenQ1OptionThree = 0] = week10and11Q1Response[2] || [];
+  const [, weekTenAndElevenQ1OptionFour = 0] = week10and11Q1Response[3] || [];
+  const [, weekTenAndElevenQ1OptionFive = 0] = week10and11Q1Response[4] || [];
   return {
     weekTenAndElevenQ1OptionOne,
     weekTenAndElevenQ1OptionTwo,
@@ -68,11 +86,11 @@ export const totalResponseForWeek10and11Q2 = (week10and11Query: any): IWeek10and
   const week10and11Q2Response = week10and11Question2Responses(week10and11Query);
 
   // Destructuring the array
-  const [, weekTenAndElevenQ2OptionOne] = week10and11Q2Response[0];
-  const [, weekTenAndElevenQ2OptionTwo] = week10and11Q2Response[1];
-  const [, weekTenAndElevenQ2OptionThree] = week10and11Q2Response[2];
-  const [, weekTenAndElevenQ2OptionFour] = week10and11Q2Response[3];
-  const [, weekTenAndElevenQ2OptionFive] = week10and11Q2Response[4];
+  const [, weekTenAndElevenQ2OptionOne = 0] = week10and11Q2Response[0] || [];
+  const [, weekTenAndElevenQ2OptionTwo = 0] = week10and11Q2Response[1] || [];
+  const [, weekTenAndElevenQ2OptionThree = 0] = week10and11Q2Response[2] || [];
+  const [, weekTenAndElevenQ2OptionFour = 0] = week10and11Q2Response[3] || [];
+  const [, weekTenAndElevenQ2OptionFive = 0] = week10and11Q2Response[4] || [];
   return {
     weekTenAndElevenQ2OptionOne,
     weekTenAndElevenQ2OptionTwo,
@@ -92,11 +110,11 @@ export const totalResponseForWeek10and11Q6 = (week10and11Query: any): IWeek10and
   const week10and11Q6Response = week10and11Question6Responses(week10and11Query);
 
   // Destructuring the array
-  const [, weekTenAndElevenQ6OptionOne] = week10and11Q6Response[0];
-  const [, weekTenAndElevenQ6OptionTwo] = week10and11Q6Response[1];
-  const [, weekTenAndElevenQ6OptionThree] = week10and11Q6Response[2];
-  const [, weekTenAndElevenQ6OptionFour] = week10and11Q6Response[3];
-  const [, weekTenAndElevenQ6OptionFive] = week10and11Q6Response[4];
+  const [, weekTenAndElevenQ6OptionOne = 0] = week10and11Q6Response[0] || [];
+  const [, weekTenAndElevenQ6OptionTwo = 0] = week10and11Q6Response[1] || [];
+  const [, weekTenAndElevenQ6OptionThree = 0] = week10and11Q6Response[2] || [];
+  const [, weekTenAndElevenQ6OptionFour = 0] = week10and11Q6Response[3] || [];
+  const [, weekTenAndElevenQ6OptionFive = 0] = week10and11Q6Response[4] || [];
   return {
     weekTenAndElevenQ6OptionOne,
     weekTenAndElevenQ6OptionTwo,
@@ -106,9 +124,7 @@ export const totalResponseForWeek10and11Q6 = (week10and11Query: any): IWeek10and
   };
 };
 
-// ============================================================================
 // WEEK 12 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Process and return total responses for Week 12 Question 1.
@@ -120,11 +136,11 @@ export const totalResponseForWeek12Q1 = (week12Query: any): IWeek12Q1Response =>
   const week12Q1Response = week12Question1Responses(week12Query);
 
   // Destructuring the array
-  const [, weekTwelveQ1OptionOne] = week12Q1Response[0];
-  const [, weekTwelveQ1OptionTwo] = week12Q1Response[1];
-  const [, weekTwelveQ1OptionThree] = week12Q1Response[2];
-  const [, weekTwelveQ1OptionFour] = week12Q1Response[3];
-  const [, weekTwelveQ1OptionFive] = week12Q1Response[4];
+  const [, weekTwelveQ1OptionOne = 0] = week12Q1Response[0] || [];
+  const [, weekTwelveQ1OptionTwo = 0] = week12Q1Response[1] || [];
+  const [, weekTwelveQ1OptionThree = 0] = week12Q1Response[2] || [];
+  const [, weekTwelveQ1OptionFour = 0] = week12Q1Response[3] || [];
+  const [, weekTwelveQ1OptionFive = 0] = week12Q1Response[4] || [];
   return {
     weekTwelveQ1OptionOne,
     weekTwelveQ1OptionTwo,
@@ -144,11 +160,11 @@ export const totalResponseForWeek12Q5 = (week12Query: any): IWeek12Q5Response =>
   const week12Q5Response = week12Question5Responses(week12Query);
 
   // Destructuring the array
-  const [, weekTwelveQ5OptionOne] = week12Q5Response[0];
-  const [, weekTwelveQ5OptionTwo] = week12Q5Response[1];
-  const [, weekTwelveQ5OptionThree] = week12Q5Response[2];
-  const [, weekTwelveQ5OptionFour] = week12Q5Response[3];
-  const [, weekTwelveQ5OptionFive] = week12Q5Response[4];
+  const [, weekTwelveQ5OptionOne = 0] = week12Q5Response[0] || [];
+  const [, weekTwelveQ5OptionTwo = 0] = week12Q5Response[1] || [];
+  const [, weekTwelveQ5OptionThree = 0] = week12Q5Response[2] || [];
+  const [, weekTwelveQ5OptionFour = 0] = week12Q5Response[3] || [];
+  const [, weekTwelveQ5OptionFive = 0] = week12Q5Response[4] || [];
   return {
     weekTwelveQ5OptionOne,
     weekTwelveQ5OptionTwo,
@@ -158,9 +174,7 @@ export const totalResponseForWeek12Q5 = (week12Query: any): IWeek12Q5Response =>
   };
 };
 
-// ============================================================================
 // WEEK 13&14 ANALYSIS FUNCTIONS
-// ============================================================================
 
 /**
  * Analyze Week 13&14 Question 1 responses to get the recommendations and options.
@@ -170,18 +184,15 @@ export const totalResponseForWeek12Q5 = (week12Query: any): IWeek12Q5Response =>
 export const week13and14Q1Analysis = (week13and14Query: any): IWeek13and14Q1AnalysisResult => {
   const week13and14Q1Response = week13and14Question1Responses(week13and14Query);
 
-  // Destructuring each option into variables
-  const [
-    [, , weekThirteenAndFourteenQ1OptionOne],
-    [, , weekThirteenAndFourteenQ1OptionTwo],
-    [, , weekThirteenAndFourteenQ1OptionThree],
-    [, , weekThirteenAndFourteenQ1OptionFour],
-    [, , weekThirteenAndFourteenQ1OptionFive],
-  ] = week13and14Q1Response;
+  const weekThirteenAndFourteenQ1OptionOne = getTupleNumber(week13and14Q1Response[0], 2);
+  const weekThirteenAndFourteenQ1OptionTwo = getTupleNumber(week13and14Q1Response[1], 2);
+  const weekThirteenAndFourteenQ1OptionThree = getTupleNumber(week13and14Q1Response[2], 2);
+  const weekThirteenAndFourteenQ1OptionFour = getTupleNumber(week13and14Q1Response[3], 2);
+  const weekThirteenAndFourteenQ1OptionFive = getTupleNumber(week13and14Q1Response[4], 2);
 
   const week13and14Q1ResponseSorted = week13and14Q1Response.slice().sort((a, b) => b[2] - a[2]);
 
-  const [[, recommendationOne], [, ,], [, ,], [, ,], [, ,]] = week13and14Q1ResponseSorted;
+  const recommendationOne = getTupleLabel(week13and14Q1ResponseSorted[0]);
 
   return {
     weekThirteenAndFourteenQ1OptionOne,
@@ -201,18 +212,15 @@ export const week13and14Q1Analysis = (week13and14Query: any): IWeek13and14Q1Anal
 export const week13and14Q2Analysis = (week13and14Query: any): IWeek13and14Q2AnalysisResult => {
   const week13and14Q2Response = week13and14Question2Responses(week13and14Query);
 
-  // Destructuring each option into variables
-  const [
-    [, , weekThirteenAndFourteenQ2OptionOne],
-    [, , weekThirteenAndFourteenQ2OptionTwo],
-    [, , weekThirteenAndFourteenQ2OptionThree],
-    [, , weekThirteenAndFourteenQ2OptionFour],
-    [, , weekThirteenAndFourteenQ2OptionFive],
-  ] = week13and14Q2Response;
+  const weekThirteenAndFourteenQ2OptionOne = getTupleNumber(week13and14Q2Response[0], 2);
+  const weekThirteenAndFourteenQ2OptionTwo = getTupleNumber(week13and14Q2Response[1], 2);
+  const weekThirteenAndFourteenQ2OptionThree = getTupleNumber(week13and14Q2Response[2], 2);
+  const weekThirteenAndFourteenQ2OptionFour = getTupleNumber(week13and14Q2Response[3], 2);
+  const weekThirteenAndFourteenQ2OptionFive = getTupleNumber(week13and14Q2Response[4], 2);
 
   const week13and14Q2ResponseSorted = week13and14Q2Response.slice().sort((a, b) => b[2] - a[2]);
 
-  const [[, recommendationTwo], [, ,], [, ,], [, ,], [, ,]] = week13and14Q2ResponseSorted;
+  const recommendationTwo = getTupleLabel(week13and14Q2ResponseSorted[0]);
 
   return {
     weekThirteenAndFourteenQ2OptionOne,
@@ -232,18 +240,15 @@ export const week13and14Q2Analysis = (week13and14Query: any): IWeek13and14Q2Anal
 export const week13and14Q3Analysis = (week13and14Query: any): IWeek13and14Q3AnalysisResult => {
   const week13and14Q3Response = week13and14Question3Responses(week13and14Query);
 
-  // Destructuring each option into variables
-  const [
-    [, , weekThirteenAndFourteenQ3OptionOne],
-    [, , weekThirteenAndFourteenQ3OptionTwo],
-    [, , weekThirteenAndFourteenQ3OptionThree],
-    [, , weekThirteenAndFourteenQ3OptionFour],
-    [, , weekThirteenAndFourteenQ3OptionFive],
-  ] = week13and14Q3Response;
+  const weekThirteenAndFourteenQ3OptionOne = getTupleNumber(week13and14Q3Response[0], 2);
+  const weekThirteenAndFourteenQ3OptionTwo = getTupleNumber(week13and14Q3Response[1], 2);
+  const weekThirteenAndFourteenQ3OptionThree = getTupleNumber(week13and14Q3Response[2], 2);
+  const weekThirteenAndFourteenQ3OptionFour = getTupleNumber(week13and14Q3Response[3], 2);
+  const weekThirteenAndFourteenQ3OptionFive = getTupleNumber(week13and14Q3Response[4], 2);
 
   const week13and14Q3ResponseSorted = week13and14Q3Response.slice().sort((a, b) => b[2] - a[2]);
 
-  const [[, recommendationThree], [, ,], [, ,], [, ,], [, ,]] = week13and14Q3ResponseSorted;
+  const recommendationThree = getTupleLabel(week13and14Q3ResponseSorted[0]);
 
   return {
     weekThirteenAndFourteenQ3OptionOne,
@@ -265,11 +270,11 @@ export const totalResponseForWeek13and14Q8 = (week13and14Query: any): IWeek13and
   const week13and14Q8Response = week13and14Question8Responses(week13and14Query);
 
   // Destructuring the array
-  const [, weekThirteenAndFourteenQ8OptionOne] = week13and14Q8Response[0];
-  const [, weekThirteenAndFourteenQ8OptionTwo] = week13and14Q8Response[1];
-  const [, weekThirteenAndFourteenQ8OptionThree] = week13and14Q8Response[2];
-  const [, weekThirteenAndFourteenQ8OptionFour] = week13and14Q8Response[3];
-  const [, weekThirteenAndFourteenQ8OptionFive] = week13and14Q8Response[4];
+  const [, weekThirteenAndFourteenQ8OptionOne = 0] = week13and14Q8Response[0] || [];
+  const [, weekThirteenAndFourteenQ8OptionTwo = 0] = week13and14Q8Response[1] || [];
+  const [, weekThirteenAndFourteenQ8OptionThree = 0] = week13and14Q8Response[2] || [];
+  const [, weekThirteenAndFourteenQ8OptionFour = 0] = week13and14Q8Response[3] || [];
+  const [, weekThirteenAndFourteenQ8OptionFive = 0] = week13and14Q8Response[4] || [];
   return {
     weekThirteenAndFourteenQ8OptionOne,
     weekThirteenAndFourteenQ8OptionTwo,
@@ -279,9 +284,7 @@ export const totalResponseForWeek13and14Q8 = (week13and14Query: any): IWeek13and
   };
 };
 
-// ============================================================================
 // UTILITY FUNCTIONS
-// ============================================================================
 
 /**
  * Build the final response object for Chapter 3 report.

@@ -8,9 +8,7 @@ export const reportQuerySchema = z.object({
     .string()
     .regex(/^\d+$/, "school_id must be a valid number")
     .transform((val) => parseInt(val, 10)),
-  grade: z.enum(["6", "9", "10"], {
-    errorMap: () => ({ message: "grade must be one of: 6, 9, 10" }),
-  }),
+  grade: z.enum(["6", "9", "10"], { message: "grade must be one of: 6, 9, 10" }),
   section: z.string().min(1, "section is required"),
   student_id: z
     .string()
@@ -23,9 +21,7 @@ export const reportQuerySchema = z.object({
  * Schema for chapter-specific report generation
  */
 export const chapterReportQuerySchema = reportQuerySchema.extend({
-  chapter: z.enum(["1", "2", "3", "4", "5"], {
-    errorMap: () => ({ message: "chapter must be between 1 and 5" }),
-  }),
+  chapter: z.enum(["1", "2", "3", "4", "5"], { message: "chapter must be between 1 and 5" }),
 });
 
 /**
@@ -36,9 +32,7 @@ export const nineboxReportQuerySchema = z.object({
     .string()
     .regex(/^\d+$/, "school_id must be a valid number")
     .transform((val) => parseInt(val, 10)),
-  grade: z.enum(["9"], {
-    errorMap: () => ({ message: "Ninebox reports are only available for grade 9" }),
-  }),
+  grade: z.enum(["9"], { message: "Ninebox reports are only available for grade 9" }),
   section: z.string().min(1, "section is required"),
 });
 
@@ -50,9 +44,7 @@ export const bulkReportQuerySchema = z.object({
     .string()
     .regex(/^\d+$/, "school_id must be a valid number")
     .transform((val) => parseInt(val, 10)),
-  grade: z.enum(["6", "9", "10"], {
-    errorMap: () => ({ message: "grade must be one of: 6, 9, 10" }),
-  }),
+  grade: z.enum(["6", "9", "10"], { message: "grade must be one of: 6, 9, 10" }),
   section: z.string().min(1, "section is required"),
   student_ids: z
     .string()

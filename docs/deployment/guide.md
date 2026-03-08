@@ -75,7 +75,7 @@ Create `.env` file with production values:
 
 ```env
 NODE_ENV=production
-PORT=3000
+PORT=8009
 
 # Database
 DATABASE_HOST=db.example.com
@@ -99,6 +99,7 @@ AWS_BUCKET_SECRET_ACCESS_KEY=xxxxxxxxxx
 # JWT
 JWT_ALGORITHM=RS256
 JWT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
+# JWT_KEYS_BASE64=true
 ```
 
 ## Direct Deployment
@@ -149,7 +150,7 @@ module.exports = {
     exec_mode: 'cluster',
     env: {
       NODE_ENV: 'production',
-      PORT: 3000
+      PORT: 8009
     },
     max_memory_restart: '1G',
     error_file: './logs/error.log',
@@ -164,7 +165,7 @@ module.exports = {
 
 ```nginx
 upstream leep_backend {
-    server 127.0.0.1:3000;
+    server 127.0.0.1:8009;
     keepalive 64;
 }
 
@@ -220,7 +221,7 @@ GET /api/health
 
 ```dockerfile
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD node -e "require('http').get('http://localhost:3000/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"
+    CMD node -e "require('http').get('http://localhost:8009/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"
 ```
 
 ## Monitoring

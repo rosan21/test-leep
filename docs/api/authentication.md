@@ -2,11 +2,45 @@
 
 ## Overview
 
-LEEP Report Stats uses JWT (JSON Web Token) authentication for securing API endpoints.
+API access uses JWT validation in middleware and role-based authorization.
 
-## Token Structure
+## Supported Token Inputs
 
-### JWT Payload
+### Authorization Header
+
+```http
+Authorization: Bearer <jwt-token>
+```
+
+Bearer header is supported in non-production environments (for testing and tooling).
+
+### Cookie-Based Token
+
+Supported cookie keys:
+
+- accessToken
+- access_token
+- jwt
+
+Production policy:
+
+- Authentication is cookie-only.
+- Bearer header is ignored in production.
+
+## JWT Claims
+
+Required claims:
+
+- id
+- email
+
+Role resolution:
+
+- Roles are resolved server-side using `id` from JWT.
+- Middleware fetches roles from DB (`wp_user_roles` + `wp_roles`) with Redis cache fallback.
+- JWT does not need to include `role`/`roles` claims.
+
+Example payload:
 
 ```json
 {
@@ -18,223 +52,71 @@ LEEP Report Stats uses JWT (JSON Web Token) authentication for securing API endp
 }
 ```
 
-### Claims
-
-| Claim | Type | Description |
-|-------|------|-------------|
-| `id` | string | User identifier |
-| `email` | string | User email address |
-| `role` | string[] | User roles |
-| `iat` | number | Issued at timestamp |
-| `exp` | number | Expiration timestamp |
-
-## Authentication Methods
-
-### 1. Bearer Token
-
-Include the JWT in the `Authorization` header:
-
-```http
-GET /api/accumulate/dashboard-stats
-Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
-```
-
-### 2. API Key
-
-Use the `x-api-key` header:
-
-```http
-GET /api/accumulate/dashboard-stats
-x-api-key: your-api-key-here
-```
-
 ## Roles
 
-### Administrator
+### administrator
 
-Full access to all endpoints:
-- All teacher endpoints
-- Admin-only endpoints (`/api/admin/*`)
-- System configuration
+- Access to admin retry endpoints
+- Access to teacher endpoints
 
-### Teacher
+### teacher
 
-Access to educational features:
-- Report generation
-- Statistics viewing
-- Nine-box reports
-- Grade information
-
-## Role Hierarchy
-
-```
-Administrator
-    │
-    ├── All admin endpoints
-    ├── Request approval/rejection
-    └── All teacher permissions
-          │
-          └── Teacher
-                ├── Report generation
-                ├── Statistics access
-                ├── Nine-box reports
-                └── Grade information
-```
+- Access to report, nine-box, grades, and analytics endpoints
 
 ## Protected Routes
 
-### Teacher Routes (Teacher + Admin)
+### Teacher and Administrator
 
-```
-/api/accumulate/*          # Statistics endpoints
-/api/report/*              # Report generation
-/api/ninebox/*             # Nine-box reports
-/api/grades/*              # Grade information
-```
-
-### Admin Routes (Admin Only)
-
-```
-/api/admin/request/*       # View request details
-/api/admin/pending-requests # List pending requests
-/api/admin/approve/*       # Approve requests
-/api/admin/reject/*        # Reject requests
+```text
+/api/accumulate/*
+/api/report/*
+/api/ninebox/*
+/api/grades/*
 ```
 
-### Public Routes (No Auth)
+### Administrator Only
 
+```text
+/api/admin/jobs
+/api/admin/jobs/:jobId
+/api/admin/jobs/failed
+/api/admin/jobs/:jobId/retry
 ```
-/api/                      # Welcome endpoint
-/api/health                # Health check
-/api/docs                  # Swagger documentation
-```
 
-## Error Responses
+## Common Auth Errors
 
-### Missing Token (401)
+### Invalid Token
 
 ```json
 {
   "success": false,
-  "message": "No authentication token provided",
+  "message": "Invalid token.",
   "error": {
-    "code": "UNAUTHORIZED",
-    "timestamp": "2024-01-31T10:30:00.000Z"
+    "code": "INVALID_TOKEN"
   }
 }
 ```
 
-### Invalid Token (401)
+### Token Expired
 
 ```json
 {
   "success": false,
-  "message": "Invalid authentication token",
+  "message": "Token expired.",
   "error": {
-    "code": "INVALID_TOKEN",
-    "timestamp": "2024-01-31T10:30:00.000Z"
+    "code": "TOKEN_EXPIRED"
   }
 }
 ```
 
-### Expired Token (401)
+### Insufficient Role
 
 ```json
 {
   "success": false,
-  "message": "Authentication token has expired",
+  "message": "Access denied. Insufficient permissions.",
   "error": {
-    "code": "TOKEN_EXPIRED",
-    "timestamp": "2024-01-31T10:30:00.000Z"
+    "code": "INSUFFICIENT_PERMISSIONS"
   }
 }
-```
-
-### Insufficient Permissions (403)
-
-```json
-{
-  "success": false,
-  "message": "Insufficient permissions to access this resource",
-  "error": {
-    "code": "FORBIDDEN",
-    "timestamp": "2024-01-31T10:30:00.000Z"
-  }
-}
-```
-
-## JWT Configuration
-
-### Environment Variables
-
-```env
-# Algorithm (RS256 or HS256)
-JWT_ALGORITHM=RS256
-
-# For RS256 (asymmetric)
-JWT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
-JWT_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
-
-# For HS256 (symmetric)
-JWT_SECRET=your-secret-key
-```
-
-### Algorithm Options
-
-| Algorithm | Type | Use Case |
-|-----------|------|----------|
-| RS256 | Asymmetric | Production (recommended) |
-| HS256 | Symmetric | Development/testing |
-
-## Security Best Practices
-
-1. **Use HTTPS** in production
-2. **Short token expiration** (e.g., 24 hours)
-3. **Secure key storage** (use environment variables)
-4. **Rotate keys** periodically
-5. **Validate all claims** on the server
-6. **Use RS256** for production environments
-
-## Example: Making Authenticated Request
-
-### Using cURL
-
-```bash
-# Get token from your authentication service
-TOKEN="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
-
-# Make authenticated request
-curl -X GET \
-  http://localhost:3000/api/accumulate/dashboard-stats \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-### Using JavaScript (fetch)
-
-```javascript
-const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...';
-
-const response = await fetch('http://localhost:3000/api/accumulate/dashboard-stats', {
-  method: 'GET',
-  headers: {
-    'Authorization': `Bearer ${token}`,
-    'Content-Type': 'application/json'
-  }
-});
-
-const data = await response.json();
-```
-
-### Using Axios
-
-```javascript
-const axios = require('axios');
-
-const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...';
-
-const response = await axios.get('http://localhost:3000/api/accumulate/dashboard-stats', {
-  headers: {
-    'Authorization': `Bearer ${token}`
-  }
-});
 ```

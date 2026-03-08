@@ -6,13 +6,20 @@ services:
     container_name: leep-report-prod
     image: leep-report:latest
     ports:
-      - "9004:9004"
+      - "8009:8009"
     environment:
       - NODE_ENV=production
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
     env_file:
-      - .env
+      - .env.prod
     restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=256m
     networks:
       - leep-network
 

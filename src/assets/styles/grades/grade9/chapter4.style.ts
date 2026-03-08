@@ -1,6 +1,4 @@
-// ============================================================================
 // CSS STYLES FOR CHAPTER 4 REPORT
-// ============================================================================
 
 export const chapterFourStyles = `
  @page {
@@ -811,7 +809,6 @@ export const chapterFourStyles = `
                 color: #2E86AB;
                 font-weight: bold;
             }
-
 
             .ch3p12-page {
                 width: 297mm;

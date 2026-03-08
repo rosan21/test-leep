@@ -1,6 +1,4 @@
-// ============================================================================
 // API RESPONSE TYPE DEFINITIONS
-// ============================================================================
 
 /**
  * Standard API response structure for consistent client-server communication

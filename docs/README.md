@@ -36,6 +36,7 @@ LEEP Report Stats is a comprehensive Node.js application designed to automate da
 
 - [Database](./core/database.md)
 - [Caching (Redis)](./core/caching.md)
+- [RabbitMQ Queueing](./core/rabbitmq-queueing.md)
 - [Logging](./core/logging.md)
 - [PDF Generation](./core/pdf-generation.md)
 - [AWS S3 Integration](./core/aws-s3.md)
@@ -43,14 +44,14 @@ LEEP Report Stats is a comprehensive Node.js application designed to automate da
 ### Development
 
 - [Development Guide](./development/guide.md)
-- [Code Conventions](./development/conventions.md)
-- [Testing](./development/testing.md)
+- [Development README](./development/README.md)
+- [Report Flow](./development/report-flow.md)
 
 ### Deployment
 
 - [Deployment Guide](./deployment/guide.md)
 - [Docker Setup](./deployment/docker.md)
-- [Production Checklist](./deployment/production-checklist.md)
+- [Deployment README](./deployment/README.md)
 
 ## Tech Stack
 
@@ -68,6 +69,6 @@ LEEP Report Stats is a comprehensive Node.js application designed to automate da
 
 ## Quick Links
 
-- **API Documentation (Swagger):** `http://localhost:3000/api/docs`
+- **API Documentation (Swagger):** `http://localhost:8009/api/docs`
 - **Health Check:** `GET /api/health`
 - **Main Repository:** [GitLab](https://gitlab.com/leep-report1/leep-report-stats)

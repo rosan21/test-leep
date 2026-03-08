@@ -1,21 +1,14 @@
 import express from "express";
 
-// ============================================================================
-// CONTROLLER IMPORTS
-// ============================================================================
-import { AdminController } from "./controllers/admin.controller";
+import { AdminJobsController } from "./controllers/jobs.controller";
 
-// ============================================================================
 // ROUTER SETUP
-// ============================================================================
 const router = express.Router();
 
-// ============================================================================
 // ADMIN ROUTES
-// ============================================================================
-router.get("/request/:requestId", AdminController.listRequestById);
-router.get("/pending-requests", AdminController.listPendingRequests);
-router.post("/approve/:requestId", AdminController.approveRequest);
-router.post("/reject/:requestId", AdminController.rejectRequest);
+router.get("/jobs/failed", AdminJobsController.listFailedJobs);
+router.post("/jobs/:jobId/retry", AdminJobsController.retryFailedJob);
+router.get("/jobs", AdminJobsController.listJobs);
+router.get("/jobs/:jobId", AdminJobsController.getJobStatus);
 
 export default router;

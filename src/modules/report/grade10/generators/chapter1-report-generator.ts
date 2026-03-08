@@ -1,11 +1,5 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { IFinalResponseChapter1 } from "@/modules/report/grade10/types";
 
-// ============================================================================
-// TEMPLATE IMPORTS
-// ============================================================================
 import { getChapterOneHtmlTemplate } from "@/assets/templates/report/grade10/chapter1/chapter1.template";
 
 /**

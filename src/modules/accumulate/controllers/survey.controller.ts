@@ -1,24 +1,12 @@
 import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { ISurveyQueryParams, ISurveyFilterParams } from "@/modules/accumulate/types";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { SurveyService } from "@/modules/accumulate/services/survey.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { Swagger } from "@/core/swagger/decorators";
 import { SwaggerHelpers } from "@/core/swagger/helpers";
 
@@ -59,6 +47,9 @@ export class SurveyController {
       SwaggerHelpers.queryParam("form_id", "string", true, "ID of the form", {
         example: "4",
       }),
+      SwaggerHelpers.queryParam("chart_type", "string", false, "Chart transformation type", {
+        example: "surveysChart",
+      }),
     ],
     responses: [
       SwaggerHelpers.response(200, "Survey data retrieved successfully", {
@@ -98,6 +89,7 @@ export class SurveyController {
         ],
       }),
       SwaggerHelpers.response(400, "Invalid request or parameters"),
+      ...SwaggerHelpers.authResponses(),
       SwaggerHelpers.response(500, "Internal server error"),
     ],
   })

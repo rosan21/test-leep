@@ -1,21 +1,9 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { IFinalResponseNinebox } from "@/modules/ninebox/types";
 
-// ============================================================================
-// STYLE IMPORTS
-// ============================================================================
 import { nineboxStyles } from "@/assets/styles/ninebox/ninebox.style";
 
-// ============================================================================
-// CONSTANTS IMPORTS
-// ============================================================================
 import { NINEBOX_IMAGES_PATH } from "@/modules/report/utils/constants";
 
-// ============================================================================
-//  UTILITY IMPORTS
-// ============================================================================
 import renderSchoolInfo from "@/shared/utils/render-school-info.util";
 import { getOrdinal, formatChapters } from "@/modules/ninebox/utils/formatters";
 import {

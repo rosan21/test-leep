@@ -1,9 +1,6 @@
 import { StatusCodes } from "http-status-codes";
 import { Request, Response, NextFunction } from "express";
 
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import {
   INineboxGenerationSuccess,
   UserResponse,
@@ -11,41 +8,25 @@ import {
   IFinalResponseNinebox,
 } from "@/modules/ninebox/types";
 
-// ============================================================================
-// QUERY IMPORTS
-// ============================================================================
-import { generateNineBoxQuery } from "@/modules/ninebox/grade9/queries/ninebox.query";
-
-// ============================================================================
-// GENERATOR IMPORTS
-// ============================================================================
 import { nineBoxGenerator } from "@/modules/ninebox/grade9/generators/ninebox-generator";
 import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { s3UploadV3 } from "@/shared/services/aws-s3.service";
 import {
   processCoordinates,
   buildNineboxFinalResponseObject,
+  executeNineBoxQuery,
   fetchPastCoordinates,
   saveCurrentCoordinates,
 } from "@/modules/ninebox/grade9/services/ninebox.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
-import { runQuery } from "@/core/database/query";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
+import { queueReportRequest } from "@/shared/services/report-queue.service";
 import getSchoolName from "@/shared/utils/get_school_name.util";
 
 import getSectionName from "@/shared/utils/get_section_name.util";
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { Swagger } from "@/core/swagger/decorators";
-import { insertReportGenerationQuery } from "@/shared/queries/report-generation.query";
+import { SwaggerHelpers } from "@/core/swagger/helpers";
 
 /**
  * Controller for generating the nine-box report.
@@ -74,6 +55,32 @@ export class NineBoxReportController {
     description: "Generates a nine-box report for Grade 9 based on school data.",
     tags: ["NineBox"],
     requiresAuth: true,
+    parameters: [
+      SwaggerHelpers.queryParam("school_id", "number", true, "ID of the school", {
+        example: 57,
+      }),
+      SwaggerHelpers.queryParam("section", "string", false, "Section identifier", {
+        example: "901",
+      }),
+      SwaggerHelpers.queryParam("teacher_name", "string", false, "Teacher name", {
+        example: "Andrew",
+      }),
+      SwaggerHelpers.queryParam(
+        "chapters",
+        "string",
+        false,
+        "Chapter list as comma-separated values or a single number",
+        {
+          example: "1,2,3",
+        },
+      ),
+    ],
+    responses: [
+      SwaggerHelpers.response(200, "Nine-box report generated successfully"),
+      SwaggerHelpers.response(400, "Invalid query parameters"),
+      ...SwaggerHelpers.authResponses(),
+      SwaggerHelpers.response(500, "Internal server error"),
+    ],
   })
   static async createNineBoxReport(req: Request, res: Response, next: NextFunction): Promise<void> {
     const startTime = Date.now();
@@ -85,9 +92,7 @@ export class NineBoxReportController {
       let chapters: number[] = [];
       if (req.query.chapters) {
         if (typeof req.query.chapters === "string") {
-          // Handle single chapter or comma-separated: ?chapters=1 or ?chapters=1,2,3
           if (req.query.chapters.includes(",")) {
-            // Comma-separated chapters
             chapters = req.query.chapters
               .split(",")
               .map((chapter) => {
@@ -96,7 +101,6 @@ export class NineBoxReportController {
               })
               .filter((num): num is number => num !== null);
           } else {
-            // Single chapter
             const num = Number(req.query.chapters);
             if (!isNaN(num)) {
               chapters = [num];
@@ -105,29 +109,18 @@ export class NineBoxReportController {
         }
       }
 
-      // Get school name
       const schoolName = await getSchoolName(school_id);
       const grade = "9";
       const sectionName = section ? await getSectionName(Number(section)) : null;
 
-      // Generate and run nine-box query
-      const nineBoxSql = generateNineBoxQuery(chapters);
-      const nineBoxQuery: UserResponse[] = await runQuery(nineBoxSql, [
-        school_id,
-        section,
-        section,
-      ]);
+      const nineBoxQuery: UserResponse[] = await executeNineBoxQuery(chapters, school_id, section);
 
-      // Fetch past coordinates for comparison
       const pastCoordinates = await fetchPastCoordinates(school_id, grade);
-
-      // Process the coordinates from the query result, including past coordinates
       const processedCoordinates: CoordinatesMap = await processCoordinates(
         nineBoxQuery,
         pastCoordinates,
       );
 
-      // Save current coordinates to database for future reference
       await saveCurrentCoordinates(nineBoxQuery, school_id, grade);
 
       const finalResponseData: IFinalResponseNinebox = buildNineboxFinalResponseObject(
@@ -153,17 +146,6 @@ export class NineBoxReportController {
 
       const folderName = `ninebox/school=${school_id}/grade=9`;
       const uploadResponse = await s3UploadV3(baseFileName, folderName, buffer);
-
-      await runQuery(insertReportGenerationQuery, [
-        "NineBox",
-        school_id,
-        "9",
-        sectionName,
-        uploadResponse.fileUrl,
-        uploadResponse.fileName,
-        fileSize,
-        processingTime,
-      ]);
 
       const successData: INineboxGenerationSuccess = {
         fileUrl: uploadResponse.fileUrl,
@@ -195,4 +177,37 @@ export class NineBoxReportController {
   }
 }
 
-export const nineBoxReportController = NineBoxReportController.createNineBoxReport;
+export const nineBoxReportControllerSync = NineBoxReportController.createNineBoxReport;
+
+/**
+
+ * nineBoxReportController - Express request handler.
+
+ *
+
+ * Handles the incoming HTTP request and returns a JSON response.
+
+ *
+
+ * @param {Request} req - The Express request object.
+
+ * @param {Response} res - The Express response object.
+
+ * @param {NextFunction} next - The next middleware function.
+
+ * @returns {Promise<void>} A promise that resolves when the response is sent.
+
+ */
+
+export const nineBoxReportController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  await queueReportRequest(req, res, next, {
+    jobType: "ninebox_report",
+    reportIdentity: "ninebox.grade9",
+    grade: "9",
+    successMessage: "Nine-box report queued",
+  });
+};

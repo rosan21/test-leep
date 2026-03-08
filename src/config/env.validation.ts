@@ -17,16 +17,22 @@ const REQUIRED_ENV_VARS = [
   { name: "DATABASE_HOST", description: "MySQL database host" },
   { name: "DATABASE_USERNAME", description: "MySQL database username" },
   { name: "DATABASE_NAME", description: "MySQL database name" },
+  { name: "JWT_PUBLIC_KEY", description: "JWT public key for token verification" },
 ] as const;
 
 /**
  * Environment variables that require at least one to be set
  */
-const REQUIRED_ONE_OF = [
-  {
-    vars: ["JWT_PUBLIC_KEY", "JWT_PRIVATE_KEY"],
-    description: "JWT authentication key (at least one required)",
-  },
+const REQUIRED_ONE_OF: Array<{ vars: string[]; description: string }> = [];
+
+/**
+ * Production-only required environment variables
+ */
+const REQUIRED_IN_PRODUCTION = [
+  { name: "RABBITMQ_URL", description: "RabbitMQ broker URL" },
+  { name: "AWS_BUCKET_NAME", description: "AWS S3 bucket for report storage" },
+  { name: "AWS_BUCKET_ACCESS_ID", description: "AWS S3 access key ID" },
+  { name: "AWS_BUCKET_SECRET_ACCESS_KEY", description: "AWS S3 secret access key" },
 ] as const;
 
 /**
@@ -86,6 +92,17 @@ export const validateEnv = (): ValidationResult => {
 
   // Check recommended environment variables (warnings only)
   const isProduction = process.env.NODE_ENV === "production";
+
+  if (isProduction) {
+    for (const envVar of REQUIRED_IN_PRODUCTION) {
+      if (!process.env[envVar.name]) {
+        errors.push(
+          `Missing required production environment variable: ${envVar.name} (${envVar.description})`,
+        );
+      }
+    }
+  }
+
   for (const envVar of RECOMMENDED_ENV_VARS) {
     if (!process.env[envVar.name]) {
       // In production, AWS vars become more important

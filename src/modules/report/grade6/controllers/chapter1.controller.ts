@@ -1,9 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { IReportGenerationSuccess } from "@/modules/report/types";
 import {
   IAnalysisResult,
@@ -13,37 +10,15 @@ import {
   IFinalResponseChapter1,
 } from "@/modules/report/grade6/types";
 
-// ============================================================================
-// QUERY IMPORTS
-// ============================================================================
-import {
-  week1All,
-  week1Filter,
-  totalStudents,
-  totalStudentsSurvey,
-  week2,
-  week3,
-  week4,
-} from "@/modules/report/grade6/queries";
-
-// ============================================================================
-// GENERATOR IMPORTS
-// ============================================================================
 import { chapterOneDocumentGenerator } from "@/modules/report/grade6/generators";
 import { PdfGeneratorService } from "@/shared/services/pdf-generator.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
-import { runQuery } from "@/core/database/query";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 import getSchoolName from "@/shared/utils/get_school_name.util";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { s3UploadV3 } from "@/shared/services/aws-s3.service";
 import {
+  fetchChapter1QueryData,
   buildFinalResponseObject,
   // week 1 specific
   processWeek1Analysis,
@@ -66,11 +41,9 @@ import {
   processWeek4Question4Analysis,
 } from "@/modules/report/grade6/services/chapter1.service";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { Swagger } from "@/core/swagger/decorators";
 import { SwaggerHelpers } from "@/core/swagger/helpers";
+import { queueReportRequest } from "@/shared/services/report-queue.service";
 
 /**
  * Controller for generating comprehensive Chapter 1 survey reports
@@ -119,6 +92,12 @@ export class Chapter1ReportController {
         },
       ),
     ],
+    responses: [
+      SwaggerHelpers.response(200, "Grade 6 Chapter 1 report generated successfully"),
+      SwaggerHelpers.response(400, "Invalid query parameters"),
+      ...SwaggerHelpers.authResponses(),
+      SwaggerHelpers.response(500, "Internal server error"),
+    ],
   })
   static async generateChapter1ReportController(
     req: Request,
@@ -134,7 +113,7 @@ export class Chapter1ReportController {
 
       // Execute all database queries concurrently for optimal performance
       // This parallel execution reduces total response time significantly
-      const [
+      const {
         week1QueryAll,
         week1FilterQuery,
         totalStudentsQuery,
@@ -142,15 +121,7 @@ export class Chapter1ReportController {
         week2Query,
         week3Query,
         week4Query,
-      ] = await Promise.all([
-        runQuery(week1All, []),
-        runQuery(week1Filter, [school_id, section, section]),
-        runQuery(totalStudents, [school_id, section, section]),
-        runQuery(totalStudentsSurvey, [school_id, section, section]),
-        runQuery(week2, [school_id, section, section]),
-        runQuery(week3, [school_id, section, section]),
-        runQuery(week4, [school_id, section, section]),
-      ]);
+      } = await fetchChapter1QueryData(school_id, section);
 
       const schoolName = await getSchoolName(school_id);
 
@@ -263,4 +234,38 @@ export class Chapter1ReportController {
   }
 }
 
-export const chapter1ReportController = Chapter1ReportController.generateChapter1ReportController;
+export const chapter1ReportControllerSync =
+  Chapter1ReportController.generateChapter1ReportController;
+
+/**
+
+ * chapter1ReportController - Express request handler.
+
+ *
+
+ * Handles the incoming HTTP request and returns a JSON response.
+
+ *
+
+ * @param {Request} req - The Express request object.
+
+ * @param {Response} res - The Express response object.
+
+ * @param {NextFunction} next - The next middleware function.
+
+ * @returns {Promise<void>} A promise that resolves when the response is sent.
+
+ */
+
+export const chapter1ReportController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  await queueReportRequest(req, res, next, {
+    jobType: "grade_report",
+    reportIdentity: "grade6.chapter1",
+    grade: "6",
+    successMessage: "Grade 6 Chapter 1 report queued",
+  });
+};

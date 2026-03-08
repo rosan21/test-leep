@@ -1,24 +1,12 @@
 import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { IAssessmentQueryParams, IAssessmentFilterParams } from "@/modules/accumulate/types";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { AssessmentService } from "@/modules/accumulate/services/assessment.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { SwaggerHelpers } from "@/core/swagger/helpers";
 import { Swagger } from "@/core/swagger/decorators";
 
@@ -45,20 +33,18 @@ export class AssessmentController {
     path: "/api/accumulate/assessment",
     method: "get",
     summary: "Get assessment data",
-    description: "Retrieves assessment data for a given school and date range.",
+    description: "Retrieves assessment data filtered by school, grade, and section.",
     tags: ["Accumulate"],
     requiresAuth: true,
     parameters: [
-      SwaggerHelpers.queryParam("school_id", "string", true, "ID of the school to filter data", {
+      SwaggerHelpers.queryParam("school_id", "string", false, "ID of the school to filter data", {
         example: "9",
       }),
-      SwaggerHelpers.queryParam("startDate", "string", true, "Start date of the range", {
-        format: "date",
-        example: "2024-10-01",
+      SwaggerHelpers.queryParam("grade", "string", false, "Grade to filter assessments", {
+        example: "9",
       }),
-      SwaggerHelpers.queryParam("endDate", "string", true, "End date of the range", {
-        format: "date",
-        example: "2024-11-01",
+      SwaggerHelpers.queryParam("section", "string", false, "Section to filter assessments", {
+        example: "A",
       }),
     ],
     responses: [
@@ -73,6 +59,7 @@ export class AssessmentController {
         ),
       }),
       SwaggerHelpers.response(400, "Invalid request or parameters"),
+      ...SwaggerHelpers.authResponses(),
       SwaggerHelpers.response(500, "Internal server error"),
     ],
   })

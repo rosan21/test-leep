@@ -1,6 +1,4 @@
-// ============================================================================
 // COMMON SCHEMAS
-// ============================================================================
 export {
   paginationSchema,
   dateRangeSchema,
@@ -26,16 +24,12 @@ export type {
   OptionalGradeFilterParams,
 } from "./common.schema";
 
-// ============================================================================
 // ASSESSMENT SCHEMAS
-// ============================================================================
 export { assessmentQuerySchema, assessmentFilterSchema } from "./assessment.schema";
 
 export type { AssessmentQueryParams, AssessmentFilterParams } from "./assessment.schema";
 
-// ============================================================================
 // REPORT SCHEMAS
-// ============================================================================
 export {
   reportQuerySchema,
   chapterReportQuerySchema,

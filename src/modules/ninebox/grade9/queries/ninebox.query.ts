@@ -1,5 +1,5 @@
 import { nineBoxConfig } from "@/modules/ninebox/utils/constants";
-import { getChapterData, validateChapters } from "@/modules/ninebox/utils/chapter.util";
+import { getChapterData } from "@/modules/ninebox/utils/chapter.util";
 
 /**
  * Generates a dynamic SQL query for the Nine Box report based on selected chapters.
@@ -8,8 +8,6 @@ import { getChapterData, validateChapters } from "@/modules/ninebox/utils/chapte
  * @returns SQL query string
  */
 export function generateNineBoxQuery(chapters: number[]): string {
-  // Validate chapters first
-  validateChapters(chapters);
   const chapterData = getChapterData(chapters);
   const { allForms, allQuestion3Fields, allQuestion4Fields, weekColumns } = chapterData;
 

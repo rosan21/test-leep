@@ -1,6 +1,4 @@
-// ============================================================================
 // WEEK 1 RESPONSE PROCESSORS
-// ============================================================================
 export {
   calculateAverageConfidence,
   calculateParticipationPercentage,
@@ -11,9 +9,7 @@ export {
   week1Question9Responses,
 } from "./week1.processor";
 
-// ============================================================================
 // WEEK 2 RESPONSE PROCESSORS
-// ============================================================================
 export {
   week2Question2Responses,
   week2Question5Responses,
@@ -21,18 +17,14 @@ export {
   week2Question8Responses,
 } from "./week2.processor";
 
-// ============================================================================
 // WEEK 3 RESPONSE PROCESSORS
-// ============================================================================
 export {
   week3Question2Responses,
   week3Question5Responses,
   week3Question6Responses,
 } from "./week3.processor";
 
-// ============================================================================
 // WEEK 4 RESPONSE PROCESSORS
-// ============================================================================
 export {
   week4Question1Responses,
   week4Question2Responses,

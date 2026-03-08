@@ -1,16 +1,12 @@
 import cluster from "cluster";
 
-// ==========================================
-// CONFIG IMPORTS
-// ===========================================
 import { appConfig, validateEnvOrExit } from "./config";
 import { createApp, closeApp } from "./app";
 
-// ==========================================
-// UTILS IMPORTS
-// ===========================================
 import { logger } from "@/core/logger/logger.service";
 import { closePool, connectDB } from "@/core/database/connection";
+import { startReportWorker } from "@/core/queue/reportQueue";
+import { closeRabbitMQ, connectRabbitMQ } from "@/core/queue/connection";
 
 /**
  * Main entry point for the application.
@@ -58,36 +54,47 @@ if (cluster.isPrimary && appConfig.node_env === "production") {
 
       // Connect to database first
       await connectDB();
+      await connectRabbitMQ();
 
       // Create app with Redis connection
       const app = await createApp();
+      const reportWorker = await startReportWorker();
 
       const server = app.listen(appConfig.server.port, async () => {
         logger.info(
           `Worker ${process.pid} started in ${appConfig.node_env} mode on port ${appConfig.server.port}`,
         );
       });
+      server.keepAliveTimeout = appConfig.server.keepAliveTimeout;
+      server.headersTimeout = appConfig.server.headersTimeout;
 
       // Graceful shutdown
+      let shuttingDown = false;
       const shutdown = async () => {
+        if (shuttingDown) return;
+        shuttingDown = true;
+
         logger.info(`Worker ${process.pid} shutting down gracefully...`);
+        const forceShutdownTimeout = setTimeout(() => {
+          logger.error(`Worker ${process.pid} shutdown timeout - forcing exit`);
+          process.exit(1);
+        }, 15000);
+
         server.close(async () => {
           try {
             await closePool();
+            await reportWorker.close();
+            await closeRabbitMQ();
             await closeApp(); // This closes Redis connection
             logger.info(`Worker ${process.pid} terminated`);
+            clearTimeout(forceShutdownTimeout);
             process.exit(0);
           } catch (error) {
             logger.error("Error during shutdown:", error);
+            clearTimeout(forceShutdownTimeout);
             process.exit(1);
           }
         });
-
-        // Force shutdown after timeout
-        setTimeout(() => {
-          logger.error(`Worker ${process.pid} shutdown timeout - forcing exit`);
-          process.exit(1);
-        }, 15000); // Increased timeout for Redis cleanup
       };
 
       process.on("SIGTERM", shutdown);

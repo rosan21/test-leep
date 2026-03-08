@@ -1,25 +1,13 @@
 import { Request, Response, NextFunction } from "express";
 import { StatusCodes } from "http-status-codes";
 
-// ============================================================================
-// TYPES IMPORTS
-// ============================================================================
 import { IPostStatsQueryParams, IPostStatsFilterParams } from "@/modules/accumulate/types";
 
-// ============================================================================
-// SERVICE IMPORTS
-// ============================================================================
 import { PostStatsService } from "@/modules/accumulate/services/posts-stats.service";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 import getSchoolName from "@/shared/utils/get_school_name.util";
 
-// ============================================================================
-// SWAGGER IMPORTS
-// ============================================================================
 import { SwaggerHelpers } from "@/core/swagger/helpers";
 import { Swagger } from "@/core/swagger/decorators";
 
@@ -55,11 +43,11 @@ export class PostStatsController {
       SwaggerHelpers.queryParam("school_id", "string", true, "ID of the school to filter stats", {
         example: "9",
       }),
-      SwaggerHelpers.queryParam("startDate", "string", true, "Start date for the range", {
+      SwaggerHelpers.queryParam("startDate", "string", false, "Start date for the range", {
         format: "date",
         example: "2024-10-01",
       }),
-      SwaggerHelpers.queryParam("endDate", "string", true, "End date for the range", {
+      SwaggerHelpers.queryParam("endDate", "string", false, "End date for the range", {
         format: "date",
         example: "2025-04-01",
       }),
@@ -103,6 +91,7 @@ export class PostStatsController {
         },
       }),
       SwaggerHelpers.response(400, "Invalid request or parameters"),
+      ...SwaggerHelpers.authResponses(),
       SwaggerHelpers.response(500, "Internal server error"),
     ],
   })

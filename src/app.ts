@@ -3,33 +3,20 @@ import express, { Application } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
+import cookieParser from "cookie-parser";
 
-// =================================================
-// ROUTES IMPORTS
-// =================================================
 import router from "@/routes";
 
-// =================================================
-// SWAGGER IMPORTS
-// =================================================
 import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
 import { swaggerOptions } from "@/core/swagger/config";
 
-// =================================================
-// MIDDLEWARE IMPORTS
-// =================================================
 import { errorHandler, notFoundHandler, requestLogger, requestTimeout } from "@/core/middleware";
 
-// =================================================
-// CACHE IMPORTS
-// =================================================
 import { redisConnection, redisDisconnection } from "@/core/cache/redis.connection";
 
-// ==========================================
-// UTILS IMPORTS
-// ===========================================
 import { logger } from "@/core/logger/logger.service";
+import { appConfig } from "@/config";
 
 /**
  * Creates and configures the Express application.
@@ -38,6 +25,10 @@ import { logger } from "@/core/logger/logger.service";
  */
 export const createApp = async (): Promise<Application> => {
   const app: Application = express();
+
+  if (appConfig.security.trustProxy) {
+    app.set("trust proxy", 1);
+  }
 
   // Initialize Redis connection
   try {
@@ -50,8 +41,14 @@ export const createApp = async (): Promise<Application> => {
 
   // Security middleware
   app.use(helmet());
-  app.use(cors());
-  app.use(express.json());
+  app.use(
+    cors({
+      credentials: true,
+      origin: appConfig.security.corsOrigins,
+    }),
+  );
+  app.use(express.json({ limit: appConfig.server.requestLimit }));
+  app.use(cookieParser());
   app.use(compression());
 
   // View engine setup
@@ -62,11 +59,13 @@ export const createApp = async (): Promise<Application> => {
   app.use(requestLogger);
 
   // Request timeout middleware
-  // app.use(requestTimeout);
+  app.use(requestTimeout);
 
   // Swagger documentation
-  const specs = swaggerJsdoc(swaggerOptions);
-  app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(specs));
+  if (appConfig.security.enableSwagger) {
+    const specs = swaggerJsdoc(swaggerOptions);
+    app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(specs));
+  }
 
   // API routes
   app.use("/api", router);

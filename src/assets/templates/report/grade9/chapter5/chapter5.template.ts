@@ -1,22 +1,10 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { IFinalResponseChapter5 } from "@/modules/report/grade9/types";
 
-// ============================================================================
-// STYLE IMPORTS
-// ============================================================================
 import { chapterFiveStyles } from "@/assets/styles/grades/grade9/chapter5.style";
 
-// ============================================================================
-// CONSTANTS IMPORTS
-// ============================================================================
 import { GRADE_9_CHAPTER_FIVE_IMAGE_PATH } from "@/modules/report/grade9/utils/constants";
 import { FOOTER_IMAGE_PATH } from "@/modules/report/utils/constants";
 
-// ============================================================================
-//  UTILITY IMPORTS
-// ============================================================================
 import renderSchoolInfo from "@/shared/utils/render-school-info.util";
 /**
  * Generates the HTML template for Chapter 5 of the report.

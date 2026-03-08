@@ -1,11 +1,5 @@
-// ============================================================================
-// TYPE IMPORTS
-// ============================================================================
 import { ISurveyResponse } from "@/shared/types";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { processSurveyQuestion } from "@/modules/report/utils/survey-question-processor.util";
 
 const SURVEY_QUESTIONS = {

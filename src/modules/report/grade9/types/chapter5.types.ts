@@ -1,6 +1,4 @@
-// ============================================================================
 // WEEK 18 RESPONSE TYPES
-// ============================================================================
 
 export interface IWeek18Q1Response {
   weekEighteenQ1OptionOne: number;
@@ -34,9 +32,7 @@ export interface IWeek18Q7Response {
   weekEighteenQ7OptionFive: number;
 }
 
-// ============================================================================
 // WEEK 19 RESPONSE TYPES
-// ============================================================================
 
 export interface IWeek19Q1Response {
   weekNineteenQ1OptionOne: number;
@@ -62,9 +58,7 @@ export interface IWeek19Q6Response {
   weekNineteenQ6OptionFive: number;
 }
 
-// ============================================================================
 // WEEK 20 RESPONSE TYPES
-// ============================================================================
 
 export interface IWeek20Q1Response {
   weekTwentyQ1OptionOne: number;
@@ -82,9 +76,7 @@ export interface IWeek20Q5Response {
   weekTwentyQ5OptionFive: number;
 }
 
-// ============================================================================
 // WEEK 21 RESPONSE TYPES
-// ============================================================================
 
 export interface IWeek21Q1Response {
   weekTwentyOneQ1OptionOne: number;

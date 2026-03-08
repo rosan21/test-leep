@@ -1,9 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-import { ZodSchema, ZodError } from "zod";
+import { ZodError, ZodType } from "zod";
 
-// ============================================================================
-// UTILS IMPORTS
-// ============================================================================
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 
 /**
@@ -15,7 +12,7 @@ type ValidationTarget = "body" | "query" | "params";
  * Formats Zod validation errors into a user-friendly format
  */
 const formatZodErrors = (error: ZodError): string[] => {
-  return error.errors.map((err) => {
+  return error.issues.map((err) => {
     const path = err.path.join(".");
     return path ? `${path}: ${err.message}` : err.message;
   });
@@ -42,7 +39,7 @@ const formatZodErrors = (error: ZodError): string[] => {
  *   userController
  * );
  */
-export const validate = (schema: ZodSchema, target: ValidationTarget = "body") => {
+export const validate = (schema: ZodType, target: ValidationTarget = "body") => {
   return (req: Request, res: Response, next: NextFunction): void => {
     try {
       const dataToValidate = req[target];
@@ -77,7 +74,7 @@ export const validate = (schema: ZodSchema, target: ValidationTarget = "body") =
  * @param schema - Zod schema to validate against
  * @returns Express middleware function
  */
-export const validateQuery = (schema: ZodSchema) => validate(schema, "query");
+export const validateQuery = (schema: ZodType) => validate(schema, "query");
 
 /**
  * Validates request body
@@ -85,7 +82,7 @@ export const validateQuery = (schema: ZodSchema) => validate(schema, "query");
  * @param schema - Zod schema to validate against
  * @returns Express middleware function
  */
-export const validateBody = (schema: ZodSchema) => validate(schema, "body");
+export const validateBody = (schema: ZodType) => validate(schema, "body");
 
 /**
  * Validates route parameters
@@ -93,7 +90,7 @@ export const validateBody = (schema: ZodSchema) => validate(schema, "body");
  * @param schema - Zod schema to validate against
  * @returns Express middleware function
  */
-export const validateParams = (schema: ZodSchema) => validate(schema, "params");
+export const validateParams = (schema: ZodType) => validate(schema, "params");
 
 /**
  * Validates multiple parts of the request at once
@@ -110,7 +107,7 @@ export const validateParams = (schema: ZodSchema) => validate(schema, "params");
  *   userController
  * );
  */
-export const validateAll = (schemas: Partial<Record<ValidationTarget, ZodSchema>>) => {
+export const validateAll = (schemas: Partial<Record<ValidationTarget, ZodType>>) => {
   return (req: Request, res: Response, next: NextFunction): void => {
     const allErrors: string[] = [];
 
