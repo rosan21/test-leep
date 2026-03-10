@@ -1,4 +1,4 @@
 include:
   - local: ".gitlab/ci/common.yml"
-  - local: ".gitlab/ci/staging.yml"
+  # - local: ".gitlab/ci/staging.yml"
   - local: ".gitlab/ci/production.yml"
