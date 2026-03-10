@@ -1,0 +1,17 @@
+# build_staging:
+#   extends: .default_docker_job
+#   stage: build
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "staging"'
+#   script:
+#     - echo "Building staging image with docker-compose.dev.yml and .env.dev"
+#     - docker compose -f docker-compose.dev.yml --env-file .env.dev build
+
+# deploy_staging:
+#   extends: .default_docker_job
+#   stage: deploy
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "staging"'
+#   script:
+#     - echo "Deploying staging with docker-compose.dev.yml and .env.dev"
+#     - docker compose -f docker-compose.dev.yml --env-file .env.dev up -d --build
