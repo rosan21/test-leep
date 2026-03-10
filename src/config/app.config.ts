@@ -62,7 +62,7 @@ export const appConfig = {
 
   // Server settings
   server: {
-    port: Number(process.env.PORT ?? 8009),
+    port: Number(process.env.PORT ?? 9004),
     requestLimit: "10mb",
     shutdownTimeout: 10000, // 10 seconds
     keepAliveTimeout: 120000, // 2 minutes
@@ -79,7 +79,7 @@ export const appConfig = {
   security: {
     trustProxy: process.env.TRUST_PROXY === "true",
     enableSwagger: process.env.ENABLE_SWAGGER === "true" || process.env.NODE_ENV !== "production",
-    corsOrigins: (process.env.CORS_ORIGIN || "http://localhost:8009")
+    corsOrigins: (process.env.CORS_ORIGIN || "http://localhost:9004")
       .split(",")
       .map((origin) => origin.trim())
       .filter(Boolean),
