@@ -154,7 +154,7 @@ await CacheService.delete(key);
 
 ```bash
 # Check cache health
-curl <http://localhost:8009/api/health>
+curl <http://localhost:9004/api/health>
 ```
 
 ### Monitoring Commands

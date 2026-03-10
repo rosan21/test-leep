@@ -8,7 +8,7 @@ Complete reference for all configuration options.
 
 | Variable | Description | Default | Required |
 | --- | --- | --- | --- |
-| `PORT` | Server port | `8009` | No |
+| `PORT` | Server port | `9004` | No |
 | `NODE_ENV` | Environment mode | `development` | No |
 
 ### Database Configuration
@@ -88,7 +88,7 @@ Complete reference for all configuration options.
 
 ```env
 # Application
-PORT=8009
+PORT=9004
 NODE_ENV=development
 
 # Database
