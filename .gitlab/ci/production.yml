@@ -1,0 +1,17 @@
+build_production:
+  extends: .default_docker_job
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - echo "Building production image with docker-compose.prod.yml and .env.prod"
+    - docker compose -f docker-compose.prod.yml --env-file .env.prod build
+
+deploy_production:
+  extends: .default_docker_job
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - echo "Deploying production with docker-compose.prod.yml and .env.prod"
+    - docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build

@@ -46,7 +46,7 @@ LOG_DEFAULT_LEVEL=info
 import { logger } from '@/core/logger/logger.service';
 
 // Info level
-logger.info('Server started', { port: 8009 });
+logger.info('Server started', { port: 9004 });
 
 // Warning
 logger.warn('Cache miss', { key: 'user:123' });

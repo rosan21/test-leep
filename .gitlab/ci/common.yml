@@ -1,0 +1,12 @@
+stages:
+  - build
+  - deploy
+
+.default_docker_job:
+  tags:
+    - omn-leep-report-runner
+  before_script:
+    - echo "Preparing environment file"
+    - cp "$ENV_FILE" .env.prod
+    - echo ".env.prod created"
+    - ls -la

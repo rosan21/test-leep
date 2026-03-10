@@ -44,7 +44,7 @@ npm run dev
 
 | Service | URL |
 | --- | --- |
-| Application | <http://localhost:8009> |
+| Application | <http://localhost:9004> |
 | Redis | localhost:6379 |
 | Redis Commander | <http://localhost:8081> |
 
@@ -106,7 +106,7 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Run as non-root user
 USER node
-EXPOSE 8009
+EXPOSE 9004
 CMD ["node", "dist/server.js"]
 ```
 
@@ -161,7 +161,7 @@ services:
       dockerfile: Dockerfile
     container_name: leep-report
     ports:
-      - "8009:8009"
+      - "9004:9004"
     environment:
       - NODE_ENV=production
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
@@ -203,7 +203,7 @@ Create `.env` file:
 
 ```env
 # Application
-PORT=8009
+PORT=9004
 NODE_ENV=production
 
 # Database

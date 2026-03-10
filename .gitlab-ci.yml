@@ -1,30 +1,4 @@
-stages:
-  - build
-  - deploy
-
-before_script:
-  - echo "Preparing environment file"
-  - |
-    cp "$ENV_FILE" .env
-  - echo ".env created"
-  - ls -la
-
-build_production:
-  stage: build
-  tags:
-    - omn-leep-report-runner
-  only:
-    - staging
-  script:
-    - echo "Building Docker image..."
-    - docker compose build
-
-deploy_production:
-  stage: deploy
-  tags:
-    - omn-leep-report-runner
-  only:
-    - staging
-  script:
-    - echo "Deploying application..."
-    - docker compose up -d --build
+include:
+  - local: ".gitlab/ci/common.yml"
+  # - local: ".gitlab/ci/staging.yml"
+  - local: ".gitlab/ci/production.yml"
