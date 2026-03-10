@@ -328,7 +328,7 @@ npm update
 
 ```bash
 # Find process
-lsof -i :8009
+lsof -i :9004
 
 # Kill process
 kill -9 <PID>

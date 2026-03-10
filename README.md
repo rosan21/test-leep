@@ -63,7 +63,7 @@ pnpm build
 pnpm start
 ```
 
-The application will be available at `http://localhost:8009/api`
+The application will be available at `http://localhost:9004/api`
 
 ## 🐳 Docker Setup (Alternative)
 
@@ -77,7 +77,7 @@ docker-compose up --build
 
 ### Step 2: Access the Application
 
-The application will be available at `http://localhost:8009/api`
+The application will be available at `http://localhost:9004/api`
 
 ## 🔧 Available Scripts
 
@@ -92,7 +92,7 @@ The application will be available at `http://localhost:8009/api`
 
 ## 📚 API Documentation
 
-The API documentation can be found in swagger in endpoint: <http://localhost:8009/api/docs>
+The API documentation can be found in swagger in endpoint: <http://localhost:9004/api/docs>
 
 <!-- ## 🧪 Testing
 
@@ -131,8 +131,8 @@ npm run test:coverage
 **Port Already in Use:**
 
 ```bash
-# Find process using port 8009
-lsof -i :8009
+# Find process using port 9004
+lsof -i :9004
 
 # Kill the process
 kill -9 <PID>

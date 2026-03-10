@@ -101,7 +101,7 @@ npm run dev
 
    ```bash
 
-  curl <http://localhost:8009/api/health>
+  curl <http://localhost:9004/api/health>
 
    ```
 
@@ -122,8 +122,8 @@ npm run dev
 
 | Service | URL |
 | --- | --- |
-| API | <http://localhost:8009/api> |
-| Swagger Docs | <http://localhost:8009/api/docs> |
+| API | <http://localhost:9004/api> |
+| Swagger Docs | <http://localhost:9004/api/docs> |
 | Redis Commander | <http://localhost:8081> (if using debug profile) |
 
 ## Troubleshooting
@@ -133,8 +133,8 @@ npm run dev
 #### Port Already in Use
 
 ```bash
-# Find process using port 8009
-lsof -i :8009
+# Find process using port 9004
+lsof -i :9004
 # Kill the process
 kill -9 <PID>
 ```

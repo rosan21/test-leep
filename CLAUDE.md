@@ -106,7 +106,7 @@ try {
 
 ## API Documentation
 
-Swagger UI available at `http://localhost:8009/api/docs`
+Swagger UI available at `http://localhost:9004/api/docs`
 
 ## Conventions
 
