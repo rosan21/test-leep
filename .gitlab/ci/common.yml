@@ -6,7 +6,7 @@ stages:
   tags:
     - omn-leep-report-runner
   before_script:
-    - echo "Preparing environment file"
-    - cp "$ENV_FILE" .env.prod
-    - echo ".env.prod created"
+    - echo "Preparing environment file to $TARGET_ENV_FILE"
+    - cp "$ENV_FILE" "$TARGET_ENV_FILE"
+    - echo "$TARGET_ENV_FILE created"
     - ls -la
