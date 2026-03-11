@@ -67,6 +67,7 @@ export const appConfig = {
     shutdownTimeout: 10000, // 10 seconds
     keepAliveTimeout: 120000, // 2 minutes
     headersTimeout: 125000, // 2 minutes + 5 seconds
+    publicUrl: process.env.PUBLIC_URL, // Optional public URL for Swagger docs
   },
 
   // Cluster settings
