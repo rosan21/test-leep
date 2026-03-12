@@ -68,7 +68,8 @@ const extractAndDecodeToken = (req: Request): JwtPayload => {
       ? (["HS256", "RS256"] as jwt.Algorithm[])
       : ([envAlgorithm] as jwt.Algorithm[]);
 
-  const verifyKey = process.env.JWT_PUBLIC_KEY || appConfig.jwt.public_key;
+  // appConfig normalizes JWT keys (base64 decode + newline handling), so prefer it here.
+  const verifyKey = appConfig.jwt.public_key || process.env.JWT_PUBLIC_KEY;
 
   // Verify and decode the token
   const decoded = jwt.verify(token, verifyKey, {
