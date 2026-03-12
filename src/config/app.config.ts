@@ -92,5 +92,7 @@ export const appConfig = {
     allowedAlgorithms: [jwtAlgorithm] as jwt.Algorithm[],
     private_key: resolveJwtKey(process.env.JWT_PRIVATE_KEY),
     public_key: resolveJwtKey(process.env.JWT_PUBLIC_KEY),
+    // Whether to accept Authorization header in production (default: false)
+    acceptAuthHeader: process.env.JWT_ACCEPT_AUTH_HEADER === "true",
   },
 };

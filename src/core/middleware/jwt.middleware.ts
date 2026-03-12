@@ -34,8 +34,9 @@ const extractToken = (req: Request): string | null => {
   const cookieToken =
     req.cookies?.accessToken || req.cookies?.access_token || req.cookies?.jwt || null;
 
-  // Production is strictly cookie-based.
-  if (appConfig.isProduction) {
+  // In production we prefer cookies for auth. Allow Authorization header
+  // when explicitly enabled via `JWT_ACCEPT_AUTH_HEADER=true`.
+  if (appConfig.isProduction && !appConfig.jwt.acceptAuthHeader) {
     return cookieToken;
   }
 
