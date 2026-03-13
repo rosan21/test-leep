@@ -13,9 +13,28 @@ import {
 } from "@/modules/ninebox/utils/coordinates.util";
 
 /**
- * Generates the HTML template for Chapter 1 report
+ * Configuration for each coordinate page
+ */
+const COORDINATE_CONFIGS: {
+  key: string;
+  selTag: string;
+  engagementTag: string;
+}[] = [
+  { key: "a0", selTag: "Low SEL", engagementTag: "High Engagement" },
+  { key: "a1", selTag: "Moderate SEL", engagementTag: "High Engagement" },
+  { key: "a2", selTag: "High SEL", engagementTag: "High Engagement" },
+  { key: "b2", selTag: "High SEL", engagementTag: "Moderate Engagement" },
+  { key: "b1", selTag: "Moderate SEL", engagementTag: "Moderate Engagement" },
+  { key: "b0", selTag: "Low SEL", engagementTag: "Moderate Engagement" },
+  { key: "c2", selTag: "High SEL", engagementTag: "Low Engagement" },
+  { key: "c1", selTag: "Moderate SEL", engagementTag: "Low Engagement" },
+  { key: "c0", selTag: "Low SEL", engagementTag: "Low Engagement" },
+];
+
+/**
+ * Generates the HTML template for the Nine Box report
  *
- * @param {IFinalResponseChapter1} params - The parameters containing chapter data
+ * @param {IFinalResponseNinebox} params - The parameters containing chapter data
  * @returns {string} - The complete HTML template as a string
  */
 export const getNineBoxHtmlTemplate = (
@@ -49,6 +68,56 @@ export const getNineBoxHtmlTemplate = (
     c2Students,
     nullStudents,
   } = params;
+
+  const counts: Record<string, number> = {
+    a0: a0_count,
+    a1: a1_count,
+    a2: a2_count,
+    b0: b0_count,
+    b1: b1_count,
+    b2: b2_count,
+    c0: c0_count,
+    c1: c1_count,
+    c2: c2_count,
+  };
+
+  const students: Record<string, typeof a0Students> = {
+    a0: a0Students,
+    a1: a1Students,
+    a2: a2Students,
+    b0: b0Students,
+    b1: b1Students,
+    b2: b2Students,
+    c0: c0Students,
+    c1: c1Students,
+    c2: c2Students,
+  };
+
+  const generatedDate = new Date().toLocaleDateString();
+
+  const coordinatePages = COORDINATE_CONFIGS.map(({ key, selTag, engagementTag }) => {
+    const upperKey = key.toUpperCase();
+    return `
+    <!-- PAGE: ${upperKey} -->
+    <div class="page-2 coord-${key}">
+      <h1>9-Box Talent Assessment Report: ${upperKey} </h1>
+      <div class="subtitle">School Engagement VS Social Emotional Learning Matrix</div>
+
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-grade">${upperKey}</span>
+          <span class="section-tag">${selTag}</span>
+          <span class="section-tag">${engagementTag}</span>
+        </div>
+        <span class="section-count">${counts[key]} Students</span>
+      </div>
+
+      <div class="student-grid">
+        ${renderStudentList(students[key], 10, upperKey)}
+      </div>
+      <div class="page-generated-date">Generated on: ${generatedDate}</div>
+    </div>`;
+  }).join("\n");
 
   return `
 <!DOCTYPE html>
@@ -101,7 +170,7 @@ export const getNineBoxHtmlTemplate = (
         </div>
       </div>
 
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+      <div class="cover-generated-date">Generated on: ${generatedDate}</div>
     </div>
 
     <!--Display Page-->
@@ -111,26 +180,23 @@ export const getNineBoxHtmlTemplate = (
         alt="LEEP Student Data - Nine Box"
         class="display-image"
       />
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
     </div>
 
     <!-- PAGE 1: 9-Box Grid -->
     <div class="page-1">
       <div class="container">
-        <h1>9-Box Talent Assessment Report</h1>
+        <h1><span class="nine-box">9 BOX</span> <span class="talent-report">TALENT ASSESSMENT REPORT</span></h1>
 
         <div class="header">
-          <div class="subtitle">
-            School Engagement vs Social-Emotional Learning Matrix
-          </div>
+          <div class="subtitle">School Engagement VS Social Emotional Learning Matrix</div>
         </div>
 
         <div class="grid-wrapper">
-          <div class="y-axis">Social-Emotional Learning (SEL)</div>
+          <div class="y-axis">Social Emotional Learning</div>
 
           <div class="y-axis-labels">
             <div>High</div>
-            <div>Moderate</div>
+            <div>Medium</div>
             <div>Low</div>
           </div>
 
@@ -141,36 +207,42 @@ export const getNineBoxHtmlTemplate = (
             <div class="box c2">
               <div class="box-header">C2</div>
               <div class="box-content">
+                <div><span class="bullet"></span> High SEL</div>
                 <div><span class="bullet"></span> Low Engagement</div>
-                <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${c2_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${c2_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
             <div class="box b2">
               <div class="box-header">B2</div>
               <div class="box-content">
+                <div><span class="bullet"></span> High SEL</div>
                 <div><span class="bullet"></span> Moderate Engagement</div>
-                <div><span class="bullet"></span> High SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${b2_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${b2_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
             <div class="box a2">
               <div class="box-header">A2</div>
               <div class="box-content">
+                <div><span class="bullet"></span> High SEL</div>
                 <div><span class="bullet"></span> High Engagement</div>
-                <div><span class="bullet"></span> High SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${a2_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${a2_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
@@ -178,36 +250,42 @@ export const getNineBoxHtmlTemplate = (
             <div class="box c1">
               <div class="box-header">C1</div>
               <div class="box-content">
+                <div><span class="bullet"></span> Moderate SEL</div>
                 <div><span class="bullet"></span> Low Engagement</div>
-                <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${c1_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${c1_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
             <div class="box b1">
               <div class="box-header">B1</div>
               <div class="box-content">
+                <div><span class="bullet"></span> Moderate SEL</div>
                 <div><span class="bullet"></span> Moderate Engagement</div>
-                <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${b1_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${b1_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
             <div class="box a1">
               <div class="box-header">A1</div>
               <div class="box-content">
+                <div><span class="bullet"></span> Moderate SEL</div>
                 <div><span class="bullet"></span> High Engagement</div>
-                <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${a1_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${a1_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
@@ -215,43 +293,49 @@ export const getNineBoxHtmlTemplate = (
             <div class="box c0">
               <div class="box-header">C0</div>
               <div class="box-content">
+                <div><span class="bullet"></span> Low SEL</div>
                 <div><span class="bullet"></span> Low Engagement</div>
-                <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${c0_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${c0_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
             <div class="box b0">
               <div class="box-header">B0</div>
               <div class="box-content">
+                <div><span class="bullet"></span> Low SEL</div>
                 <div><span class="bullet"></span> Moderate Engagement</div>
-                <div><span class="bullet"></span> Moderate SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${b0_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${b0_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
 
             <div class="box a0">
               <div class="box-header">A0</div>
               <div class="box-content">
+                <div><span class="bullet"></span> Low SEL</div>
                 <div><span class="bullet"></span> High Engagement</div>
-                <div><span class="bullet"></span> Low SEL Competence</div>
               </div>
               <div class="student-count">
-                <div class="count-circle">${a0_count}</div>
-                <div class="student-label">Students</div>
+                <div class="count-circle">
+                  <div>${a0_count}</div>
+                  <div class="student-label">Students</div>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="x-axis-labels">
             <div>Low</div>
-            <div>Moderate</div>
+            <div>Medium</div>
             <div>High</div>
           </div>
 
@@ -259,206 +343,73 @@ export const getNineBoxHtmlTemplate = (
 
           <div class="x-axis-arrow"></div>
         </div>
-
-        <!-- 
-        <div class="summary">
-                <div class="summary-box">Total Summary</div>
-                <div class="equals">=</div>
-                <div class="summary-item">
-                    <div class="top-performers"><span>Top Performers: 48</span></div>
-                </div>
-                <div class="plus">+</div>
-                <div class="summary-item">
-                    <div class="average-performers"><span>Average Performers: 40</span></div>
-                </div>
-                <div class="plus">+</div>
-                <div class="summary-item">
-                    <div class="needs-development"><span>Needs Development: 20</span></div>
-                </div>
-            </div> 
-          -->
       </div>
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+      <div class="page-generated-date">Generated on: ${generatedDate}</div>
     </div>
 
-    <!-- PAGE 2: A1 & A2 Student Names -->
-    <div class="page-2">
-      <div class="container">
-        <h1>9-Box Talent Assessment Report: A1 & A2 Student Names</h1>
+    ${coordinatePages}
 
-        <!-- A1 Section -->
-        <div class="section">
-          <div class="section-header a1-header">
-            <div class="box-label">A1</div>
-            <span class="badge">High Engagement</span>
-            <span class="badge">Moderate SEL</span>
-            <div class="student-count">${a1_count} Students</div>
-          </div>
-          <div class="student-grid">${renderStudentList(a1Students, 10, "A1")}</div>
-        </div>
+    <!-- BELOW RESPONSE THRESHOLD PAGE -->
+    <div class="page-2 coord-threshold">
+      <h1>Student's Below Response Threshold</h1>
+      <div class="subtitle">School Engagement VS Social Emotional Learning Matrix</div>
 
-        <!-- A2 Section -->
-        <div class="section">
-          <div class="section-header a2-header">
-            <div class="box-label">A2</div>
-            <span class="badge">High Engagement</span>
-            <span class="badge">High SEL</span>
-            <div class="student-count">${a2_count} Students</div>
-          </div>
-          <div class="student-grid a2-grid">
-            ${renderStudentList(a2Students, 10, "A2")}
-          </div>
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-grade">Below Threshold</span>
+          <span class="section-tag">Less than 70% survey responses</span>
         </div>
+        <span class="section-count">${null_count} Students</span>
       </div>
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+
+      <div class="threshold-warning">
+        <div class="warning-icon">!</div>
+        <div class="warning-text">These students did not meet the minimum 70% response threshold for either School Engagement or Social Emotional Learning questions and cannot be accurately placed in the 9-Box grid.</div>
+      </div>
+
+      <div class="student-grid">
+        ${renderStudentList(nullStudents, 10, "null")}
+      </div>
     </div>
 
-    <!-- PAGE 3: B1 & B2 Student Names -->
-    <div class="page-2">
-      <div class="container">
-        <h1>9-Box Talent Assessment Report: B1 & B2 Student Names</h1>
-
-        <!-- B1 Section -->
-        <div class="section">
-          <div class="section-header a1-header" style="background: #5a9b9b">
-            <div class="box-label">B1</div>
-            <span class="badge">Moderate Engagement</span>
-            <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">${b1_count} Students</div>
-          </div>
-          <div class="student-grid" style="background: #a5d9d9">
-            ${renderStudentList(b1Students, 10, "B1")}
-          </div>
-        </div>
-
-        <!-- B2 Section -->
-        <div class="section">
-          <div class="section-header a2-header" style="background: #4a8b8b">
-            <div class="box-label">B2</div>
-            <span class="badge">Moderate Engagement</span>
-            <span class="badge">High SEL Competence</span>
-            <div class="student-count">${b2_count} Students</div>
-          </div>
-          <div class="student-grid a2-grid" style="background: #7fa9a9">
-            ${renderStudentList(b2Students, 10, "B2")}
-          </div>
-        </div>
-      </div>
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommendation1.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
     </div>
 
-    <!-- PAGE 4: A0 & B0 Student Names -->
-    <div class="page-2">
-      <div class="container">
-        <h1>9-Box Talent Assessment Report: A0 & B0 Student Names</h1>
-
-        <!-- A0 Section -->
-        <div class="section">
-          <div class="section-header a1-header" style="background: #b37373">
-            <div class="box-label">A0</div>
-            <span class="badge">High Engagement</span>
-            <span class="badge">Low SEL Competence</span>
-            <div class="student-count">${a0_count} Students</div>
-          </div>
-          <div class="student-grid" style="background: #ae7777">
-            ${renderStudentList(a0Students, 10, "A0")}
-          </div>
-        </div>
-
-        <!-- B0 Section -->
-        <div class="section">
-          <div class="section-header a2-header" style="background: #8b5a5a">
-            <div class="box-label">B0</div>
-            <span class="badge">Moderate Engagement</span>
-            <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">${b0_count} Students</div>
-          </div>
-          <div class="student-grid a2-grid" style="background: #9b6868">
-            ${renderStudentList(b0Students, 10, "B0")}
-          </div>
-        </div>
-      </div>
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommendation2.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
     </div>
 
-    <!-- PAGE 5: C1 & C2 Student Names -->
-    <div class="page-2">
-      <div class="container">
-        <h1>9-Box Talent Assessment Report: C1 & C2 Student Names</h1>
-
-        <!-- C1 Section -->
-        <div class="section">
-          <div class="section-header a1-header" style="background: #9b6ba8">
-            <div class="box-label">C1</div>
-            <span class="badge">Low Engagement</span>
-            <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">${c1_count} Students</div>
-          </div>
-          <div class="student-grid" style="background: #9f74ab">
-            ${renderStudentList(c1Students, 10, "C1")}
-          </div>
-        </div>
-
-        <!-- C2 Section -->
-        <div class="section">
-          <div class="section-header a2-header" style="background: #8b6b9e">
-            <div class="box-label">C2</div>
-            <span class="badge">Low Engagement</span>
-            <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">${c2_count} Students</div>
-          </div>
-          <div class="student-grid a2-grid" style="background: #9173a2">
-            ${renderStudentList(c2Students, 10, "C2")}
-          </div>
-        </div>
-      </div>
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommendation3.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
     </div>
 
-    <!-- PAGE 6: C0 Student Names -->
-    <div class="page-2">
-      <div class="container">
-        <h1>9-Box Talent Assessment Report: C0 Student Names</h1>
-
-        <!-- C0 Section -->
-        <div class="section">
-          <div class="section-header a1-header" style="background: #b8b36d">
-            <div class="box-label">C0</div>
-            <span class="badge">Low Engagement</span>
-            <span class="badge">Moderate SEL Competence</span>
-            <div class="student-count">${c0_count} Students</div>
-          </div>
-          <div class="student-grid a2-grid" style="background: #b2ae75">
-            ${renderStudentList(c0Students, 10, "C0")}
-          </div>
-        </div>
-      </div>
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommendation4.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
     </div>
 
-    <!-- PAGE 7: Below Threshold Students (< 70% responses) -->
-    <div class="page-2">
-      <div class="container">
-        <h1>Students Below Response Threshold</h1>
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommendation5.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
+    </div>
 
-        <!-- Null Coordinate Section (Below 70% threshold) -->
-        <div class="section">
-          <div class="section-header" style="background: #808080">
-            <div class="box-label">Below Threshold</div>
-            <span class="badge">Less than 70% survey responses</span>
-            <div class="student-count">${null_count} Students</div>
-          </div>
-          <div class="student-grid" style="background: #999999; padding: 20px;">
-            <div style="color: #333; font-size: 14px; margin-bottom: 15px; font-style: italic;">
-              These students did not meet the minimum 70% response threshold for either
-              School Engagement or Social-Emotional Learning questions and cannot be
-              accurately placed in the 9-Box grid.
-            </div>
-            ${renderStudentList(nullStudents, 10, "null")}
-          </div>
-        </div>
-      </div>
-      <div class="cover-generated-date">Generated on: ${new Date().toLocaleDateString()}</div>
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommedation6.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
+    </div>
+
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommedation7.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
+    </div>
+
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommedation8.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
+    </div>
+
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommedation9.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
+    </div>
+
+    <div class="display-page">
+      <img src="${NINEBOX_IMAGES_PATH}/recommedation10.webp" alt="LEEP Student Data - Nine Box" class="display-image" />
     </div>
   </body>
 </html>

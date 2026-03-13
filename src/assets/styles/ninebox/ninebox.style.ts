@@ -8,7 +8,7 @@ export const nineboxStyles = `
 }
 
 @page {
-  size: A4 landscape;
+  size: 1123px 749px;
   margin: 0;
 }
 
@@ -52,7 +52,7 @@ body {
   font-weight: 700;
   color: #333333;
   letter-spacing: 1px;
-  border-bottom: 8px solid #FFD700;
+  border-bottom: 8px solid #ffd700;
 }
 
 .cover-content {
@@ -147,7 +147,9 @@ body {
   line-height: 1.1;
 }
 
-.cover-generated-date {
+.cover-generated-date,
+.page-1 .page-generated-date,
+.page-2 .page-generated-date {
   position: absolute;
   bottom: 1rem;
   left: 2rem;
@@ -178,21 +180,24 @@ body {
 }
 
 .page-1 h1 {
-  font-size: 20px;
-  font-weight: bold;
-  margin-bottom: 8px;
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+  background: linear-gradient(to right, #0B98DB, #6FBB75, #B3D331);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .page-1 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .page-1 .subtitle {
-  font-size: 13px;
-  font-weight: normal;
+  font-size: 24px;
+  font-weight: 700;
+  color: #888;
 }
 
 .page-1 .generated-date {
@@ -209,37 +214,41 @@ body {
 
 .page-1 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 2px;
-  background: #333;
-  border: 2px solid #333;
-  margin: 30px 50px 30px 80px;
-  flex: 1;
+  grid-template-columns: repeat(3, 301.33px);
+  grid-template-rows: repeat(3, 156px);
+  gap: 16px;
+  margin: 35px 50px 30px 80px;
+  width: 928px;
+  height: 492px;
 }
 
 .page-1 .box {
-  background: #f0f0f0;
-  padding: 10px;
+  width: 301.33px;
+  height: 156px;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 .page-1 .box-header {
   color: white;
-  padding: 5px 8px;
-  font-weight: bold;
-  font-size: 13px;
-  margin: -10px -10px 8px -10px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 16px;
+  text-align: center;
+  border-bottom: 4px solid white;
 }
 
 .page-1 .box-content {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
-  margin-bottom: 10px;
+  font-size: 12px;
+  padding: 12px;
   flex-wrap: wrap;
   gap: 4px;
+  flex: 1;
 }
 
 .page-1 .box-content div {
@@ -248,205 +257,189 @@ body {
 }
 
 .page-1 .bullet {
-  width: 3px;
-  height: 3px;
+  width: 4px;
+  height: 4px;
   background: #333;
   border-radius: 50%;
   display: inline-block;
-  margin-right: 4px;
+  margin-right: 5px;
 }
 
 .page-1 .student-count {
   text-align: center;
   margin-top: auto;
+  padding-bottom: 12px;
 }
 
 .page-1 .count-circle {
-  width: 40px;
-  height: 40px;
-  border: 2px solid #333;
+  width: 62px;
+  height: 61px;
+  background: white;
   border-radius: 50%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  font-weight: bold;
-  margin: 0 auto 5px auto;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 auto;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  color: #333;
+}
+
+.page-1 .count-circle > div:first-child {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .page-1 .student-label {
   font-size: 10px;
-  color: #333;
+  color: #666;
+  margin-top: 2px;
 }
 
 /* Box colors */
-.page-1 .c2 {
-  background: #f0e6f6;
-}
-.page-1 .c2 .box-header {
-  background: #8b6b9e;
-}
+.page-1 .c2 { background: rgba(224, 102, 63, 0.2); }
+.page-1 .c2 .box-header { background: #E0663F; }
 
-.page-1 .b2 {
-  background: #e6f3f3;
-}
-.page-1 .b2 .box-header {
-  background: #4a8b8b;
-}
+.page-1 .b2 { background: rgba(31, 160, 229, 0.2); }
+.page-1 .b2 .box-header { background: #1FA0E5; }
 
-.page-1 .a2 {
-  background: #e8f3e8;
-}
-.page-1 .a2 .box-header {
-  background: #4a7c4a;
-}
+.page-1 .a2 { background: rgba(179, 211, 49, 0.2); }
+.page-1 .a2 .box-header { background: #B3D331; }
 
-.page-1 .c1 {
-  background: #f0e6f6;
-}
-.page-1 .c1 .box-header {
-  background: #9b6ba8;
-}
+.page-1 .c1 { background: rgba(242, 140, 107, 0.2); }
+.page-1 .c1 .box-header { background: #F28C6B; }
 
-.page-1 .b1 {
-  background: #e6f3f3;
-}
-.page-1 .b1 .box-header {
-  background: #5a9b9b;
-}
+.page-1 .b1 { background: rgba(95, 192, 234, 0.2); }
+.page-1 .b1 .box-header { background: #5FC0EA; }
 
-.page-1 .a1 {
-  background: #e8f3e8;
-}
-.page-1 .a1 .box-header {
-  background: #6b9b6b;
-}
+.page-1 .a1 { background: rgba(214, 235, 140, 0.2); }
+.page-1 .a1 .box-header { background: #D6EB8C; }
 
-.page-1 .c0 {
-  background: #f5f2d9;
-}
-.page-1 .c0 .box-header {
-  background: #b8b36d;
-}
+.page-1 .c0 { background: rgba(184, 50, 50, 0.2); }
+.page-1 .c0 .box-header { background: #B83232; }
 
-.page-1 .b0 {
-  background: #e6d5d5;
-}
-.page-1 .b0 .box-header {
-  background: #8b5a5a;
-}
+.page-1 .b0 { background: rgba(217, 154, 0, 0.2); }
+.page-1 .b0 .box-header { background: #D99A00; }
 
-.page-1 .a0 {
-  background: #f2d9d9;
-}
-.page-1 .a0 .box-header {
-  background: #b37373;
-}
+.page-1 .a0 { background: rgba(244, 196, 48, 0.2); }
+.page-1 .a0 .box-header { background: #F4C430; }
 
 /* Axis labels */
 .page-1 .y-axis {
   position: absolute;
-  left: 0;
-  top: 50%;
+  left: -5px;
+  top: 59%;
   transform: translateY(-50%) rotate(-90deg);
   transform-origin: left center;
-  font-weight: bold;
-  font-size: 11px;
+  font-weight: 600;
+  font-size: 12px;
   white-space: nowrap;
-  margin-left: -110px;
+  color: #333;
 }
 
 .page-1 .y-axis-labels {
   position: absolute;
-  left: 12px;
-  top: 30px;
-  bottom: 30px;
+  left: 32px;
+  top: 120px;
+  width: 41px;
+  height: 322px;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  font-size: 10px;
+  font-size: 11px;
+  color: #666;
+  font-weight: 600;
 }
 
 .page-1 .y-axis-arrow {
   position: absolute;
-  left: 30px;
-  top: 28px;
-  bottom: 28px;
-  width: 2px;
-  background: #333;
+  left: 22px;
+  top: 91px;
+  height: 379px;
+  width: 3px;
+  background: linear-gradient(to bottom, #4AA5D0, #8ABE4D);
 }
 
 .page-1 .y-axis-arrow::before {
   content: "";
   position: absolute;
-  top: -6px;
-  left: -3px;
+  top: -8px;
+  left: -4px;
   width: 0;
   height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-bottom: 8px solid #333;
+  border-left: 5.5px solid transparent;
+  border-right: 5.5px solid transparent;
+  border-bottom: 10px solid #4AA5D0;
 }
 
 .page-1 .y-axis-arrow::after {
   content: "";
   position: absolute;
-  bottom: -6px;
-  left: -3px;
+  bottom: -8px;
+  left: -4px;
   width: 0;
   height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 8px solid #333;
+  border-left: 5.5px solid transparent;
+  border-right: 5.5px solid transparent;
+  border-top: 10px solid #3BADC9;
 }
 
 .page-1 .x-axis {
   text-align: center;
-  font-weight: bold;
-  font-size: 11px;
-  margin-top: 10px;
+  font-weight: 600;
+  font-size: 12px;
+  margin-top: 7px;
   margin-left: 80px;
   margin-right: 50px;
+  color: #333;
 }
 
 .page-1 .x-axis-labels {
   display: flex;
   justify-content: space-around;
-  margin-top: 6px;
+  margin-top: -6px;
   margin-left: 80px;
   margin-right: 50px;
-  font-size: 10px;
+  font-size: 11px;
+  color: #666;
+  font-weight: 600;
 }
 
 .page-1 .x-axis-arrow {
-  position: relative;
-  height: 2px;
-  background: #333;
-  margin: 10px 80px 0 80px;
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 738px;
+  height: 3px;
+  background: linear-gradient(to right, #4AA5D0, #8ABE4D);
 }
 
 .page-1 .x-axis-arrow::before {
   content: "";
   position: absolute;
-  left: -6px;
-  top: -3px;
+  left: -8px;
+  top: -4px;
   width: 0;
   height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-right: 8px solid #333;
+  border-top: 5.5px solid transparent;
+  border-bottom: 5.5px solid transparent;
+  border-right: 10px solid #4AA5D0;
 }
 
 .page-1 .x-axis-arrow::after {
   content: "";
   position: absolute;
-  right: -6px;
-  top: -3px;
+  right: -8px;
+  top: -4px;
   width: 0;
   height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 8px solid #333;
+  border-top: 5.5px solid transparent;
+  border-bottom: 5.5px solid transparent;
+  border-left: 10px solid #8ABE4D;
 }
 
 .page-1 .summary {
@@ -502,6 +495,7 @@ body {
   font-weight: bold;
 }
 
+/* ===== PAGE 2 STYLES ===== */
 .page-2 {
   padding: 2rem;
   width: 1123px;
@@ -514,84 +508,176 @@ body {
   overflow: hidden;
 }
 
-.page-2 .container {
-  max-width: 100%;
-  height: 100%;
-}
-
 .page-2 h1 {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 25px;
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+  background: linear-gradient(to right, #0B98DB, #6FBB75, #B3D331);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.page-2 .section {
-  margin-bottom: 25px;
+.page-2 .subtitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #888;
+  margin-bottom: 24px;
 }
 
 .page-2 .section-header {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 12px 20px;
-  margin-bottom: 3px;
+  justify-content: space-between;
+  background: #D6EB8C;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 16px;
+  margin-bottom: 4px;
 }
 
-.page-2 .a1-header {
-  background: #8fbc8f;
+.page-2 .section-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.page-2 .a2-header {
-  background: #6b9b6b;
+.page-2 .section-grade {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
 }
 
-.page-2 .box-label {
-  font-size: 20px;
-  font-weight: bold;
-  color: white;
-}
-
-.page-2 .badge {
+.page-2 .section-tag {
   background: white;
-  padding: 4px 12px;
+  border: 1px solid #ddd;
   border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #555;
+}
+
+.page-2 .section-count {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.page-2 .student-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  background: rgba(214, 235, 140, 0.2);
+  padding: 16px;
+  border-radius: 0 0 8px 8px;
+}
+
+.page-2 .student-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #bbd2dd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  border-bottom: none;
+}
+
+.page-2 .student-name {
   font-size: 12px;
   font-weight: 600;
   color: #333;
 }
 
-.page-2 .student-count {
-  margin-left: auto;
-  font-size: 20px;
-  font-weight: bold;
-  color: white;
+.page-2 .student-grade-info {
+  text-align: right;
 }
 
-.page-2 .student-grid {
-  background: #e8f3e8;
-  border: 2px solid #6b9b6b;
-  padding: 20px 25px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 15px 20px;
-  min-height: 200px;
+.page-2 .student-grade-label {
+  font-size: 8px;
+  color: #888;
 }
 
-.page-2 .a2-grid {
-  background: #d4f0d4;
-  border: 2px solid #4a7c4a;
-}
-
-.page-2 .student-name {
-  font-size: 11px;
+.page-2 .student-grade-value {
+  font-size: 12px;
+  font-weight: 700;
   color: #333;
-  line-height: 1.4;
 }
 
-.page-2 .column {
+/* Coordinate color variants */
+.page-2.coord-a2 .section-header { background: #B3D331; }
+.page-2.coord-a2 .student-grid { background: rgba(179, 211, 49, 0.2); }
+
+.page-2.coord-a1 .section-header { background: #D6EB8C; }
+.page-2.coord-a1 .student-grid { background: rgba(214, 235, 140, 0.2); }
+
+.page-2.coord-a0 .section-header { background: #F4C430; }
+.page-2.coord-a0 .student-grid { background: rgba(244, 196, 48, 0.2); }
+
+.page-2.coord-b2 .section-header { background: #1FA0E5; }
+.page-2.coord-b2 .student-grid { background: rgba(31, 160, 229, 0.2); }
+
+.page-2.coord-b1 .section-header { background: #5FC0EA; }
+.page-2.coord-b1 .student-grid { background: rgba(95, 192, 234, 0.2); }
+
+.page-2.coord-b0 .section-header { background: #D99A00; }
+.page-2.coord-b0 .student-grid { background: rgba(217, 154, 0, 0.2); }
+
+.page-2.coord-c2 .section-header { background: #E0663F; }
+.page-2.coord-c2 .student-grid { background: rgba(224, 102, 63, 0.2); }
+
+.page-2.coord-c1 .section-header { background: #F28C6B; }
+.page-2.coord-c1 .student-grid { background: rgba(242, 140, 107, 0.2); }
+
+.page-2.coord-c0 .section-header { background: #B83232; }
+.page-2.coord-c0 .student-grid { background: rgba(184, 50, 50, 0.2); }
+
+/* ===== BELOW THRESHOLD PAGE STYLES ===== */
+.page-2.coord-threshold .section-header { background: #CDCDCD; }
+.page-2.coord-threshold .section-grade { color: white; }
+.page-2.coord-threshold .section-count { color: white; }
+.page-2.coord-threshold .student-grid { background: #F0F1F4; }
+
+.page-2.coord-threshold h1 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+  background: linear-gradient(to right, #0B98DB, #6FBB75, #B3D331);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.threshold-warning {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 12px;
+  background: #FDEDEC;
+  border: 1px solid #F5C6CB;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 4px;
+}
+
+.threshold-warning .warning-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  background: #E74C3C;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.threshold-warning .warning-text {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
 }
 
 .g6-c1-s1-page {
@@ -607,8 +693,6 @@ body {
   background: white;
   box-sizing: border-box;
   overflow: hidden;
-  position: relative;
-  background: white;
 }
 
 .g6-c1-s1-container {
@@ -713,45 +797,10 @@ body {
   margin-top: 2rem;
 }
 
-/* .logo_container {
-      position: absolute;
-      bottom: 1rem;
-      right: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    } */
-
-.logo_container {
-  position: absolute;
-  bottom: 1rem;
-  right: 1rem;
-  display: flex;
-  flex-direction: column; /* Changed from default row to column */
-  align-items: flex-end; /* Align items to the right */
-  gap: 0.5rem;
-}
-
-/* Update this to wrap the logo and powered by text together */
 .logo_wrapper {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-
-.logo_container img {
-  height: 40px;
-  width: auto;
-}
-
-.logo_container .powered_by {
-  font-size: 0.75rem;
-  color: #333;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  font-weight: bold;
-  line-height: 1.1;
 }
 
 .ninth-page-school-info {
@@ -764,7 +813,7 @@ body {
 }
 
 .display-page {
-  padding: 2rem;
+  padding: 0;
   width: 1123px;
   height: 749px;
   page-break-after: always;
@@ -779,8 +828,10 @@ body {
 }
 
 .display-image {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1123px;
+  height: 749px;
 }
 `;
