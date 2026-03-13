@@ -370,6 +370,7 @@ export const getNineBoxHtmlTemplate = (
       <div class="student-grid">
         ${renderStudentList(nullStudents, 10, "null")}
       </div>
+      <div class="page-generated-date">Generated on: ${generatedDate}</div>
     </div>
 
     <div class="display-page">
