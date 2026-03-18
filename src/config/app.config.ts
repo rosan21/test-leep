@@ -67,6 +67,7 @@ export const appConfig = {
     shutdownTimeout: 10000, // 10 seconds
     keepAliveTimeout: 120000, // 2 minutes
     headersTimeout: 125000, // 2 minutes + 5 seconds
+    publicUrl: process.env.PUBLIC_URL, // Optional public URL for Swagger docs
   },
 
   // Cluster settings
@@ -91,5 +92,7 @@ export const appConfig = {
     allowedAlgorithms: [jwtAlgorithm] as jwt.Algorithm[],
     private_key: resolveJwtKey(process.env.JWT_PRIVATE_KEY),
     public_key: resolveJwtKey(process.env.JWT_PUBLIC_KEY),
+    // Whether to accept Authorization header in production (default: false)
+    acceptAuthHeader: process.env.JWT_ACCEPT_AUTH_HEADER === "true",
   },
 };

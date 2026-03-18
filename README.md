@@ -2,7 +2,7 @@
 
 A comprehensive Node.js application designed to automate data reporting processes for educational institutions. This system provides analytics and automated report generation capabilities.
 
-## 🚀 Features
+## Features
 
 - **Dashboard Analytics**: Real-time statistics for logins, posts, students, and sections
 - **Assessment Management**: Comprehensive assessment tracking and reporting
@@ -13,7 +13,7 @@ A comprehensive Node.js application designed to automate data reporting processe
 - **RESTful API**: Clean, documented API endpoints
 - **Type-Safe**: Built with TypeScript for enhanced development experience
 
-## 📋 Prerequisites
+## Prerequisites
 
 Before you begin, ensure you have the following installed on your machine:
 
@@ -23,7 +23,7 @@ Before you begin, ensure you have the following installed on your machine:
 - **Docker**
 - **Database** - MySQL
 
-## 🛠️ Installation & Setup
+## Installation & Setup
 
 ### Step 1: Clone the Repository
 
@@ -65,7 +65,7 @@ pnpm start
 
 The application will be available at `http://localhost:9004/api`
 
-## 🐳 Docker Setup (Alternative)
+## Docker Setup (Alternative)
 
 If you prefer using Docker:
 
@@ -79,7 +79,7 @@ docker-compose up --build
 
 The application will be available at `http://localhost:9004/api`
 
-## 🔧 Available Scripts
+## Available Scripts
 
 | Command | Description |
 | --- | --- |
@@ -90,7 +90,7 @@ The application will be available at `http://localhost:9004/api`
 | `pnpm prettier` | Run Prettier |
 | `pnpm test` | Run test suite |
 
-## 📚 API Documentation
+## API Documentation
 
 The API documentation can be found in swagger in endpoint: <http://localhost:9004/api/docs>
 
@@ -110,7 +110,7 @@ npm run test:coverage
 ```
 -->
 
-## 🔒 Security Considerations
+## Security Considerations
 
 - Always use environment variables for sensitive data
 - Implement proper authentication and authorization
@@ -119,7 +119,7 @@ npm run test:coverage
 - Implement rate limiting
 - Validate and sanitize all inputs
 
-## 🆘 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -146,7 +146,7 @@ rm -rf node_modules pnpm-lock.yaml
 pnpm install
 ```
 
-## 📞 Support
+## Support
 
 For support and questions:
 

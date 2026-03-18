@@ -34,8 +34,9 @@ const extractToken = (req: Request): string | null => {
   const cookieToken =
     req.cookies?.accessToken || req.cookies?.access_token || req.cookies?.jwt || null;
 
-  // Production is strictly cookie-based.
-  if (appConfig.isProduction) {
+  // In production we prefer cookies for auth. Allow Authorization header
+  // when explicitly enabled via `JWT_ACCEPT_AUTH_HEADER=true`.
+  if (appConfig.isProduction && !appConfig.jwt.acceptAuthHeader) {
     return cookieToken;
   }
 
@@ -68,7 +69,8 @@ const extractAndDecodeToken = (req: Request): JwtPayload => {
       ? (["HS256", "RS256"] as jwt.Algorithm[])
       : ([envAlgorithm] as jwt.Algorithm[]);
 
-  const verifyKey = process.env.JWT_PUBLIC_KEY || appConfig.jwt.public_key;
+  // appConfig normalizes JWT keys (base64 decode + newline handling), so prefer it here.
+  const verifyKey = appConfig.jwt.public_key || process.env.JWT_PUBLIC_KEY;
 
   // Verify and decode the token
   const decoded = jwt.verify(token, verifyKey, {

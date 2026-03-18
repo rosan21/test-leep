@@ -17,7 +17,8 @@ export const swaggerOptions = {
     },
     servers: [
       {
-        url: `http://localhost:${appConfig.server.port}`,
+        url: appConfig.server.publicUrl || `http://localhost:${appConfig.server.port}`,
+        description: "Report API Server",
       },
     ],
     // Security schemes definition
