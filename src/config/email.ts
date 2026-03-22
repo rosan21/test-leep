@@ -1,10 +1,9 @@
-export const emailConfig = {
-  host: process.env.EMAIL_HOST || "",
-  port: parseInt(process.env.EMAIL_PORT || "587", 10),
-  secure: false,
-  auth: {
-    user: process.env.EMAIL_USER || "",
-    pass: process.env.EMAIL_PASSWORD || "",
-  },
-  from: process.env.FROM_EMAIL || "noreply@omn.com",
+interface EmailConfig {
+  endpoint: string;
+  apiKey: string;
+}
+
+export const emailConfig: EmailConfig = {
+  endpoint: process.env.EMAIL_API_ENDPOINT || "http://localhost:3000/api/v1/email/send",
+  apiKey: process.env.EMAIL_API_KEY || "default-api-key",
 };
