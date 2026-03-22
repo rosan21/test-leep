@@ -47,65 +47,31 @@ export const extractCoordinatesStudents = (coordinates: CoordinatesMap) => {
 };
 
 /**
- * Formats a student's display name with optional past coordinate.
- * Shows past coordinate in brackets if different from current coordinate.
- * Example: "John Doe (B1)" where B1 was the previous coordinate.
- *
- * @param student - The student object with name and optional pastCoordinate
- * @param currentCoordinate - The current coordinate bucket (optional, for comparison)
- * @returns Formatted student name string
- */
-const formatStudentName = (student: NineboxStudent, currentCoordinate?: string): string => {
-  const { name, pastCoordinate } = student;
-
-  // Only show past coordinate if it exists and is different from current
-  if (pastCoordinate && pastCoordinate !== currentCoordinate) {
-    return `${name} (${pastCoordinate})`;
-  }
-
-  return name;
-};
-
-/**
- * Renders a list of students into HTML columns
+ * Renders a list of students as student cards with previous grade info
  *
  * @param students - Array of student objects with name, email, userId, and optional pastCoordinate
- * @param maxPerColumn - Maximum number of students per column
+ * @param _maxPerColumn - Unused, kept for backward compatibility
  * @param currentCoordinate - The current coordinate bucket these students belong to
- * @returns HTML string representing the students divided into columns
+ * @returns HTML string representing the students as card elements
  */
 export const renderStudentList = (
   students: NineboxStudent[],
-  maxPerColumn: number = 10,
+  _maxPerColumn: number = 10,
   currentCoordinate?: string,
 ): string => {
   if (!students || students.length === 0) {
-    return '<div class="student-column"><p style="color: #999; font-style: italic;">No students</p></div>';
+    return '<div class="student-card"><span class="student-name">No students</span></div>';
   }
 
-  const columns: NineboxStudent[][] = [];
-  let currentColumn: NineboxStudent[] = [];
+  return students
+    .map((student) => {
+      const previousGrade =
+        student.pastCoordinate && student.pastCoordinate !== currentCoordinate
+          ? student.pastCoordinate
+          : "N/A";
 
-  students.forEach((student, index) => {
-    currentColumn.push(student);
-
-    // When we reach maxPerColumn or it's the last student, push the column
-    if (currentColumn.length === maxPerColumn || index === students.length - 1) {
-      columns.push([...currentColumn]);
-      currentColumn = [];
-    }
-  });
-
-  return columns
-    .map(
-      (column) => `
-        <div class="column">
-          <ul>
-            ${column.map((student) => `<li>${formatStudentName(student, currentCoordinate)}</li>`).join("\n            ")}
-          </ul>
-        </div>
-      `,
-    )
+      return `<div class="student-card"><span class="student-name">${student.name}</span><div class="student-grade-info"><div class="student-grade-label">Previous Grade</div><div class="student-grade-value">${previousGrade}</div></div></div>`;
+    })
     .join("\n      ");
 };
 
