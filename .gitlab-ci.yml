@@ -28,7 +28,7 @@ build_and_push:
   stage: build
   script:
     - echo "Building Docker image..."
-    - docker build -t $IMAGE_URI -f docker/Dockerfile .
+    - docker build -t $IMAGE_URI -f Dockerfile .
     - echo "Pushing image to ECR..."
     - docker push $IMAGE_URI
   only:
