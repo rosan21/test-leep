@@ -21,3 +21,6 @@ export {
   validateParams,
   validateAll,
 } from "./validation.middleware";
+
+// BASIC AUTH MIDDLEWARE EXPORTS
+export { basicAuth } from "./basic-auth.middleware";

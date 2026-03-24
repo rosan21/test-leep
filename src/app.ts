@@ -11,12 +11,19 @@ import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
 import { swaggerOptions } from "@/core/swagger/config";
 
-import { errorHandler, notFoundHandler, requestLogger, requestTimeout } from "@/core/middleware";
+import {
+  errorHandler,
+  notFoundHandler,
+  requestLogger,
+  requestTimeout,
+  basicAuth,
+} from "@/core/middleware";
 
 import { redisConnection, redisDisconnection } from "@/core/cache/redis.connection";
 
 import { logger } from "@/core/logger/logger.service";
 import { appConfig } from "@/config";
+import { loadSecretsFromAWS } from "@/core/secrets/aws-secrets-manager";
 
 /**
  * Creates and configures the Express application.
@@ -25,6 +32,9 @@ import { appConfig } from "@/config";
  */
 export const createApp = async (): Promise<Application> => {
   const app: Application = express();
+
+  // Load environment variables from AWS Secrets Manager in production
+  await loadSecretsFromAWS();
 
   if (appConfig.security.trustProxy) {
     app.set("trust proxy", 1);
@@ -64,7 +74,12 @@ export const createApp = async (): Promise<Application> => {
   // Swagger documentation
   if (appConfig.security.enableSwagger) {
     const specs = swaggerJsdoc(swaggerOptions);
-    app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(specs));
+    // Apply basic auth in production if credentials are configured
+    if (appConfig.isProduction && process.env.SWAGGER_USERNAME && process.env.SWAGGER_PASSWORD) {
+      app.use("/api/docs", basicAuth, swaggerUi.serve, swaggerUi.setup(specs));
+    } else {
+      app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(specs));
+    }
   }
 
   // API routes
