@@ -197,14 +197,13 @@ async function processMessage(job: ReportJobData) {
         (typeof job.params?.requesterEmail === "string" ? job.params.requesterEmail : null);
 
       if (recipientEmail && (result?.url || result?.fileUrl)) {
+        const fileUrl = result?.url || result?.fileUrl;
+        const reportType = job.jobType === "grade_report" ? "Grade Report" : "NineBox Report";
+
         await sendReportEmail({
           to: recipientEmail,
-          reportType: job.jobType === "grade_report" ? "Grade Report" : "NineBox Report",
-          fileUrl: result?.url || result?.fileUrl,
-          fileName: result?.fileName || null,
-          schoolName: result?.schoolName,
-          grade: grade || undefined,
-          section: job.params.section || null,
+          subject: `Your ${reportType} is Ready`,
+          message: `Your ${reportType} has been successfully generated.\n\nDownload your report here:\n${fileUrl}`,
         });
       }
     } catch (err) {
