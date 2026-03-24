@@ -6,7 +6,7 @@ The database layer provides MySQL connectivity with connection pooling, transact
 
 ## Location
 
-```
+```md
 src/core/database/
 ├── connection.ts      # Connection management
 ├── pool.ts            # Connection pool
@@ -25,7 +25,6 @@ DATABASE_USERNAME=root
 DATABASE_PASSWORD=your_password
 DATABASE_NAME=leep_report
 DB_POOL_SIZE=50
-DB_ACQUIRE_TIMEOUT=60000
 DB_CONNECT_TIMEOUT=60000
 DB_QUEUE_LIMIT=50
 ```
@@ -40,7 +39,6 @@ const poolConfig = {
   password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_NAME,
   connectionLimit: parseInt(process.env.DB_POOL_SIZE || '50'),
-  acquireTimeout: parseInt(process.env.DB_ACQUIRE_TIMEOUT || '60000'),
   connectTimeout: parseInt(process.env.DB_CONNECT_TIMEOUT || '60000'),
   queueLimit: parseInt(process.env.DB_QUEUE_LIMIT || '50'),
   waitForConnections: true,

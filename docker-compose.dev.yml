@@ -8,11 +8,7 @@ services:
     ports:
       - "9004:9004"
     environment:
-      - NODE_ENV=development
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
-      - RABBITMQ_URL=amqp://rabbitmq:5672
     env_file:
       - .env.dev
     restart: unless-stopped

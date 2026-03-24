@@ -23,7 +23,6 @@ import { redisConnection, redisDisconnection } from "@/core/cache/redis.connecti
 
 import { logger } from "@/core/logger/logger.service";
 import { appConfig } from "@/config";
-import { loadSecretsFromAWS } from "@/core/secrets/aws-secrets-manager";
 
 /**
  * Creates and configures the Express application.
@@ -32,9 +31,6 @@ import { loadSecretsFromAWS } from "@/core/secrets/aws-secrets-manager";
  */
 export const createApp = async (): Promise<Application> => {
   const app: Application = express();
-
-  // Load environment variables from AWS Secrets Manager in production
-  await loadSecretsFromAWS();
 
   if (appConfig.security.trustProxy) {
     app.set("trust proxy", 1);
@@ -71,7 +67,10 @@ export const createApp = async (): Promise<Application> => {
   // Request timeout middleware
   app.use(requestTimeout);
 
-  // Swagger documentation
+  // API routes
+  app.use("/api", router);
+
+  // Swagger documentation (after /api router to avoid JWT middleware)
   if (appConfig.security.enableSwagger) {
     const specs = swaggerJsdoc(swaggerOptions);
     // Apply basic auth in production if credentials are configured
@@ -81,9 +80,6 @@ export const createApp = async (): Promise<Application> => {
       app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(specs));
     }
   }
-
-  // API routes
-  app.use("/api", router);
 
   // Error handling
   app.use(notFoundHandler);

@@ -25,10 +25,9 @@ class LoggerService {
    * It sets up console and file transports based on the configuration.
    */
   private initializeLogger() {
-    const transports = [
-      createConsoleTransport(),
-      createFileTransport(),
-    ].filter(Boolean) as winston.transport[];
+    const transports = [createConsoleTransport(), createFileTransport()].filter(
+      Boolean,
+    ) as winston.transport[];
 
     // SAFETY CHECK: If everything is null/disabled, force a Console transport
     // so we can actually see the "Environment validation failed" errors!

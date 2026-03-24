@@ -21,7 +21,6 @@ Complete reference for all configuration options.
 | `DATABASE_PASSWORD` | MySQL password | - | Yes |
 | `DATABASE_NAME` | Database name | `myapp` | Yes |
 | `DB_POOL_SIZE` | Connection pool size | `50` | No |
-| `DB_ACQUIRE_TIMEOUT` | Connection acquire timeout (ms) | `60000` | No |
 | `DB_CONNECT_TIMEOUT` | Connection timeout (ms) | `60000` | No |
 | `DB_QUEUE_LIMIT` | Queue limit | `50` | No |
 

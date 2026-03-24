@@ -6,11 +6,13 @@ const secret_name = "omn-leep-report-env";
 /**
  * Loads environment variables from AWS Secrets Manager.
  * Retrieves the secret and parses it as JSON to populate process.env.
+ *
+ * Only runs when ENABLE_AWS_SECRETS=true in production.
  */
 export async function loadSecretsFromAWS(): Promise<void> {
-  // Skip in non-production environments
-  if (process.env.NODE_ENV !== "production") {
-    logger.info("AWS Secrets Manager skipped in non-production environment");
+  const isEnabled = process.env.ENABLE_AWS_SECRETS === "true";
+
+  if (!isEnabled) {
     return;
   }
 
@@ -42,6 +44,9 @@ export async function loadSecretsFromAWS(): Promise<void> {
     });
 
     logger.info("Successfully loaded environment variables from AWS Secrets Manager");
+    logger.info(
+      `Loaded keys (${Object.keys(secret).length}): ${Object.keys(secret).sort().join(", ")}`,
+    );
   } catch (error) {
     logger.error("Failed to load secrets from AWS Secrets Manager:", error);
     throw error;

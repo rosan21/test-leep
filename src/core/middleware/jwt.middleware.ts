@@ -7,6 +7,7 @@ import { appConfig } from "@/config";
 import { RequestUser } from "@/shared/types";
 import { ApiResponseBuilder } from "@/shared/utils/response-builder.util";
 import { getUserRoles } from "@/shared/services/user-authorization.service";
+import { logger } from "@/core/logger/logger.service";
 
 // TYPES
 interface JwtPayload extends RequestUser {
@@ -158,7 +159,35 @@ export const requireRoles = (allowedRoles: string[]) => {
     } catch (error) {
       let errorResponse;
 
+      // Check TokenExpiredError FIRST (it extends JsonWebTokenError)
+      if (error instanceof jwt.TokenExpiredError) {
+        logger.error("JWT token expired:", {
+          code: "TOKEN_EXPIRED",
+          path: req.originalUrl,
+          method: req.method,
+          ip: req.ip,
+          userAgent: req.headers["user-agent"],
+        });
+
+        errorResponse = ApiResponseBuilder.error("Token expired.", {
+          code: "TOKEN_EXPIRED",
+          details: "The provided token has expired.",
+          requestId: req.headers["x-request-id"] as string | undefined,
+        });
+        res.status(StatusCodes.UNAUTHORIZED).json(errorResponse);
+        return;
+      }
+
       if (error instanceof jwt.JsonWebTokenError) {
+        logger.error("JWT authentication failed:", {
+          code: "INVALID_TOKEN",
+          details: error.message,
+          path: req.originalUrl,
+          method: req.method,
+          ip: req.ip,
+          userAgent: req.headers["user-agent"],
+        });
+
         errorResponse = ApiResponseBuilder.error("Invalid token.", {
           code: "INVALID_TOKEN",
           details: "The provided token is malformed or invalid.",
@@ -168,15 +197,14 @@ export const requireRoles = (allowedRoles: string[]) => {
         return;
       }
 
-      if (error instanceof jwt.TokenExpiredError) {
-        errorResponse = ApiResponseBuilder.error("Token expired.", {
-          code: "TOKEN_EXPIRED",
-          details: "The provided token has expired.",
-          requestId: req.headers["x-request-id"] as string | undefined,
-        });
-        res.status(StatusCodes.UNAUTHORIZED).json(errorResponse);
-        return;
-      }
+      logger.error("Role verification failed:", {
+        code: "ROLE_VERIFICATION_FAILED",
+        details: error instanceof Error ? error.message : "Unknown error",
+        path: req.originalUrl,
+        method: req.method,
+        ip: req.ip,
+        userAgent: req.headers["user-agent"],
+      });
 
       errorResponse = ApiResponseBuilder.error("Role verification failed.", {
         code: "ROLE_VERIFICATION_FAILED",

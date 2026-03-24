@@ -29,6 +29,9 @@ router.get("/health/ready", readinessController);
 router.get("/metrics", rateLimiter, authAndRequireAdmin, metricsController);
 router.get("/metrics/prometheus", rateLimiter, authAndRequireAdmin, prometheusMetricsController);
 
+// Skip auth for Swagger docs (handled separately in app.ts)
+router.use("/docs", (req, res, next) => next());
+
 // API ROUTES WITH RATE LIMITING
 router.use("/report", rateLimiter, authAndRequireTeacher, reportRouter);
 router.use("/accumulate", rateLimiter, authAndRequireTeacher, accumulateRouter);
