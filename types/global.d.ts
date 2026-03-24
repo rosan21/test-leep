@@ -31,11 +31,6 @@ declare global {
       AWS_BUCKET_SECRET_ACCESS_KEY: string;
       AWS_BUCKET_BASE_URL: string;
       AWS_BUCKET_ASSET_BASE_URL: string;
-      // AWS CloudWatch Configuration
-      AWS_CLOUD_LOG_ACCESS_KEY: string;
-      AWS_CLOUD_LOG_SECRET_KEY: string;
-      AWS_CLOUD_LOG_GROUP_NAME: string;
-      AWS_CLOUD_LOG_STREAM_NAME: string;
       // Local Logging Configuration
       LOG_CONSOLE_ENABLED: "true" | "false";
       LOG_CONSOLE_LEVEL: "debug" | "info" | "warn" | "error";

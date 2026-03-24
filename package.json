@@ -19,7 +19,6 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@aws-sdk/client-cloudwatch-logs": "^3.1004.0",
     "@aws-sdk/client-s3": "^3.1004.0",
     "amqplib": "^0.10.9",
     "axios": "^1.13.6",
@@ -46,7 +45,6 @@
     "swagger-ui-express": "^5.0.1",
     "uuid": "^13.0.0",
     "winston": "^3.19.0",
-    "winston-cloudwatch": "^6.3.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
