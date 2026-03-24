@@ -1,4 +1,40 @@
-include:
-  - local: ".gitlab/ci/common.yml"
-  # - local: ".gitlab/ci/staging.yml"
-  - local: ".gitlab/ci/production.yml"
+image: docker:24.0.5
+
+services:
+  - docker:24.0.5-dind
+
+variables:
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+  IMAGE_URI: ${ECR_REGISTRY}/${ECR_REPOSITORY}:latest
+
+stages:
+  - build
+
+before_script:
+  - echo "Logging in to Amazon ECR..."
+
+  - apk add --no-cache curl jq python3 py3-pip
+  - pip3 install awscli
+  - aws --version
+  - |
+    aws ecr get-login-password --region $AWS_REGION \
+    | docker login \
+      --username AWS \
+      --password-stdin $ECR_REGISTRY
+
+build_and_push:
+  stage: build
+  script:
+    - echo "Building Docker image..."
+    - docker build -t $IMAGE_URI -f Dockerfile .
+    - echo "Pushing image to ECR..."
+    - docker push $IMAGE_URI
+  only:
+    - main
+
+# include:
+#   - local: ".gitlab/ci/common.yml"
+#   # - local: ".gitlab/ci/staging.yml"
+#   - local: ".gitlab/ci/production.yml"

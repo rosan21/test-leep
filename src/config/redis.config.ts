@@ -8,17 +8,24 @@ class RedisClient {
   }
 
   async connect() {
-    if (this.client) return this.client;
+    let host = process.env.REDIS_HOST || "localhost";
+    let port = parseInt(process.env.REDIS_PORT || "6379", 10);
+    let password: string | undefined = process.env.REDIS_PASSWORD;
 
-    this.client = new Redis({
-      host: process.env.REDIS_HOST,
-      port: process.env.REDIS_PORT ? parseInt(process.env.REDIS_PORT) : 6379,
-      password: process.env.REDIS_PASSWORD,
-      retryStrategy: (times) => {
-        return Math.min(times * 2000, 10000);
-      },
-      maxRetriesPerRequest: 3,
-    });
+    if (host && host.includes("://")) {
+      this.client = new Redis(host, {
+        retryStrategy: (times: number): number => Math.min(times * 2000, 10000),
+        maxRetriesPerRequest: 3,
+      });
+    } else {
+      this.client = new Redis({
+        host,
+        port,
+        password,
+        retryStrategy: (times: number): number => Math.min(times * 2000, 10000),
+        maxRetriesPerRequest: 3,
+      });
+    }
 
     this.client.on("connect", () => console.log("---- Redis: Connected"));
     this.client.on("error", (err) => console.error("---- Redis: Error", (err as Error).message));
