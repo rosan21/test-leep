@@ -7,12 +7,13 @@ const secret_name = "omn-leep-report-env";
  * Loads environment variables from AWS Secrets Manager.
  * Retrieves the secret and parses it as JSON to populate process.env.
  *
- * Only runs when ENABLE_AWS_SECRETS=true in production.
+ * Runs by default. Set ENABLE_AWS_SECRETS=false to disable.
  */
 export async function loadSecretsFromAWS(): Promise<void> {
-  const isEnabled = process.env.ENABLE_AWS_SECRETS === "true";
+  const isDisabled = process.env.ENABLE_AWS_SECRETS === "false";
 
-  if (!isEnabled) {
+  if (isDisabled) {
+    logger.info("AWS Secrets Manager is disabled. Using local environment variables.");
     return;
   }
 
