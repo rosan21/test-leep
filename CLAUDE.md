@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Leep Report Stats is a Node.js/TypeScript application for automating educational data reporting. It provides analytics dashboards, assessment tracking, and automated PDF/PPTX report generation for schools.
 
-**Tech Stack:** Express 5.1, TypeScript, MySQL 2, Redis, RabbitMQ (amqplib), Puppeteer (PDF), pptxgenjs (PPTX), Winston logging, AWS S3/CloudWatch
+**Tech Stack:** Express 5.1, TypeScript, MySQL 2, Redis, RabbitMQ (amqplib), Puppeteer (PDF), pptxgenjs (PPTX), Winston logging, AWS S3
 
 ## Commands
 

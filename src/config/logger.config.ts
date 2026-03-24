@@ -12,12 +12,6 @@ export interface LoggerConfig {
     level?: string;
     filename?: string;
   };
-  cloudWatch: {
-    enabled: boolean;
-    level?: string;
-    logGroupName?: string;
-    logStreamName?: string;
-  };
   // Global logger settings
   defaultLevel?: string;
 }
@@ -32,12 +26,6 @@ export const loggerConfig: LoggerConfig = {
     enabled: process.env.NODE_ENV !== "production",
     level: process.env.LOG_FILE_LEVEL || "debug",
     filename: process.env.LOG_FILE_NAME || "app.log",
-  },
-  cloudWatch: {
-    enabled: !!awsConfig.cloudWatch.accessKeyId,
-    level: "info",
-    logGroupName: awsConfig.cloudWatch.logGroupName,
-    logStreamName: awsConfig.cloudWatch.logStreamName,
   },
   defaultLevel: process.env.LOG_DEFAULT_LEVEL || "info",
 };
