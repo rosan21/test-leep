@@ -2,7 +2,6 @@ import winston, { Logger } from "winston";
 
 import { createConsoleTransport } from "./transports/console.transport";
 import { createFileTransport } from "./transports/file.transport";
-import { createCloudWatchTransport } from "./transports/cloudwatch.transport";
 
 import { loggerConfig } from "@/config";
 
@@ -23,13 +22,12 @@ class LoggerService {
 
   /**
    * Initializes the Winston logger with configured transports.
-   * It sets up console, file, and CloudWatch transports based on the configuration.
+   * It sets up console and file transports based on the configuration.
    */
   private initializeLogger() {
     const transports = [
       createConsoleTransport(),
       createFileTransport(),
-      createCloudWatchTransport(),
     ].filter(Boolean) as winston.transport[];
 
     // SAFETY CHECK: If everything is null/disabled, force a Console transport

@@ -50,10 +50,6 @@ const RECOMMENDED_ENV_VARS = [
   { name: "AWS_BUCKET_NAME", description: "AWS S3 bucket for report storage" },
   { name: "AWS_BUCKET_ACCESS_ID", description: "AWS S3 access key ID" },
   { name: "AWS_BUCKET_SECRET_ACCESS_KEY", description: "AWS S3 secret access key" },
-
-  // AWS CloudWatch (recommended for production logging)
-  { name: "AWS_CLOUD_LOG_ACCESS_KEY", description: "AWS CloudWatch access key" },
-  { name: "AWS_CLOUD_LOG_SECRET_KEY", description: "AWS CloudWatch secret key" },
 ] as const;
 
 /**
